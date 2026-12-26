@@ -84,6 +84,31 @@
   main{grid-template-columns:minmax(0,1fr) 340px 330px}
   @media(max-width:1500px){main{grid-template-columns:minmax(0,1fr) 340px}.newscard{height:auto;position:static}.newscard .list{max-height:420px}.col:last-child{grid-column:1/-1}}
   @media(max-width:1000px){main{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+  /* phone */
+  @media(max-width:600px){
+    html,body{font-size:14px}
+    .topbar{flex-wrap:wrap;padding:10px 12px;gap:8px}
+    .topbar>div:last-child{width:100%;justify-content:space-between;flex-wrap:wrap}
+    main{padding:12px;gap:12px}
+    .col{gap:12px}
+    .card{padding:12px}
+    .kpis{gap:10px}
+    .kpi .v{font-size:18px}
+    .price{font-size:24px}
+    .tick{min-width:104px;padding:7px 10px}
+    svg.chart{height:200px}
+    svg.chart.small{height:120px}
+    .ranges{display:flex;flex-wrap:wrap;gap:4px}
+    .ranges button{margin-left:0;padding:6px 10px}
+    .seg button{padding:12px}
+    input.qty,select,input{font-size:16px;padding:10px}
+    .btn{padding:14px;font-size:15px}
+    .newscard .list{max-height:none}
+    .list{max-height:none}
+    .card:has(table){overflow-x:auto;-webkit-overflow-scrolling:touch}
+    th,td{padding:7px 6px}
+    .news a{padding:12px 0}
+  }
 </style></head><body>
 
 <div class="topbar">
