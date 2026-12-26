@@ -1,9 +1,9 @@
 #!/bin/bash
-# Builds ~/Applications/Paper-Depot.app from this repo (run again after moving the repo).
+# Builds Paper-Depot.app next to this repo folder (run again after moving the repo).
 set -e
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
 PY="$(command -v python3)"
-APP="$HOME/Applications/Paper-Depot.app"
+APP="$(dirname "$HERE")/Paper-Depot.app"  # next to the repo folder, inside ~/Claude/Paper Trading
 TMP="$(mktemp -d)"
 
 # 1. Bundle skeleton with the launcher script.
@@ -37,4 +37,4 @@ iconutil -c icns "$ICS" -o "$APP/Contents/Resources/AppIcon.icns"
 touch "$APP"
 rm -rf "$TMP"
 echo "Installed: $APP"
-echo "Ziehe die App aus ~/Applications mit der Maus in die Dock."
+echo "Ziehe die App aus $(dirname "$HERE") mit der Maus in die Dock."

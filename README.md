@@ -64,7 +64,7 @@ Das System besteht aus drei Teilen, die über ein Git-Repository zusammenarbeite
 - **Dashboard (lokal):** ein kleiner Python-Webserver (`server.py`, nur Standardbibliothek) auf `127.0.0.1:8765`. Er liefert die Oberfläche `ui.html` aus und stellt eine API bereit. Er liest Kurse, Nachrichten und den Verlauf, führt manuelle Orders aus und committet sie ins Repo.
 - **Bot (GitHub):** `bot_run.py`, einmal pro Lauf. Er prüft `bot.json` und das Handelsfenster, setzt bei Bedarf die Regeln um, schreibt den Stand und committet ihn.
 - **Repo:** speichert den gesamten Zustand (Bestand, Protokoll, Verlauf, Schalter). Es gibt keine Datenbank. Lokal und in GitHub arbeiten dieselben Dateien.
-- **Dock-App (lokal):** `~/Applications/Paper-Depot.app`. Sie startet den lokalen Server, falls er nicht läuft, und öffnet das Dashboard in einem eigenen Fenster ohne Tabs.
+- **Dock-App (lokal):** `~/Claude/Paper Trading/Paper-Depot.app`. Sie startet den lokalen Server, falls er nicht läuft, und öffnet das Dashboard in einem eigenen Fenster ohne Tabs.
 
 Die Oberfläche (`ui.html`) ist eine einzige Datei ohne Build-Schritt. Diagramme sind selbst gezeichnete SVGs. Die Kurse und Nachrichten holt der Server, nicht der Browser, damit keine CORS-Probleme auftreten.
 
@@ -141,6 +141,8 @@ cd trader-paper
 
 Der Ordner darf danach nicht mehr verschoben werden. Wird er verschoben, muss die App neu installiert werden (Schritt 3).
 
+Empfohlener Ort: `~/Claude/Paper Trading/paper-repo`. Die App liegt dann direkt daneben, in `~/Claude/Paper Trading/Paper-Depot.app`.
+
 **Schritt 2: Git-Identität setzen**, damit manuelle Orders committet werden können.
 
 ```bash
@@ -154,9 +156,9 @@ git config user.email "deine@adresse.de"
 ./app/install_app.sh
 ```
 
-Das erstellt `~/Applications/Paper-Depot.app`. Das Skript baut das Icon aus `app/icon.png`, schreibt die Startdatei mit dem Pfad dieses Ordners und den gefundenen Python-Pfad hinein, und kompiliert einen winzigen Wrapper (`app/launcher.c`), damit macOS die App startet.
+Das erstellt `Paper-Depot.app` im Ordner über dem Repo, also `~/Claude/Paper Trading/Paper-Depot.app`. Das Skript baut das Icon aus `app/icon.png`, schreibt die Startdatei mit dem Pfad dieses Ordners und den gefundenen Python-Pfad hinein, und kompiliert einen winzigen Wrapper (`app/launcher.c`), damit macOS die App startet.
 
-**Schritt 4: In die Dock legen.** Im Finder `~/Applications` öffnen und **Paper-Depot** in die Dock ziehen.
+**Schritt 4: In die Dock legen.** Im Finder `~/Claude/Paper Trading` öffnen und **Paper-Depot** in die Dock ziehen.
 
 **Schritt 5: GitHub-Bot prüfen.** Im Repo unter **Actions** muss der Workflow „paper-bot“ aktiv sein. Die Schreibrechte für den Bot setzt die Datei `bot.yml` selbst (`permissions: contents: write`). Ein Testlauf über **Run workflow** zeigt, ob alles läuft.
 
@@ -216,7 +218,7 @@ python3 bot_run.py     # zeigt, ob der Bot an ist und ob das Fenster offen ist
 - **Feiertage müssen gepflegt werden.** `market.py` kennt nur 2026 und 2027.
 - **Verlauf nur mit Bot.** Der Gesamtwert wird nur festgehalten, wenn der Bot läuft.
 - **Der Mac muss für das Dashboard eingeschaltet sein.** Der Bot läuft auch dann weiter, aber du siehst den Stand nur lokal.
-- **Repo-Pfad fest verdrahtet.** Die Dock-App zeigt auf den Ordner, aus dem sie gebaut wurde.
+- **Repo-Pfad fest verdrahtet.** Die Dock-App zeigt auf den Ordner, aus dem sie gebaut wurde (`~/Claude/Paper Trading/paper-repo`).
 - **Benachrichtigungen über Dritte.** Die Nachrichten laufen über ntfy.sh. Der Inhalt sind nur Order-Daten aus dem Spielgeld-Depot.
 - **Alte Artefakte.** Das claude.ai-Artefakt „Paper-Depot (Spielgeld)“ ist ein statischer Schnappschuss vom 26.12.2026 ohne Verbindung zu diesem Repo.
 
