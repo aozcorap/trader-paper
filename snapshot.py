@@ -25,22 +25,25 @@ def main():
     state = S.state_with_equity()
     tickers = sorted({r["ticker"] for r in state["rows"]})
     try:
-        # Diagnose empty news: try one feed directly and print any error.
-        import urllib.parse, urllib.request
-        q = urllib.parse.urlencode({"s": tickers[0], "region": "US", "lang": "en-US"})
-        req = urllib.request.Request(f"https://feeds.finance.yahoo.com/rss/2.0/headline?{q}", headers=S.UA)
-        with urllib.request.urlopen(req, timeout=20) as r:
-            print("news feed status", r.status, len(r.read()), "bytes")
         news = S.news(tickers)
-        print("news items", len(news))
     except Exception as e:  # news must not break the snapshot
         print(f"news failed: {e}")
         news = []
+    # Price history per ticker: 1y daily and 5y weekly. 1m and 6m are cut from 1y in the viewer.
+    hist = {}
+    for t in tickers:
+        hist[t] = {}
+        for key in ("1y", "5y"):
+            try:
+                hist[t][key] = S.history(t, key)["points"]
+            except Exception as e:
+                print(f"history {t} {key} failed: {e}")
     out = {
         "state": state,
         "bot": S.bot_info(),
         "trades": read_csv("trades.csv")[-200:],
         "news": news,
+        "hist": hist,
     }
     os.makedirs(os.path.join(HERE, "docs"), exist_ok=True)
     with open(os.path.join(HERE, "docs", "data.json"), "w") as f:

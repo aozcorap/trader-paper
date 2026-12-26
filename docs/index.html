@@ -234,11 +234,20 @@
     const d = await load();
     if (u.startsWith('/api/state')) return reply(d.state);
     if (u.startsWith('/api/bot')) return reply(d.bot);
-    if (u.startsWith('/api/history')) return reply({points: []});
+    if (u.startsWith('/api/history')) {
+      const q = new URL(u, location.href).searchParams;
+      const sym = q.get('ticker'), key = q.get('range') || '6m';
+      const h = (d.hist || {})[sym] || {};
+      const days = {'1m': 31, '6m': 183}[key];
+      let pts = key === '1y' || key === '5y' ? h[key] : h['1y'];
+      if (!pts) return reply({points: []});
+      if (days) { const cut = Date.now() / 1000 - days * 86400; pts = pts.filter(p => p.t >= cut); }
+      return reply({ticker: sym, range: key, points: pts});
+    }
     if (u.startsWith('/api/news')) {
       const want = new URL(u, location.href).searchParams.get('tickers');
       const set = new Set((want || '').split(',').filter(Boolean));
-      return reply({items: (d.news || []).filter(i => set.has(i.ticker))});
+      return reply({items: (d.news || []).filter(i => (i.tickers || []).some(t => set.has(t)))});
     }
     if (u.startsWith('/api/watch')) return reply({quotes: []});
     return reply({error: 'nicht verfügbar'}, 404);
