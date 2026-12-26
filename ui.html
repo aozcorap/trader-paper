@@ -89,7 +89,6 @@
 <div class="topbar">
   <div class="brand"><span class="dot"></span> Paper-Depot <span class="badge">SPIELGELD</span> <span id="mkt" class="mkt">–</span></div>
   <div class="status" id="status">lädt …</div>
-  <button class="btn ghost" style="width:auto;padding:8px 14px" onclick="applyAll()">Alle Vorschläge übernehmen</button>
 </div>
 <div class="tape" id="tape"></div>
 
@@ -165,6 +164,15 @@
     <div class="card">
       <h3>Regelvorschläge <span id="sCount" class="muted" style="text-transform:none;letter-spacing:0"></span></h3>
       <div class="list" id="sugg"></div>
+      <div style="height:10px"></div>
+      <button class="btn buy" id="applyBtn" onclick="askApply()">Alle Vorschläge übernehmen</button>
+      <div id="applyConfirm" style="display:none;margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--panel2)">
+        <div id="applyText" style="margin-bottom:10px"></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn buy" onclick="applyAll()">Ja, ausführen</button>
+          <button class="btn ghost" onclick="cancelApply()">Nein, abbrechen</button>
+        </div>
+      </div>
       <div class="note">Rechenregel auf die Zielgewichte aus Berkshires 13F. Ausführung: erst alle Verkäufe, dann Käufe, begrenzt durch das Bargeld. Keine Anlageempfehlung.</div>
     </div>
 
@@ -346,10 +354,19 @@ async function submitOrder(){
   await refresh();
 }
 
-async function applyAll(){
+// Step 1: show a confirmation panel with the counts, nothing is traded yet.
+function askApply(){
   const list = S ? S.rows.filter(r => r.suggest_action) : [];
   if (!list.length) return setMsg('Keine offenen Vorschläge.');
-  if (!confirm(list.length + ' Vorschläge ausführen? Erst alle Verkäufe, dann alle Käufe (Spielgeld).')) return;
+  const sells = list.filter(r => r.suggest_action === 'sell').length;
+  const buys = list.length - sells;
+  $('applyText').innerHTML = `<b>Bist du sicher?</b><br><span class="muted">${sells} Verkäufe, ${buys} Käufe. Erst alle Verkäufe, dann alle Käufe, begrenzt durch das Bargeld (Spielgeld).</span>`;
+  $('applyConfirm').style.display = 'block';
+}
+function cancelApply(){ $('applyConfirm').style.display = 'none'; }
+// Step 2: runs only after "Ja, ausführen".
+async function applyAll(){
+  cancelApply();
   try {
     const j = await getJSON('/api/apply', {method:'POST'});
     setMsg(j.trades.length + ' simulierte Orders ausgeführt.');
