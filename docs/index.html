@@ -226,11 +226,36 @@
     if (!snap) { const r = await realFetch('data.json?t=' + Date.now(), {cache: 'no-store'}); if (!r.ok) throw new Error('data.json HTTP ' + r.status); snap = await r.json(); }
     return snap;
   }
+  // Writes: a GitHub Action runs the same logic as the Mac server (order.yml -> order_run.py).
+  // The token is a fine-grained GitHub token with "Actions: read and write" on this repo, stored only in this browser.
+  async function write(u, opts){
+    const d = await load();
+    let body = {}; try { body = JSON.parse(opts.body || '{}'); } catch(e){}
+    let inputs, result;
+    if (u.startsWith('/api/trade')) {
+      inputs = {action: body.action === 'BUY' ? 'buy' : 'sell', ticker: String(body.ticker), shares: String(body.shares)};
+      result = {price: (d.state.quotes && d.state.quotes[body.ticker] || {}).price || 0, queued: true};
+    } else if (u.startsWith('/api/apply')) {
+      inputs = {action: 'apply'}; result = {trades: [], queued: true};
+    } else if (u.startsWith('/api/bot')) {
+      inputs = {action: 'bot', enabled: body.enabled ? 'true' : 'false'};
+      result = {...d.bot, enabled: !!body.enabled, queued: true};
+    } else return reply({error: 'nicht verfügbar'}, 404);
+    let t = localStorage.getItem('pd_token');
+    if (!t) { t = (prompt('GitHub-Token eingeben (wird nur in diesem Browser gespeichert):') || '').trim(); if (!t) return reply({error: 'Kein Token eingegeben.'}, 403); localStorage.setItem('pd_token', t); }
+    const r = await realFetch('https://api.github.com/repos/aozcorap/trader-paper/actions/workflows/order.yml/dispatches', {
+      method: 'POST',
+      headers: {'Authorization': 'Bearer ' + t, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json'},
+      body: JSON.stringify({ref: 'main', inputs})
+    });
+    if (r.status === 401 || r.status === 403 || r.status === 404) { localStorage.removeItem('pd_token'); return reply({error: 'GitHub hat den Token abgelehnt (HTTP ' + r.status + ').'}, 403); }
+    if (r.status !== 204) return reply({error: 'GitHub HTTP ' + r.status}, 500);
+    return reply(result);
+  }
   window.fetch = async function(url, opts){
     const u = String(url);
     if (!u.startsWith('/api/')) return realFetch(url, opts);
-    if (opts && opts.method && opts.method !== 'GET')
-      return reply({error: 'Nur auf dem Mac möglich (Orders und Bot-Schalter).'}, 403);
+    if (opts && opts.method && opts.method !== 'GET') return write(u, opts);
     const d = await load();
     if (u.startsWith('/api/state')) return reply(d.state);
     if (u.startsWith('/api/bot')) return reply(d.bot);
@@ -377,7 +402,7 @@ async function setBot(body){
   try {
     BOT = await getJSON('/api/bot', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
     renderBot();
-    setMsg(BOT.enabled ? 'Bot eingeschaltet (Spielgeld).' : 'Bot ausgeschaltet.');
+    setMsg('Bot-Auftrag gesendet. Umschaltung in ca. 1–2 Min.');
     setTimeout(refresh, 1500);
   } catch(e){ setMsg('Fehler: ' + e.message, false); }
 }
@@ -413,7 +438,7 @@ async function submitOrder(){
   try {
     const j = await getJSON('/api/trade', {method:'POST', headers:{'Content-Type':'application/json'},
       body: JSON.stringify({ticker: sym, action: side, shares: n})});
-    setMsg(`Ausgeführt: ${side==='BUY'?'Kauf':'Verkauf'} ${n} ${sym} zu ${fmt(j.price)} $`);
+    setMsg(`Auftrag gesendet: ${side==='BUY'?'Kauf':'Verkauf'} ${n} ${sym}. Ausführung in ca. 1–2 Min.`);
   } catch(e){ setMsg('Fehler: ' + e.message, false); }
   await refresh();
 }
@@ -433,7 +458,7 @@ async function applyAll(){
   cancelApply();
   try {
     const j = await getJSON('/api/apply', {method:'POST'});
-    setMsg(j.trades.length + ' simulierte Orders ausgeführt.');
+    setMsg('Auftrag gesendet. Ausführung in ca. 1–2 Min.');
   } catch(e){ setMsg('Fehler: ' + e.message, false); }
   await refresh();
 }
