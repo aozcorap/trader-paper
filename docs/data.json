@@ -396,7 +396,7 @@
     "pnl_pct": 0.0
    }
   ],
-  "fetched": "2026-12-26 16:03:04",
+  "fetched": "2026-12-26 16:12:26",
   "market": {
    "open": false,
    "next": "open",
@@ -748,6 +748,1221 @@
    "price": "33.66",
    "value": "100.98",
    "cash_after": "1441.18"
+  }
+ ],
+ "news": [
+  {
+   "tickers": [
+    "OXY"
+   ],
+   "title": "Enbridge vs. Occidental Petroleum: Which Energy Stock Is a Better Buy for 2027?",
+   "link": "https://www.fool.com/coverage/better-buy/2026/12/26/enbridge-vs-occidental-petroleum-which-energy-stock-is-a-better-buy-for-2027/?.tsrc=rss",
+   "date": "Sat, 26 Dec 2026 15:40:45 +0000"
+  },
+  {
+   "tickers": [
+    "GOOG",
+    "GOOGL"
+   ],
+   "title": "Apple Made Twice as Much Free Cash Flow as Microsoft, Meta, Alphabet and Amazon Combined",
+   "link": "https://247wallst.com/investing/2026/12/26/apple-made-twice-as-much-free-cash-flow-as-microsoft-meta-alphabet-and-amazon-combined/?.tsrc=rss",
+   "date": "Sat, 26 Dec 2026 15:38:40 +0000"
+  },
+  {
+   "tickers": [
+    "GOOG",
+    "GOOGL"
+   ],
+   "title": "Berkshire Hathaway Owns 35 Stocks. Only 1 Is a Big Bet on Artificial Intelligence (AI)",
+   "link": "https://www.fool.com/investing/2026/12/26/berkshire-hathaway-owns-35-stocks-only-1-is-a-big-bet-on-artificial-intelligence-ai/?.tsrc=rss",
+   "date": "Sat, 26 Dec 2026 15:35:02 +0000"
+  },
+  {
+   "tickers": [
+    "GOOG",
+    "GOOGL"
+   ],
+   "title": "Meta’s Muse Network Is “Running Its FB Moat Playbook” on AI Agents. That’s Great News for Meta’s Ad Business",
+   "link": "https://www.tikr.com/blog/metas-muse-network-is-running-its-fb-moat-playbook-on-ai-agents-thats-great-news-for-metas-ad-business?ref=yahoofinance&tlnk=yf-261226-453wm25f&.tsrc=rss",
+   "date": "Sat, 26 Dec 2026 15:20:25 +0000"
+  },
+  {
+   "tickers": [
+    "AAPL"
+   ],
+   "title": "Apple “Will Get Consumer AI Right,” per Josh Brown. Mark Gurman Says It Can’t Catch Up. Who’s Right?",
+   "link": "https://www.tikr.com/blog/apple-will-get-consumer-ai-right-per-josh-brown-mark-gurman-says-it-cant-catch-up-whos-right?ref=yahoofinance&tlnk=yf-261226-3wrxp6x8&.tsrc=rss",
+   "date": "Sat, 26 Dec 2026 15:20:22 +0000"
+  },
+  {
+   "tickers": [
+    "GOOG",
+    "GOOGL"
+   ],
+   "title": "4 Forever Stocks to Buy Right Now for 2027",
+   "link": "https://www.fool.com/investing/2026/12/26/4-forever-stocks-to-buy-right-now-for-2027/?.tsrc=rss",
+   "date": "Sat, 26 Dec 2026 15:05:02 +0000"
+  },
+  {
+   "tickers": [
+    "GOOG",
+    "GOOGL"
+   ],
+   "title": "Opinion: US Hyperscalers to Spend “Around $1.7 Trillion” in 2027, per Morgan Stanley’s Serena Tang. So Who Collects the Most?",
+   "link": "https://www.tikr.com/blog/opinion-us-hyperscalers-to-spend-around-1-7-trillion-in-2027-per-morgan-stanleys-serena-tang-so-who-collects-the-most?ref=yahoofinance&tlnk=yf-261226-j549cr8m&.tsrc=rss",
+   "date": "Sat, 26 Dec 2026 14:50:30 +0000"
+  },
+  {
+   "tickers": [
+    "AAPL",
+    "GOOG",
+    "GOOGL"
+   ],
+   "title": "Apple and Warren Buffett's Berkshire Hathaway were the AI trade's best hedges in 2026: Chart of the Day",
+   "link": "https://finance.yahoo.com/markets/article/apple-and-warren-buffetts-berkshire-hathaway-were-the-ai-trades-best-hedges-in-2026-chart-of-the-day-140000019.html?.tsrc=rss",
+   "date": "Sat, 26 Dec 2026 14:00:00 +0000"
+  },
+  {
+   "tickers": [
+    "GOOG",
+    "GOOGL"
+   ],
+   "title": "If Anthropic and Broadcom Are Both Worth $2 Trillion, Alphabet Stock Is a Screaming Buy",
+   "link": "https://www.fool.com/investing/2026/12/26/if-anthropic-broadcom-both-worth-usd2-trillion-alphabet-stock-is-screaming-buy/?.tsrc=rss",
+   "date": "Sat, 26 Dec 2026 12:50:02 +0000"
+  },
+  {
+   "tickers": [
+    "GOOGL"
+   ],
+   "title": "Big Tech’s Buybacks Have Collapsed This Year. That Cash Is “Flowing Into the Microns,” per Josh Brown",
+   "link": "https://www.tikr.com/blog/big-techs-buybacks-have-collapsed-this-year-that-cash-is-flowing-into-the-microns-per-josh-brown?ref=yahoofinance&tlnk=yf-261226-m5hcxq2x&.tsrc=rss",
+   "date": "Sat, 26 Dec 2026 12:20:19 +0000"
+  },
+  {
+   "tickers": [
+    "AAPL"
+   ],
+   "title": "Should You Sell Apple Stock Like Warren Buffett Did?",
+   "link": "https://www.fool.com/investing/2026/12/26/should-you-sell-apple-stock-like-warren-buffett-did/?.tsrc=rss",
+   "date": "Sat, 26 Dec 2026 11:47:02 +0000"
+  },
+  {
+   "tickers": [
+    "BAC"
+   ],
+   "title": "The Stock Market Is Flashing 4 Warning Signs At Once. Here's How I'd Invest $1,000 Right Now.",
+   "link": "https://www.fool.com/investing/2026/12/26/the-stock-market-is-flashing-4-warning-signs-at-once-here-s-how-i-d-invest-usd1-000-right-now/?.tsrc=rss",
+   "date": "Sat, 26 Dec 2026 11:36:02 +0000"
+  },
+  {
+   "tickers": [
+    "AAPL"
+   ],
+   "title": "Apple shoppers face a surprising deadline after Christmas",
+   "link": "https://www.thestreet.com/technology/apple-shoppers-face-a-surprising-deadline-after-christmas?.tsrc=rss",
+   "date": "Sat, 26 Dec 2026 02:37:00 +0000"
+  },
+  {
+   "tickers": [
+    "GOOG"
+   ],
+   "title": "Alphabet (GOOGL) Draws $2.5 Million Fine Proposal Over Unaccompanied Minors Rides",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/alphabet-googl-draws-2-5-020539455.html?.tsrc=rss",
+   "date": "Sat, 26 Dec 2026 02:05:39 +0000"
+  },
+  {
+   "tickers": [
+    "BAC"
+   ],
+   "title": "How Many Shares of Bank of America or Wells Fargo Pay $1,000 a Month in Dividends?",
+   "link": "https://www.tikr.com/blog/how-many-shares-of-bank-of-america-or-wells-fargo-pay-1000-a-month-in-dividends?ref=yahoofinancedividend&tlnk=yf-261225-j263pvc7&.tsrc=rss",
+   "date": "Fri, 25 Dec 2026 22:30:29 +0000"
+  },
+  {
+   "tickers": [
+    "AAPL"
+   ],
+   "title": "Billionaire George Soros’ Fund Increased Its Stake in One Magnificent Seven Stock by 596% While Cutting Another by 26%",
+   "link": "https://247wallst.com/investing/2026/12/25/billionaire-george-soros-fund-increased-its-stake-in-one-magnificent-seven-stock-by-596-while-cutting-another-by-26/?.tsrc=rss",
+   "date": "Fri, 25 Dec 2026 21:48:35 +0000"
+  },
+  {
+   "tickers": [
+    "KHC"
+   ],
+   "title": "A 65-Year-Old With $350,000 in Broadstone Net Lease, Kraft Heinz and Pfizer Collects $1,877 a Month in Dividends. How Safe Is Each Check?",
+   "link": "https://www.tikr.com/blog/a-65-year-old-with-350000-in-broadstone-net-lease-kraft-heinz-and-pfizer-collects-1930-a-month-in-dividends-how-safe-is-each-check?ref=yahoofinancedividend&tlnk=yf-261225-49x83wch&.tsrc=rss",
+   "date": "Fri, 25 Dec 2026 21:00:35 +0000"
+  },
+  {
+   "tickers": [
+    "KO"
+   ],
+   "title": "3 Reasons to Buy Coca-Cola Stock Before 2027",
+   "link": "https://www.fool.com/investing/2026/12/25/3-reasons-to-buy-coca-cola-stock-before-2027/?.tsrc=rss",
+   "date": "Fri, 25 Dec 2026 20:05:02 +0000"
+  },
+  {
+   "tickers": [
+    "DAL"
+   ],
+   "title": "Berkshire’s Stake In Delta Air Lines Crosses 10%. How to Play DAL Stock Now.",
+   "link": "https://www.barchart.com/story/news/9439263/berkshires-stake-in-delta-air-lines-crosses-10-how-to-play-dal-stock-now?.tsrc=rss",
+   "date": "Fri, 25 Dec 2026 18:30:03 +0000"
+  },
+  {
+   "tickers": [
+    "DAL"
+   ],
+   "title": "Some Loyalty Programs Will Hand a Late Parent’s Airline Miles to the Family With a Death Certificate. Others Erase Them, So the Terms Are Worth Reading Now",
+   "link": "https://247wallst.com/personal-finance/2026/12/25/some-loyalty-programs-will-hand-a-late-parents-airline-miles-to-the-family-with-a-death-certificate-others-erase-them-so-the-terms-are-worth-reading-now/?.tsrc=rss",
+   "date": "Fri, 25 Dec 2026 17:51:00 +0000"
+  },
+  {
+   "tickers": [
+    "KO"
+   ],
+   "title": "Market Volatility Is Accelerating as the Year Nears a Close. 3 Consumer Stocks That Have What It Takes to Weather the Storm.",
+   "link": "https://www.fool.com/investing/2026/12/25/market-volatility-is-accelerating-as-the-year-nears-a-close-3-consumer-stocks-that-have-what-it-takes-to-weather-the-storm/?.tsrc=rss",
+   "date": "Fri, 25 Dec 2026 16:50:02 +0000"
+  },
+  {
+   "tickers": [
+    "CVX"
+   ],
+   "title": "Chevron or Ingredion: I Can Only Pick One Dividend Stock for the Next 20 Years. Here’s Mine",
+   "link": "https://www.tikr.com/blog/chevron-or-ingredion-i-can-only-pick-one-dividend-stock-for-the-next-20-years-heres-mine?ref=yahoofinancedividend&tlnk=yf-261225-7j9256gx&.tsrc=rss",
+   "date": "Fri, 25 Dec 2026 16:08:57 +0000"
+  },
+  {
+   "tickers": [
+    "LEN-B"
+   ],
+   "title": "Salesforce Stock Is Having Its Worst December Ever, Weeks After Record Revenue",
+   "link": "https://247wallst.com/investing/2026/12/25/salesforce-stock-is-having-its-worst-december-ever-weeks-after-record-revenue/?.tsrc=rss",
+   "date": "Fri, 25 Dec 2026 15:03:41 +0000"
+  },
+  {
+   "tickers": [
+    "OXY"
+   ],
+   "title": "Occidental Petroleum Stock is Up - How to Play OXY's Rebound",
+   "link": "https://www.barchart.com/story/news/9438172/occidental-petroleum-stock-is-up-how-to-play-oxy-s-rebound?.tsrc=rss",
+   "date": "Fri, 25 Dec 2026 14:30:03 +0000"
+  },
+  {
+   "tickers": [
+    "DHI",
+    "LEN",
+    "LEN-B"
+   ],
+   "title": "Michael Burry Found a Homebuilder at 0.6 Times Book. It’s Not Lennar",
+   "link": "https://247wallst.com/investing/2026/12/25/michael-burry-found-a-homebuilder-at-0-6-times-book-its-not-lennar/?.tsrc=rss",
+   "date": "Fri, 25 Dec 2026 13:03:39 +0000"
+  },
+  {
+   "tickers": [
+    "DHI"
+   ],
+   "title": "Opinion: Mortgage Rates Will “Stay Above 7% in 2027.” Home Depot’s Housing Rebound Will Have to Wait",
+   "link": "https://www.tikr.com/blog/opinion-mortgage-rates-will-stay-above-7-in-2027-home-depots-housing-rebound-will-have-to-wait?ref=yahoofinance&tlnk=yf-261225-4x8qx5vv&.tsrc=rss",
+   "date": "Fri, 25 Dec 2026 12:19:06 +0000"
+  },
+  {
+   "tickers": [
+    "AAPL"
+   ],
+   "title": "Tech Tops 40% of the Market, Craig Johnson Says. That’s “Only Happened One Other Time.” Nvidia and Apple Should Worry",
+   "link": "https://www.tikr.com/blog/tech-tops-40-of-the-market-craig-johnson-says-thats-only-happened-one-other-time-nvidia-and-apple-should-worry?ref=yahoofinance&tlnk=yf-261225-4g248pfc&.tsrc=rss",
+   "date": "Fri, 25 Dec 2026 12:07:05 +0000"
+  },
+  {
+   "tickers": [
+    "AAPL"
+   ],
+   "title": "Apple Could “Become the Kings of Local AI,” Says Hugging Face’s CEO. That’s Why It Can Skip the Capex Race",
+   "link": "https://www.tikr.com/blog/apple-could-become-the-kings-of-local-ai-says-hugging-faces-ceo-thats-why-it-can-skip-the-capex-race?ref=yahoofinance&tlnk=yf-261225-mjhcp799&.tsrc=rss",
+   "date": "Fri, 25 Dec 2026 12:06:18 +0000"
+  },
+  {
+   "tickers": [
+    "CVX"
+   ],
+   "title": "Oil Majors Face Growing Investor Interest in New Projects as Combined Cash Holdings Reach $138.6 Billion",
+   "link": "https://investorshub.advfn.com/market-news/article/42228/oil-majors-face-growing-investor-interest-in-new-projects-as-combined-cash-holdings-reach-138-6-billion?.tsrc=rss",
+   "date": "Fri, 25 Dec 2026 11:14:00 +0000"
+  },
+  {
+   "tickers": [
+    "AAPL"
+   ],
+   "title": "$10,000 In A Savings Account Earned Just $37 In 2026. It Still Beat Bitcoin, Gold And Several Big Tech Stocks.",
+   "link": "https://www.ibtimes.com/savings-account-outperformed-bitcoin-gold-nvidia-2026-3811217?.tsrc=rss",
+   "date": "Fri, 25 Dec 2026 11:11:01 +0000"
+  },
+  {
+   "tickers": [
+    "DAL"
+   ],
+   "title": "United, Delta, and American are slashing economy seats as wealthy flyers now generate half of airline revenue",
+   "link": "https://finance.yahoo.com/economy/articles/united-delta-american-slashing-economy-110000179.html?.tsrc=rss",
+   "date": "Fri, 25 Dec 2026 11:00:00 +0000"
+  },
+  {
+   "tickers": [
+    "LLYVA"
+   ],
+   "title": "Atlanta Braves Holdings (BATRK) Stock Looks Overvalued Against Current Sales",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/atlanta-braves-holdings-batrk-stock-100617145.html?.tsrc=rss",
+   "date": "Fri, 25 Dec 2026 10:06:17 +0000"
+  },
+  {
+   "tickers": [
+    "BAC"
+   ],
+   "title": "Bank of America Stock And 2 Banks to Watch as Fed Rate Pressure Builds",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/bank-america-stock-2-banks-051421628.html?.tsrc=rss",
+   "date": "Fri, 25 Dec 2026 05:14:21 +0000"
+  },
+  {
+   "tickers": [
+    "KR"
+   ],
+   "title": "Trump Moves to Curb White-Collar Job Offshoring, Puts Kroger, Microsoft Under Scrutiny",
+   "link": "https://finance.yahoo.com/economy/policy/articles/trump-moves-curb-white-collar-044240702.html?.tsrc=rss",
+   "date": "Fri, 25 Dec 2026 04:42:40 +0000"
+  },
+  {
+   "tickers": [
+    "DAL"
+   ],
+   "title": "Delta makes a timely move as Christmas travel unravels",
+   "link": "https://www.thestreet.com/investing/delta-air-lines-holiday-flight-cancellations-travel-credits?.tsrc=rss",
+   "date": "Fri, 25 Dec 2026 03:33:00 +0000"
+  },
+  {
+   "tickers": [
+    "KO"
+   ],
+   "title": "Here's How Many Shares of Coca-Cola You'd Need for $10,000 in Yearly Dividends",
+   "link": "https://www.fool.com/investing/2026/12/24/here-s-how-many-shares-of-coca-cola-you-d-need-for-usd10-000-in-yearly-dividends/?.tsrc=rss",
+   "date": "Thu, 24 Dec 2026 23:20:02 +0000"
+  },
+  {
+   "tickers": [
+    "AXP"
+   ],
+   "title": "American Express Stock: Are Credit Card Delinquencies Rising?",
+   "link": "https://www.fool.com/investing/2026/12/24/american-express-stock-are-credit-card-delinquencies-rising/?.tsrc=rss",
+   "date": "Thu, 24 Dec 2026 22:50:02 +0000"
+  },
+  {
+   "tickers": [
+    "KHC"
+   ],
+   "title": "A $300,000 Portfolio in Pfizer, Plains All American and Kraft Heinz Pays $19,730 a Year in Dividends. Here’s What Happens if One Cuts",
+   "link": "https://www.tikr.com/blog/a-300000-portfolio-in-pfizer-plains-all-american-and-kraft-heinz-pays-20337-a-year-in-dividends-heres-what-happens-if-one-cuts?ref=yahoofinancedividend&tlnk=yf-261224-h6jqrvq9&.tsrc=rss",
+   "date": "Thu, 24 Dec 2026 22:36:53 +0000"
+  },
+  {
+   "tickers": [
+    "AXP"
+   ],
+   "title": "American Express (AXP) Exceeds Market Returns: Some Facts to Consider",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/american-express-axp-exceeds-market-215003904.html?.tsrc=rss",
+   "date": "Thu, 24 Dec 2026 21:50:03 +0000"
+  },
+  {
+   "tickers": [
+    "OXY"
+   ],
+   "title": "Occidental Petroleum (OXY) Rises Higher Than Market: Key Facts",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/occidental-petroleum-oxy-rises-higher-215002948.html?.tsrc=rss",
+   "date": "Thu, 24 Dec 2026 21:50:02 +0000"
+  },
+  {
+   "tickers": [
+    "KO"
+   ],
+   "title": "The Ultimate Set-It-and-Forget-It Dividend Stock for 2027",
+   "link": "https://www.fool.com/investing/2026/12/24/the-ultimate-set-it-and-forget-it-dividend-stock-for-2027/?.tsrc=rss",
+   "date": "Thu, 24 Dec 2026 20:50:02 +0000"
+  },
+  {
+   "tickers": [
+    "NUE"
+   ],
+   "title": "Nucor’s CEO Wants to Sell $4.2 Million of Stock Near a Record. Should You?",
+   "link": "https://247wallst.com/investing/2026/12/24/nucors-ceo-wants-to-sell-4-2-million-of-stock-near-a-record-should-you/?.tsrc=rss",
+   "date": "Thu, 24 Dec 2026 20:32:32 +0000"
+  },
+  {
+   "tickers": [
+    "AXP"
+   ],
+   "title": "Investors shouldn't obsess over CEOs. Look at Nvidia and American Express.",
+   "link": "https://finance.yahoo.com/video/investors-shouldnt-obsess-over-ceos-look-at-nvidia-and-american-express-183727717.html?.tsrc=rss",
+   "date": "Thu, 24 Dec 2026 18:37:27 +0000"
+  },
+  {
+   "tickers": [
+    "CVX"
+   ],
+   "title": "Newell Brands or Chevron: The One Dividend Stock I’d Hold for the Next 20 Years",
+   "link": "https://www.tikr.com/blog/newell-brands-or-chevron-the-one-dividend-stock-id-hold-for-the-next-20-years?ref=yahoofinancedividend&tlnk=yf-261224-24jph2wv&.tsrc=rss",
+   "date": "Thu, 24 Dec 2026 18:07:09 +0000"
+  },
+  {
+   "tickers": [
+    "JEF"
+   ],
+   "title": "Buy Anthropic Near $153: Jefferies Calls for $165 After an 11% Pop — Scale In Above $140, Trim Near $185",
+   "link": "https://247wallst.com/investing/2026/12/24/buy-anthropic-near-153-jefferies-calls-for-165-after-an-11-pop-scale-in-above-140-trim-near-185/?.tsrc=rss",
+   "date": "Thu, 24 Dec 2026 17:46:54 +0000"
+  },
+  {
+   "tickers": [
+    "JEF"
+   ],
+   "title": "Jefferies Doubles Down on Anthropic Stock After Breakthrough",
+   "link": "https://finance.yahoo.com/technology/ai/articles/jefferies-doubles-down-anthropic-stock-173850490.html?.tsrc=rss",
+   "date": "Thu, 24 Dec 2026 17:38:50 +0000"
+  },
+  {
+   "tickers": [
+    "JEF"
+   ],
+   "title": "Jefferies Cut Its TeraWulf Target to $12 From $14. It Still Sees Upside",
+   "link": "https://www.tikr.com/blog/jefferies-cut-its-terawulf-target-to-12-from-14-it-still-sees-upside?ref=yahoofinance&tlnk=yf-261224-jfcm39m9&.tsrc=rss",
+   "date": "Thu, 24 Dec 2026 17:17:31 +0000"
+  },
+  {
+   "tickers": [
+    "BAC"
+   ],
+   "title": "Better Dividend Stock for Retirees: Bank of America vs. Cohen & Steers",
+   "link": "https://www.tikr.com/blog/better-dividend-stock-for-retirees-bank-of-america-vs-cohen-steers?ref=yahoofinancedividend&tlnk=yf-261224-63gg5hw9&.tsrc=rss",
+   "date": "Thu, 24 Dec 2026 17:06:58 +0000"
+  },
+  {
+   "tickers": [
+    "AXP"
+   ],
+   "title": "VIRT vs. AXP: Which Stock Is the Better Value Option?",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/virt-vs-axp-stock-better-154004231.html?.tsrc=rss",
+   "date": "Thu, 24 Dec 2026 15:40:04 +0000"
+  },
+  {
+   "tickers": [
+    "KO"
+   ],
+   "title": "How Raised Earnings Outlook At Coca Cola Stock Has Changed Its Investment Story",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/raised-earnings-outlook-coca-cola-151125019.html?.tsrc=rss",
+   "date": "Thu, 24 Dec 2026 15:11:25 +0000"
+  },
+  {
+   "tickers": [
+    "COF"
+   ],
+   "title": "Capital One’s Discover Deal Is Paying Off, So Why Is the Stock Struggling?",
+   "link": "https://www.marketbeat.com/articles/capital-ones-discover-deal-is-paying-off-so-why-is-the-stock-struggling/?utm_source=yahoofinance&utm_medium=yahoofinance&.tsrc=rss",
+   "date": "Thu, 24 Dec 2026 14:55:00 +0000"
+  },
+  {
+   "tickers": [
+    "CVX"
+   ],
+   "title": "Why ExxonMobil's Low Debt Matters in a Volatile Energy Market",
+   "link": "https://finance.yahoo.com/energy/articles/why-exxonmobils-low-debt-matters-141400776.html?.tsrc=rss",
+   "date": "Thu, 24 Dec 2026 14:14:00 +0000"
+  },
+  {
+   "tickers": [
+    "AXP"
+   ],
+   "title": "American Express (AXP) Brings Amex Offers Into ChatGPT For Cardholders",
+   "link": "https://finance.yahoo.com/technology/ai/articles/american-express-axp-brings-amex-140800755.html?.tsrc=rss",
+   "date": "Thu, 24 Dec 2026 14:08:00 +0000"
+  },
+  {
+   "tickers": [
+    "CB"
+   ],
+   "title": "CB's Proposed ASSA Deal to Expand Overseas General Insurance Business",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/cbs-proposed-assa-deal-expand-134300743.html?.tsrc=rss",
+   "date": "Thu, 24 Dec 2026 13:43:00 +0000"
+  },
+  {
+   "tickers": [
+    "CVX"
+   ],
+   "title": "4 Integrated Energy Stocks Backed by Favorable Industry Trends",
+   "link": "https://finance.yahoo.com/energy/articles/4-integrated-energy-stocks-backed-132600454.html?.tsrc=rss",
+   "date": "Thu, 24 Dec 2026 13:26:00 +0000"
+  },
+  {
+   "tickers": [
+    "DAL"
+   ],
+   "title": "Delta Air Lines (DAL) Stock May Be Undervalued As A Big Investor Lifts Its Stake",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/delta-air-lines-dal-stock-130833503.html?.tsrc=rss",
+   "date": "Thu, 24 Dec 2026 13:08:33 +0000"
+  },
+  {
+   "tickers": [
+    "CVX"
+   ],
+   "title": "Here is What to Know Beyond Why Chevron Corporation (CVX) is a Trending Stock",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/know-beyond-why-chevron-corporation-130008869.html?.tsrc=rss",
+   "date": "Thu, 24 Dec 2026 13:00:08 +0000"
+  },
+  {
+   "tickers": [
+    "CVX"
+   ],
+   "title": "Chevron Is Up 39% in a Year. Mizuho Sees Another 26%",
+   "link": "https://www.tikr.com/blog/chevron-is-up-39-in-a-year-mizuho-sees-another-26?ref=yahoofinance&tlnk=yf-261224-5m98g7m3&.tsrc=rss",
+   "date": "Thu, 24 Dec 2026 12:59:08 +0000"
+  },
+  {
+   "tickers": [
+    "KR"
+   ],
+   "title": "Kroger makes major Christmas decision shoppers need to know",
+   "link": "https://www.thestreet.com/retail/kroger-closing-early-christmas-eve-closed-christmas-day-shoppers-need-to-know?.tsrc=rss",
+   "date": "Thu, 24 Dec 2026 12:00:00 +0000"
+  },
+  {
+   "tickers": [
+    "LEN-B"
+   ],
+   "title": "Earnings Calendar and Analysis for This Week",
+   "link": "https://www.kiplinger.com/investing/stocks/17494/next-week-earnings-calendar-stocks?.tsrc=rss",
+   "date": "Thu, 24 Dec 2026 11:48:43 +0000"
+  },
+  {
+   "tickers": [
+    "CVX"
+   ],
+   "title": "Why Is Chevron (CVX) Exploring Gas In Kazakhstan With Global Partners?",
+   "link": "https://finance.yahoo.com/energy/articles/why-chevron-cvx-exploring-gas-100842056.html?.tsrc=rss",
+   "date": "Thu, 24 Dec 2026 10:08:42 +0000"
+  },
+  {
+   "tickers": [
+    "LEN",
+    "LEN-B"
+   ],
+   "title": "Should Weaker Outlook Require Action From Lennar (LEN) Investors?",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/weaker-outlook-require-action-lennar-071357225.html?.tsrc=rss",
+   "date": "Thu, 24 Dec 2026 07:13:57 +0000"
+  },
+  {
+   "tickers": [
+    "M"
+   ],
+   "title": "Is Macy's open on Christmas Day 2026?",
+   "link": "https://www.thestreet.com/retail/is-macys-open-on-christmas-day-2026?.tsrc=rss",
+   "date": "Thu, 24 Dec 2026 06:00:00 +0000"
+  },
+  {
+   "tickers": [
+    "NUE"
+   ],
+   "title": "The Zacks Analyst Blog Highlights Assurant, BrightSpring, United Rentals, Nucor and Humana",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/zacks-analyst-blog-highlights-assurant-050700739.html?.tsrc=rss",
+   "date": "Thu, 24 Dec 2026 05:07:00 +0000"
+  },
+  {
+   "tickers": [
+    "BAC"
+   ],
+   "title": "24% Upside for Coherent After the Chip-Curb Selloff? Bank of America Thinks So, and Here’s How",
+   "link": "https://www.tikr.com/blog/24-upside-for-coherent-after-the-chip-curb-selloff-bank-of-america-thinks-so-and-heres-how?ref=yahoofinance&tlnk=yf-261224-g8w7wv3m&.tsrc=rss",
+   "date": "Thu, 24 Dec 2026 01:50:23 +0000"
+  },
+  {
+   "tickers": [
+    "COF"
+   ],
+   "title": "Jim Cramer Says He May Have to Buy Capital One After Its Discover Deal Adds 24 Million Cardholders",
+   "link": "https://247wallst.com/investing/2026/12/23/jim-cramer-says-he-may-have-to-buy-capital-one-after-its-discover-deal-adds-24-million-cardholders/?.tsrc=rss",
+   "date": "Thu, 24 Dec 2026 00:07:20 +0000"
+  },
+  {
+   "tickers": [
+    "AXP"
+   ],
+   "title": "The 3 Best Comeback Stocks to Buy for 2027",
+   "link": "https://www.fool.com/investing/2026/12/23/the-3-best-comeback-stocks-to-buy-for-2027/?.tsrc=rss",
+   "date": "Wed, 23 Dec 2026 22:32:01 +0000"
+  },
+  {
+   "tickers": [
+    "BAC"
+   ],
+   "title": "3 Cybersecurity Stocks Reaching New Highs: Is There More Upside Ahead?",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/3-cybersecurity-stocks-reaching-highs-223200916.html?.tsrc=rss",
+   "date": "Wed, 23 Dec 2026 22:32:00 +0000"
+  },
+  {
+   "tickers": [
+    "JEF"
+   ],
+   "title": "Stock Market Today, Dec. 23: Anthropic Rises on Bullish Sentiment from Wall Street Analysts",
+   "link": "https://www.fool.com/coverage/stock-market-today/2026/12/23/stock-market-today-dec-23-anthropic-rises-on-bullish-sentiment-from-wall-street-analysts/?.tsrc=rss",
+   "date": "Wed, 23 Dec 2026 22:26:40 +0000"
+  },
+  {
+   "tickers": [
+    "OXY"
+   ],
+   "title": "Five Years in Occidental Petroleum Turned $1,000 Into More Than $1,800. Ten Years Turned It Into Less Than $1,000",
+   "link": "https://247wallst.com/investing/2026/12/23/five-years-in-occidental-petroleum-turned-1000-into-more-than-1800-ten-years-turned-it-into-less-than-1000/?.tsrc=rss",
+   "date": "Wed, 23 Dec 2026 21:46:37 +0000"
+  },
+  {
+   "tickers": [
+    "NUE"
+   ],
+   "title": "Goldman Sachs Flags a Hidden Opportunity in Steel Stocks",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/goldman-sachs-flags-hidden-opportunity-211300761.html?.tsrc=rss",
+   "date": "Wed, 23 Dec 2026 21:13:00 +0000"
+  },
+  {
+   "tickers": [
+    "LEN",
+    "LEN-B"
+   ],
+   "title": "LEN, DHI, PHM Stock In Focus: US Homebuilder Lennar Set For Worst Year Since 2008, While Most Real Estate Stocks Tumble Amid Sales Lull",
+   "link": "https://stocktwits.com/news-articles/markets/equity/len-dhi-phm-stock-in-focus-us-homebuilder-lennar-set-for-worst-year-since-2008-while-most-real-estate-stocks-tumble-amid-sales-lull/cNdKy1eRa7R?.tsrc=rss",
+   "date": "Wed, 23 Dec 2026 20:41:45 +0000"
+  },
+  {
+   "tickers": [
+    "JEF"
+   ],
+   "title": "Jefferies Backs Anthropic Stock at $165 as Michael Burry Weighs a Short",
+   "link": "https://finance.yahoo.com/technology/ai/articles/jefferies-backs-anthropic-stock-165-201902275.html?.tsrc=rss",
+   "date": "Wed, 23 Dec 2026 20:19:02 +0000"
+  },
+  {
+   "tickers": [
+    "BAC"
+   ],
+   "title": "Why Bank of America Calls Quantinuum (QNT) “Current Performance Leader”",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/why-bank-america-calls-quantinuum-201546931.html?.tsrc=rss",
+   "date": "Wed, 23 Dec 2026 20:15:46 +0000"
+  },
+  {
+   "tickers": [
+    "BAC"
+   ],
+   "title": "Bank of America Cut Oklo (OKLO) but Kept Its Buy. Why?",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/bank-america-cut-oklo-oklo-201544178.html?.tsrc=rss",
+   "date": "Wed, 23 Dec 2026 20:15:44 +0000"
+  },
+  {
+   "tickers": [
+    "OXY"
+   ],
+   "title": "Here’s What Drove Occidental Petroleum’s (OXY) Outperformance",
+   "link": "https://finance.yahoo.com/energy/articles/drove-occidental-petroleum-oxy-outperformance-184332677.html?.tsrc=rss",
+   "date": "Wed, 23 Dec 2026 18:43:32 +0000"
+  },
+  {
+   "tickers": [
+    "KO"
+   ],
+   "title": "Coca-Cola Stock Prediction: A New All-Time High Is Within Reach",
+   "link": "https://247wallst.com/investing/2026/12/23/coca-cola-stock-prediction-a-new-all-time-high-is-within-reach/?.tsrc=rss",
+   "date": "Wed, 23 Dec 2026 18:03:11 +0000"
+  },
+  {
+   "tickers": [
+    "NUE"
+   ],
+   "title": "Where Did Nucor Stock's Gains Really Come From?",
+   "link": "https://www.trefis.com/stock/nue/articles/638013/where-did-nucor-stock-s-gains-really-come-from/2026-12-23?.tsrc=rss",
+   "date": "Wed, 23 Dec 2026 18:00:04 +0000"
+  },
+  {
+   "tickers": [
+    "AXP"
+   ],
+   "title": "American Express Cost Last December’s Buyers Nearly $200 on Every $1,000, While 2016 Buyers Have More Than Quadrupled Their Money",
+   "link": "https://247wallst.com/investing/2026/12/23/american-express-cost-last-decembers-buyers-nearly-200-on-every-1000-while-2016-buyers-have-more-than-quadrupled-their-money/?.tsrc=rss",
+   "date": "Wed, 23 Dec 2026 17:35:29 +0000"
+  },
+  {
+   "tickers": [
+    "LEN-B"
+   ],
+   "title": "Worthington Is Building a Rally on Shaky Housing Market Foundations",
+   "link": "https://www.marketbeat.com/articles/worthington-is-building-a-rally-on-shaky-housing-market-foundations/?utm_source=yahoofinance&utm_medium=yahoofinance&.tsrc=rss",
+   "date": "Wed, 23 Dec 2026 16:40:00 +0000"
+  },
+  {
+   "tickers": [
+    "NUE"
+   ],
+   "title": "Nucor (NUE) Is In Focus Again, What Is The Market Watching?",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/nucor-nue-focus-again-market-160816511.html?.tsrc=rss",
+   "date": "Wed, 23 Dec 2026 16:08:16 +0000"
+  },
+  {
+   "tickers": [
+    "KHC"
+   ],
+   "title": "Rethink Promotes 3 Creatives To Senior Management",
+   "link": "https://www.mediapost.com/publications/article/420278/rethink-promotes-3-creatives-to-senior-management.html?.tsrc=rss",
+   "date": "Wed, 23 Dec 2026 16:00:00 +0000"
+  },
+  {
+   "tickers": [
+    "MCO"
+   ],
+   "title": "Billionaire Chris Hohn Has Nearly a Quarter of His $49.6 Billion Portfolio in Just 2 Financial Stocks",
+   "link": "https://247wallst.com/investing/2026/12/23/billionaire-chris-hohn-has-nearly-a-quarter-of-his-49-6-billion-portfolio-in-just-2-financial-stocks/?.tsrc=rss",
+   "date": "Wed, 23 Dec 2026 15:33:12 +0000"
+  },
+  {
+   "tickers": [
+    "COF"
+   ],
+   "title": "Why Your Next Car Search Could Be Big Business for Capital One",
+   "link": "https://www.marketbeat.com/articles/why-your-next-car-search-could-be-big-business-for-capital-one/?utm_source=yahoofinance&utm_medium=yahoofinance&.tsrc=rss",
+   "date": "Wed, 23 Dec 2026 14:55:00 +0000"
+  },
+  {
+   "tickers": [
+    "JEF"
+   ],
+   "title": "Top USA Chemicals Stocks Ranked by Jefferies",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/top-usa-chemicals-stocks-ranked-135848537.html?.tsrc=rss",
+   "date": "Wed, 23 Dec 2026 13:58:48 +0000"
+  },
+  {
+   "tickers": [
+    "NUE"
+   ],
+   "title": "NUE vs. CMC: Which Steel Stock Deserves a Spot in Your Portfolio?",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/nue-vs-cmc-steel-stock-134500692.html?.tsrc=rss",
+   "date": "Wed, 23 Dec 2026 13:45:00 +0000"
+  },
+  {
+   "tickers": [
+    "KO"
+   ],
+   "title": "Why A Slice Of Coca-Cola Steadies A Tech Portfolio",
+   "link": "https://www.trefis.com/stock/ko/articles/637914/why-a-slice-of-coca-cola-steadies-a-tech-portfolio/2026-12-23?.tsrc=rss",
+   "date": "Wed, 23 Dec 2026 13:40:04 +0000"
+  },
+  {
+   "tickers": [
+    "OXY"
+   ],
+   "title": "Should You Buy OXY For Its Free Cash Flow?",
+   "link": "https://www.trefis.com/stock/oxy/articles/637894/should-you-buy-oxy-for-its-free-cash-flow/2026-12-23?.tsrc=rss",
+   "date": "Wed, 23 Dec 2026 12:40:11 +0000"
+  },
+  {
+   "tickers": [
+    "DVA"
+   ],
+   "title": "Is DaVita Stock Outperforming the Nasdaq?",
+   "link": "https://www.barchart.com/story/news/9409840/is-davita-stock-outperforming-the-nasdaq?.tsrc=rss",
+   "date": "Wed, 23 Dec 2026 12:05:12 +0000"
+  },
+  {
+   "tickers": [
+    "LEN-B"
+   ],
+   "title": "How Much Could You Lose In KB Home Stock?",
+   "link": "https://www.trefis.com/stock/kbh/articles/637880/how-much-could-you-lose-in-kb-home-stock/2026-12-23?.tsrc=rss",
+   "date": "Wed, 23 Dec 2026 11:40:06 +0000"
+  },
+  {
+   "tickers": [
+    "KO"
+   ],
+   "title": "Coca-Cola vs. Lululemon: Coca-Cola Is Raising Its Profit Outlook While Lululemon Faces a Major Reset. Which Stock Wins in 2027?",
+   "link": "https://www.fool.com/coverage/better-buy/2026/12/23/coca-cola-vs-lululemon-athletica-which-stock-is-a-better-buy-for-2027/?.tsrc=rss",
+   "date": "Wed, 23 Dec 2026 11:20:02 +0000"
+  },
+  {
+   "tickers": [
+    "AXP"
+   ],
+   "title": "American Express Faces a Major Test Amid CEO Lawsuit",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/american-express-faces-major-test-104955378.html?.tsrc=rss",
+   "date": "Wed, 23 Dec 2026 10:49:55 +0000"
+  },
+  {
+   "tickers": [
+    "DAL"
+   ],
+   "title": "Greg Abel's Berkshire Spent $308.4 Million on Delta in 3 Days and Now Owns More Than 10% of the Airline",
+   "link": "https://www.fool.com/investing/2026/12/23/greg-abel-s-berkshire-spent-usd308-4-million-on-delta-in-3-days-and-now-owns-more-than-10-of-the-airline/?.tsrc=rss",
+   "date": "Wed, 23 Dec 2026 08:05:01 +0000"
+  },
+  {
+   "tickers": [
+    "DVA"
+   ],
+   "title": "The Zacks Analyst Blog Highlights RadNet, LifeStance , Addus, DaVita  and Quest",
+   "link": "https://finance.yahoo.com/healthcare/articles/zacks-analyst-blog-highlights-radnet-072500847.html?.tsrc=rss",
+   "date": "Wed, 23 Dec 2026 07:25:00 +0000"
+  },
+  {
+   "tickers": [
+    "LPX"
+   ],
+   "title": "Louisiana Pacific (LPX) Stock Looks About Right Following Its 17% Slide",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/louisiana-pacific-lpx-stock-looks-061001612.html?.tsrc=rss",
+   "date": "Wed, 23 Dec 2026 06:10:01 +0000"
+  },
+  {
+   "tickers": [
+    "COF"
+   ],
+   "title": "Carvana Is the Real Loser in Capital One’s $993 Million Cars.com Deal",
+   "link": "https://www.tikr.com/blog/capital-one-cars-com-deal-carvana-stock?ref=yahoofinance&tlnk=yf-261223-6h9vg4jh&.tsrc=rss",
+   "date": "Wed, 23 Dec 2026 02:55:27 +0000"
+  },
+  {
+   "tickers": [
+    "COF"
+   ],
+   "title": "Cars.com (CARS) Stock Sees Modest Fair Value Lift After Capital One Deal",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/cars-com-cars-stock-sees-010845576.html?.tsrc=rss",
+   "date": "Wed, 23 Dec 2026 01:08:45 +0000"
+  },
+  {
+   "tickers": [
+    "DAL"
+   ],
+   "title": "Jim Cramer makes emphatic buy call on major airline stock",
+   "link": "https://www.thestreet.com/investing/stocks/dal-delta-air-lines-jim-cramer-calls-delta-best-airline-says-he-would-buy-own-stock?.tsrc=rss",
+   "date": "Wed, 23 Dec 2026 01:03:00 +0000"
+  },
+  {
+   "tickers": [
+    "NUE"
+   ],
+   "title": "Nucor’s 54-Year Dividend Streak Sends a Powerful Signal as Buybacks Top $500 Million",
+   "link": "https://www.barchart.com/story/news/9404045/nucors-54-year-dividend-streak-sends-a-powerful-signal-as-buybacks-top-500-million?.tsrc=rss",
+   "date": "Wed, 23 Dec 2026 00:30:02 +0000"
+  },
+  {
+   "tickers": [
+    "DAL"
+   ],
+   "title": "Ready to make a move? Atmos™ Rewards will match your status",
+   "link": "https://finance.yahoo.com/media-advertising/articles/ready-move-atmos-rewards-match-233100398.html?.tsrc=rss",
+   "date": "Tue, 22 Dec 2026 23:31:00 +0000"
+  },
+  {
+   "tickers": [
+    "DVA"
+   ],
+   "title": "DaVita Welcomes K-LEAD, Calls for Continued Progress in Improving Kidney Care Outcomes and Affordability",
+   "link": "https://finance.yahoo.com/healthcare/articles/davita-welcomes-k-lead-calls-205400464.html?.tsrc=rss",
+   "date": "Tue, 22 Dec 2026 20:54:00 +0000"
+  },
+  {
+   "tickers": [
+    "NYT"
+   ],
+   "title": "BofA Trails Rivals With $82 New York Times Target",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/bofa-trails-rivals-82-york-180418036.html?.tsrc=rss",
+   "date": "Tue, 22 Dec 2026 18:04:18 +0000"
+  },
+  {
+   "tickers": [
+    "KHC"
+   ],
+   "title": "Retirees Chasing Kraft Heinz’s 6.9% Yield Should Know the Stock Has Lost Half Its Value in 10 Years",
+   "link": "https://247wallst.com/investing/2026/12/22/retirees-chasing-kraft-heinzs-6-9-yield-should-know-the-stock-has-lost-half-its-value-in-10-years/?.tsrc=rss",
+   "date": "Tue, 22 Dec 2026 17:47:20 +0000"
+  },
+  {
+   "tickers": [
+    "COF"
+   ],
+   "title": "Capital One to buy auto retailer Cars.com for nearly $1B in all-cash deal",
+   "link": "https://www.wardsauto.com/news/capital-one-to-buy-auto-retailer-carscom-for-nearly-1b-in-all-cash-deal/886513/?.tsrc=rss",
+   "date": "Tue, 22 Dec 2026 17:43:00 +0000"
+  },
+  {
+   "tickers": [
+    "JEF"
+   ],
+   "title": "Lululemon's brand health is deteriorating despite product improvements, Jefferies warns",
+   "link": "https://www.proactiveinvestors.com/companies/news/1103994/lululemon-s-brand-health-is-deteriorating-despite-product-improvements-jefferies-warns-1103994.html?.tsrc=rss",
+   "date": "Tue, 22 Dec 2026 17:27:00 +0000"
+  },
+  {
+   "tickers": [
+    "KR"
+   ],
+   "title": "Kroger supports communities through charitable giving and food rescue",
+   "link": "https://finance.yahoo.com/small-business/articles/kroger-supports-communities-charitable-giving-170000618.html?.tsrc=rss",
+   "date": "Tue, 22 Dec 2026 17:00:00 +0000"
+  },
+  {
+   "tickers": [
+    "LEN",
+    "LEN-B"
+   ],
+   "title": "Lennar Profit Outlook Cut on Weaker 2027 Prices, Deliveries, Morgan Stanley Says",
+   "link": "https://finance.yahoo.com/real-estate/articles/lennar-profit-outlook-cut-weaker-163514958.html?.tsrc=rss",
+   "date": "Tue, 22 Dec 2026 16:35:14 +0000"
+  },
+  {
+   "tickers": [
+    "M"
+   ],
+   "title": "Wolverine Adds Former Macy’s Finance Head Felicia Williams to Its Board",
+   "link": "https://wwd.com/footwear-news/shoe-industry-news/wolverine-worldwide-felicia-williams-board-appointment-1239509757/?.tsrc=rss",
+   "date": "Tue, 22 Dec 2026 16:27:47 +0000"
+  },
+  {
+   "tickers": [
+    "LEN"
+   ],
+   "title": "Lennar Faces Weaker Demand, Margin Pressure, Morgan Stanley Says",
+   "link": "https://finance.yahoo.com/real-estate/articles/lennar-faces-weaker-demand-margin-160125448.html?.tsrc=rss",
+   "date": "Tue, 22 Dec 2026 16:01:25 +0000"
+  },
+  {
+   "tickers": [
+    "NUE"
+   ],
+   "title": "What Makes Nucor (NUE) a Strong Momentum Stock: Buy Now?",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/makes-nucor-nue-strong-momentum-160003176.html?.tsrc=rss",
+   "date": "Tue, 22 Dec 2026 16:00:03 +0000"
+  },
+  {
+   "tickers": [
+    "LEN"
+   ],
+   "title": "Lennar Stock Dives 29% in Past 6 Months: Should Investors Steer Clear?",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/lennar-stock-dives-29-past-155800307.html?.tsrc=rss",
+   "date": "Tue, 22 Dec 2026 15:58:00 +0000"
+  },
+  {
+   "tickers": [
+    "NYT"
+   ],
+   "title": "New York Times Poised for 2027 Growth on Strong Digital Business, Letterboxd Deal, BofA Says",
+   "link": "https://finance.yahoo.com/media-advertising/articles/york-times-poised-2027-growth-155009812.html?.tsrc=rss",
+   "date": "Tue, 22 Dec 2026 15:50:09 +0000"
+  },
+  {
+   "tickers": [
+    "COF"
+   ],
+   "title": "Will the Cars.com Buyout Give COF a Competitive Edge in Auto Lending?",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/cars-com-buyout-cof-competitive-145200364.html?.tsrc=rss",
+   "date": "Tue, 22 Dec 2026 14:52:00 +0000"
+  },
+  {
+   "tickers": [
+    "JEF"
+   ],
+   "title": "Jefferies Cuts 11 U.S. Rates Trading Jobs: Can It Contain Costs?",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/jefferies-cuts-11-u-rates-144700295.html?.tsrc=rss",
+   "date": "Tue, 22 Dec 2026 14:47:00 +0000"
+  },
+  {
+   "tickers": [
+    "CB"
+   ],
+   "title": "Chubb to Acquire ASSA Seguros, Grupo ASSA's Insurance Business and the #1 Privately Held Insurer in Central America, for $1.2 Billion",
+   "link": "https://finance.yahoo.com/healthcare/articles/chubb-acquire-assa-seguros-grupo-140000461.html?.tsrc=rss",
+   "date": "Tue, 22 Dec 2026 14:00:00 +0000"
+  },
+  {
+   "tickers": [
+    "CB"
+   ],
+   "title": "Raymond James lifts Hartford and Kemper, cuts Chubb in 2027 insurance outlook",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/raymond-james-lifts-hartford-kemper-131317795.html?.tsrc=rss",
+   "date": "Tue, 22 Dec 2026 13:13:17 +0000"
+  },
+  {
+   "tickers": [
+    "LEN"
+   ],
+   "title": "The Lesser-Known Berkshire Hathaway Dividend Stocks Most Investors Overlook",
+   "link": "https://247wallst.com/investing/2026/12/22/the-lesser-known-berkshire-hathaway-dividend-stocks-most-investors-overlook/?.tsrc=rss",
+   "date": "Tue, 22 Dec 2026 13:00:52 +0000"
+  },
+  {
+   "tickers": [
+    "OXY"
+   ],
+   "title": "Here is What to Know Beyond Why Occidental Petroleum Corporation (OXY) is a Trending Stock",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/know-beyond-why-occidental-petroleum-130003370.html?.tsrc=rss",
+   "date": "Tue, 22 Dec 2026 13:00:03 +0000"
+  },
+  {
+   "tickers": [
+    "COF"
+   ],
+   "title": "10% Card Rate Cap Would Hit Capital One Most",
+   "link": "https://www.trefis.com/stock/cof/articles/636947/a-10-card-rate-cap-would-save-1-236-on-a-10-000-balance-who-pays/2026-12-22?.tsrc=rss",
+   "date": "Tue, 22 Dec 2026 12:30:55 +0000"
+  },
+  {
+   "tickers": [
+    "LEN"
+   ],
+   "title": "Bear of the Day: Lennar (LEN)",
+   "link": "https://finance.yahoo.com/real-estate/articles/bear-day-lennar-len-100000430.html?.tsrc=rss",
+   "date": "Tue, 22 Dec 2026 10:00:00 +0000"
+  },
+  {
+   "tickers": [
+    "SIRI"
+   ],
+   "title": "Congressman vs. Buffett: Elected Official Cashes Out of One of Legendary Investor's Favorite Stocks",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/congressman-vs-buffett-elected-official-023005272.html?.tsrc=rss",
+   "date": "Tue, 22 Dec 2026 02:30:05 +0000"
+  },
+  {
+   "tickers": [
+    "M"
+   ],
+   "title": "Macy's brings a surprising new partner to its stores",
+   "link": "https://www.thestreet.com/restaurants/macys-gong-cha-starbucks-partnership?.tsrc=rss",
+   "date": "Mon, 21 Dec 2026 21:23:00 +0000"
+  },
+  {
+   "tickers": [
+    "MCO"
+   ],
+   "title": "Moody’s Affirms Ba3 Deposit Ratings of Freedom Holding’s Freedom Bank Kazakhstan",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/moody-affirms-ba3-deposit-ratings-205300772.html?.tsrc=rss",
+   "date": "Mon, 21 Dec 2026 20:53:00 +0000"
+  },
+  {
+   "tickers": [
+    "KR"
+   ],
+   "title": "Supermarkets are losing market share: Is it prices or the experience?",
+   "link": "https://finance.yahoo.com/video/supermarkets-are-losing-market-share-is-it-prices-or-the-experience-184858420.html?.tsrc=rss",
+   "date": "Mon, 21 Dec 2026 18:48:58 +0000"
+  },
+  {
+   "tickers": [
+    "KR"
+   ],
+   "title": "Kroger's 6,800 new jobs have one thing in common",
+   "link": "https://www.thestreet.com/retail/krogers-hiring-plan-doesnt-change-its-massive-india-move?.tsrc=rss",
+   "date": "Mon, 21 Dec 2026 17:40:00 +0000"
+  },
+  {
+   "tickers": [
+    "KHC"
+   ],
+   "title": "Kraft Heinz Just Dropped 5% in a Week. Is Its Dividend a Buy Now?",
+   "link": "https://www.tikr.com/blog/kraft-heinz-just-dropped-6-in-a-week-is-its-dividend-a-buy-now?ref=yahoofinancedividend&tlnk=yf-261221-x88f5mx3&.tsrc=rss",
+   "date": "Mon, 21 Dec 2026 17:08:38 +0000"
+  },
+  {
+   "tickers": [
+    "KR"
+   ],
+   "title": "Kroger names 2 C-suite executives as it continues to reshape its leadership ranks",
+   "link": "https://www.grocerydive.com/news/kroger-executive-changes-chief-merchandising-officer-chief-commercial-officer-grocery-supermarkets/886456/?.tsrc=rss",
+   "date": "Mon, 21 Dec 2026 16:59:00 +0000"
+  },
+  {
+   "tickers": [
+    "ALLY"
+   ],
+   "title": "Cars.com Soars 33% on $993 Million Capital One Deal: Fairbank Vows to “Transform How Cars Are Bought”",
+   "link": "https://www.tikr.com/blog/cars-com-soars-33-on-993-million-capital-one-deal-fairbank-vows-to-transform-how-cars-are-bought?ref=yahoofinance&tlnk=yf-261221-mhm7m897&.tsrc=rss",
+   "date": "Mon, 21 Dec 2026 15:20:18 +0000"
+  },
+  {
+   "tickers": [
+    "KR"
+   ],
+   "title": "Kroger announces senior leadership appointments",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/kroger-announces-senior-leadership-appointments-150000300.html?.tsrc=rss",
+   "date": "Mon, 21 Dec 2026 15:00:00 +0000"
+  },
+  {
+   "tickers": [
+    "OXY"
+   ],
+   "title": "Should You Buy Occidental Petroleum Stock At This Price?",
+   "link": "https://www.trefis.com/stock/oxy/articles/637033/should-you-buy-occidental-petroleum-stock-at-this-price/2026-12-21?.tsrc=rss",
+   "date": "Mon, 21 Dec 2026 12:20:06 +0000"
+  },
+  {
+   "tickers": [
+    "KHC"
+   ],
+   "title": "Kraft Heinz or Wells Fargo: The One Dividend Stock I’d Hold for the Next 20 Years",
+   "link": "https://www.tikr.com/blog/kraft-heinz-or-wells-fargo-the-one-dividend-stock-id-hold-for-the-next-20-years?ref=yahoofinancedividend&tlnk=yf-261221-c33fmm7x&.tsrc=rss",
+   "date": "Mon, 21 Dec 2026 12:07:30 +0000"
+  },
+  {
+   "tickers": [
+    "NVR"
+   ],
+   "title": "Bear of the Day: NVR (NVR)",
+   "link": "https://finance.yahoo.com/real-estate/articles/bear-day-nvr-nvr-090000224.html?.tsrc=rss",
+   "date": "Mon, 21 Dec 2026 09:00:00 +0000"
+  },
+  {
+   "tickers": [
+    "KR"
+   ],
+   "title": "Zacks Industry Outlook Highlights Walmart and Kroger",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/zacks-industry-outlook-highlights-walmart-084100479.html?.tsrc=rss",
+   "date": "Mon, 21 Dec 2026 08:41:00 +0000"
+  },
+  {
+   "tickers": [
+    "LLYVA"
+   ],
+   "title": "Is Formula One Group (FWON.K) Undervalued After TKO Takeover Talks Surfaced?",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/formula-one-group-fwon-k-180747615.html?.tsrc=rss",
+   "date": "Sun, 20 Dec 2026 18:07:47 +0000"
+  },
+  {
+   "tickers": [
+    "KHC"
+   ],
+   "title": "Merck or Kraft Heinz: The One Dividend Stock I’d Hold for the Next 10 Years",
+   "link": "https://www.tikr.com/blog/merck-or-kraft-heinz-the-one-dividend-stock-id-hold-for-the-next-10-years?ref=yahoofinancedividend&tlnk=yf-261220-w98qrhj7&.tsrc=rss",
+   "date": "Sun, 20 Dec 2026 13:38:34 +0000"
+  },
+  {
+   "tickers": [
+    "LLYVA"
+   ],
+   "title": "Formula One Group (FWON.K) Stock Looks Stretched As Its 85% Run Continues",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/formula-one-group-fwon-k-090718293.html?.tsrc=rss",
+   "date": "Sun, 20 Dec 2026 09:07:18 +0000"
+  },
+  {
+   "tickers": [
+    "KHC"
+   ],
+   "title": "Gilead Sciences or Kraft Heinz: The One Dividend Stock I’d Hold for the Next 20 Years",
+   "link": "https://www.tikr.com/blog/gilead-sciences-or-kraft-heinz-the-one-dividend-stock-id-hold-for-the-next-20-years?ref=yahoofinancedividend&tlnk=yf-261219-xgxq4w46&.tsrc=rss",
+   "date": "Sat, 19 Dec 2026 15:08:32 +0000"
+  },
+  {
+   "tickers": [
+    "BSP"
+   ],
+   "title": "Opinion: Bending Spoons Is Worth No More Than the “Low 30s” Right Now. Is the Compounder Story Overpriced?",
+   "link": "https://www.tikr.com/blog/opinion-bending-spoons-is-worth-no-more-than-the-low-30s-right-now-is-the-compounder-story-overpriced?ref=yahoofinance&tlnk=yf-261219-h49mxmff&.tsrc=rss",
+   "date": "Sat, 19 Dec 2026 13:08:51 +0000"
+  },
+  {
+   "tickers": [
+    "ALLY"
+   ],
+   "title": "Can Ally Financial (ALLY) Still Trade At A Discount On Earnings?",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/ally-financial-ally-still-trade-090909150.html?.tsrc=rss",
+   "date": "Sat, 19 Dec 2026 09:09:09 +0000"
+  },
+  {
+   "tickers": [
+    "CB"
+   ],
+   "title": "Underpriced Business Exit Could Be A Game Changer For Chubb Stock",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/underpriced-business-exit-could-game-061327499.html?.tsrc=rss",
+   "date": "Sat, 19 Dec 2026 06:13:27 +0000"
+  },
+  {
+   "tickers": [
+    "DHI"
+   ],
+   "title": "D.R. Horton (DHI) Draws Fresh Focus As Charter Changes Put Valuation In View",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/d-r-horton-dhi-draws-221059432.html?.tsrc=rss",
+   "date": "Fri, 18 Dec 2026 22:10:59 +0000"
+  },
+  {
+   "tickers": [
+    "DHI"
+   ],
+   "title": "D.R. Horton (DHI) Stock Looks Stretched On Cash Flow Value",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/d-r-horton-dhi-stock-211030098.html?.tsrc=rss",
+   "date": "Fri, 18 Dec 2026 21:10:30 +0000"
+  },
+  {
+   "tickers": [
+    "BSP"
+   ],
+   "title": "Bending Spoons Cuts Acquired Costs Nearly 60%, and “Revenue Is Up More Than 30%.” Deep Cuts Aren’t Killing Growth",
+   "link": "https://www.tikr.com/blog/bending-spoons-cuts-acquired-costs-nearly-60-and-revenue-is-up-more-than-30-deep-cuts-arent-killing-growth?ref=yahoofinance&tlnk=yf-261218-2gr3r7p6&.tsrc=rss",
+   "date": "Fri, 18 Dec 2026 19:21:51 +0000"
+  },
+  {
+   "tickers": [
+    "MCO"
+   ],
+   "title": "Moody’s lifts PS Logistics outlook to positive on flatbed rate strength",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/moody-lifts-ps-logistics-outlook-184601190.html?.tsrc=rss",
+   "date": "Fri, 18 Dec 2026 18:46:01 +0000"
+  },
+  {
+   "tickers": [
+    "DHI"
+   ],
+   "title": "D.R. Horton Raised Its Dividend 11% Despite Falling Orders and These 3 Homebuilder Stocks Deserve a Look",
+   "link": "https://247wallst.com/investing/2026/12/18/d-r-horton-raised-its-dividend-11-despite-falling-orders-and-these-3-homebuilder-stocks-deserve-a-look/?.tsrc=rss",
+   "date": "Fri, 18 Dec 2026 17:47:45 +0000"
+  },
+  {
+   "tickers": [
+    "NYT"
+   ],
+   "title": "Nvidia board says it had to bring Jensen Huang back, NYT reports",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/nvidia-board-says-had-bring-173143682.html?.tsrc=rss",
+   "date": "Fri, 18 Dec 2026 17:31:43 +0000"
+  },
+  {
+   "tickers": [
+    "DVA"
+   ],
+   "title": "Can DaVita Stock Rise 30% From Here?",
+   "link": "https://www.trefis.com/stock/dva/articles/636262/can-davita-stock-rise-30-from-here/2026-12-18?.tsrc=rss",
+   "date": "Fri, 18 Dec 2026 11:13:38 +0000"
+  },
+  {
+   "tickers": [
+    "VRSN"
+   ],
+   "title": "VeriSign Stock: Is VRSN Outperforming the Technology Sector?",
+   "link": "https://www.barchart.com/story/news/9345370/verisign-stock-is-vrsn-outperforming-the-technology-sector?.tsrc=rss",
+   "date": "Fri, 18 Dec 2026 10:19:45 +0000"
+  },
+  {
+   "tickers": [
+    "MCO"
+   ],
+   "title": "Moody’s issues negative outlook for districts, charters in 2027",
+   "link": "https://www.k12dive.com/news/K-12-school-districts-negative-outlook-2027/886233/?.tsrc=rss",
+   "date": "Fri, 18 Dec 2026 10:00:00 +0000"
+  },
+  {
+   "tickers": [
+    "NVR"
+   ],
+   "title": "NVR (NVR) Trails Its Peers, Is The Premium Already Priced In?",
+   "link": "https://finance.yahoo.com/real-estate/articles/nvr-nvr-trails-peers-premium-001416990.html?.tsrc=rss",
+   "date": "Fri, 18 Dec 2026 00:14:16 +0000"
   }
  ]
 }
