@@ -1,9 +1,9 @@
 #!/bin/bash
-# Builds Paper-Depot.app next to this repo folder (run again after moving the repo).
+# Builds Paper-Depot-Dashboard.app next to this repo folder (run again after moving the repo).
 set -e
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
 PY="$(command -v python3)"
-APP="$(dirname "$HERE")/Paper-Depot.app"  # next to the repo folder, inside ~/Claude/Paper Trading
+APP="$(dirname "$HERE")/Paper-Depot-Dashboard.app"  # next to the repo folder, inside ~/Claude/Paper Trading
 TMP="$(mktemp -d)"
 
 # 1. Bundle skeleton with the launcher script.
