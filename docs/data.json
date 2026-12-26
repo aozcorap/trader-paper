@@ -396,7 +396,7 @@
     "pnl_pct": 0.0
    }
   ],
-  "fetched": "2026-12-26 16:12:26",
+  "fetched": "2026-12-26 16:13:02",
   "market": {
    "open": false,
    "next": "open",
@@ -889,22 +889,6 @@
   },
   {
    "tickers": [
-    "KHC"
-   ],
-   "title": "A 65-Year-Old With $350,000 in Broadstone Net Lease, Kraft Heinz and Pfizer Collects $1,877 a Month in Dividends. How Safe Is Each Check?",
-   "link": "https://www.tikr.com/blog/a-65-year-old-with-350000-in-broadstone-net-lease-kraft-heinz-and-pfizer-collects-1930-a-month-in-dividends-how-safe-is-each-check?ref=yahoofinancedividend&tlnk=yf-261225-49x83wch&.tsrc=rss",
-   "date": "Fri, 25 Dec 2026 21:00:35 +0000"
-  },
-  {
-   "tickers": [
-    "KO"
-   ],
-   "title": "3 Reasons to Buy Coca-Cola Stock Before 2027",
-   "link": "https://www.fool.com/investing/2026/12/25/3-reasons-to-buy-coca-cola-stock-before-2027/?.tsrc=rss",
-   "date": "Fri, 25 Dec 2026 20:05:02 +0000"
-  },
-  {
-   "tickers": [
     "DAL"
    ],
    "title": "Berkshire’s Stake In Delta Air Lines Crosses 10%. How to Play DAL Stock Now.",
@@ -913,43 +897,11 @@
   },
   {
    "tickers": [
-    "DAL"
-   ],
-   "title": "Some Loyalty Programs Will Hand a Late Parent’s Airline Miles to the Family With a Death Certificate. Others Erase Them, So the Terms Are Worth Reading Now",
-   "link": "https://247wallst.com/personal-finance/2026/12/25/some-loyalty-programs-will-hand-a-late-parents-airline-miles-to-the-family-with-a-death-certificate-others-erase-them-so-the-terms-are-worth-reading-now/?.tsrc=rss",
-   "date": "Fri, 25 Dec 2026 17:51:00 +0000"
-  },
-  {
-   "tickers": [
-    "KO"
-   ],
-   "title": "Market Volatility Is Accelerating as the Year Nears a Close. 3 Consumer Stocks That Have What It Takes to Weather the Storm.",
-   "link": "https://www.fool.com/investing/2026/12/25/market-volatility-is-accelerating-as-the-year-nears-a-close-3-consumer-stocks-that-have-what-it-takes-to-weather-the-storm/?.tsrc=rss",
-   "date": "Fri, 25 Dec 2026 16:50:02 +0000"
-  },
-  {
-   "tickers": [
-    "CVX"
-   ],
-   "title": "Chevron or Ingredion: I Can Only Pick One Dividend Stock for the Next 20 Years. Here’s Mine",
-   "link": "https://www.tikr.com/blog/chevron-or-ingredion-i-can-only-pick-one-dividend-stock-for-the-next-20-years-heres-mine?ref=yahoofinancedividend&tlnk=yf-261225-7j9256gx&.tsrc=rss",
-   "date": "Fri, 25 Dec 2026 16:08:57 +0000"
-  },
-  {
-   "tickers": [
     "LEN-B"
    ],
    "title": "Salesforce Stock Is Having Its Worst December Ever, Weeks After Record Revenue",
    "link": "https://247wallst.com/investing/2026/12/25/salesforce-stock-is-having-its-worst-december-ever-weeks-after-record-revenue/?.tsrc=rss",
    "date": "Fri, 25 Dec 2026 15:03:41 +0000"
-  },
-  {
-   "tickers": [
-    "OXY"
-   ],
-   "title": "Occidental Petroleum Stock is Up - How to Play OXY's Rebound",
-   "link": "https://www.barchart.com/story/news/9438172/occidental-petroleum-stock-is-up-how-to-play-oxy-s-rebound?.tsrc=rss",
-   "date": "Fri, 25 Dec 2026 14:30:03 +0000"
   },
   {
    "tickers": [
@@ -1397,6 +1349,14 @@
   },
   {
    "tickers": [
+    "CVX"
+   ],
+   "title": "European Equities Gain as Oil Prices Fall; Shell, Chevron, China Firms Sign Gas Deal With Kazakhstan",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/european-equities-gain-oil-prices-171842034.html?.tsrc=rss",
+   "date": "Wed, 23 Dec 2026 17:18:42 +0000"
+  },
+  {
+   "tickers": [
     "LEN-B"
    ],
    "title": "Worthington Is Building a Rally on Shaky Housing Market Foundations",
@@ -1517,6 +1477,14 @@
   },
   {
    "tickers": [
+    "KO"
+   ],
+   "title": "Coca-Cola Is Up 33% in a Year. UBS Still Sees More Upside",
+   "link": "https://www.tikr.com/blog/coca-cola-is-up-33-in-a-year-ubs-still-sees-more-upside?ref=yahoofinance&tlnk=yf-261223-rhfrxx7p&.tsrc=rss",
+   "date": "Wed, 23 Dec 2026 06:39:26 +0000"
+  },
+  {
+   "tickers": [
     "LPX"
    ],
    "title": "Louisiana Pacific (LPX) Stock Looks About Right Following Its 17% Slide",
@@ -1562,6 +1530,14 @@
    "title": "Ready to make a move? Atmos™ Rewards will match your status",
    "link": "https://finance.yahoo.com/media-advertising/articles/ready-move-atmos-rewards-match-233100398.html?.tsrc=rss",
    "date": "Tue, 22 Dec 2026 23:31:00 +0000"
+  },
+  {
+   "tickers": [
+    "KO"
+   ],
+   "title": "Better Buy in 2027: Coca-Cola (KO) or PepsiCo (PEP)?",
+   "link": "https://www.fool.com/investing/2026/12/22/better-buy-in-2027-coca-cola-ko-or-pepsico-pep/?.tsrc=rss",
+   "date": "Tue, 22 Dec 2026 21:45:02 +0000"
   },
   {
    "tickers": [
@@ -1675,6 +1651,14 @@
    "title": "Jefferies Cuts 11 U.S. Rates Trading Jobs: Can It Contain Costs?",
    "link": "https://finance.yahoo.com/markets/stocks/articles/jefferies-cuts-11-u-rates-144700295.html?.tsrc=rss",
    "date": "Tue, 22 Dec 2026 14:47:00 +0000"
+  },
+  {
+   "tickers": [
+    "DAL"
+   ],
+   "title": "Should You Buy Delta Stock At This Price?",
+   "link": "https://www.trefis.com/stock/dal/articles/637476/should-you-buy-delta-stock-at-this-price/2026-12-22?.tsrc=rss",
+   "date": "Tue, 22 Dec 2026 14:10:21 +0000"
   },
   {
    "tickers": [
@@ -1918,6 +1902,14 @@
   },
   {
    "tickers": [
+    "KHC"
+   ],
+   "title": "A $300,000 Portfolio in Kraft Heinz, Smithfield Foods and Broadstone Net Lease Pays $20,011 a Year in Dividends. Here’s What Happens if One Cuts",
+   "link": "https://www.tikr.com/blog/a-300000-portfolio-in-kraft-heinz-smithfield-foods-and-broadstone-net-lease-pays-19724-a-year-in-dividends-heres-what-happens-if-one-cuts?ref=yahoofinancedividend&tlnk=yf-261218-gp28q86v&.tsrc=rss",
+   "date": "Fri, 18 Dec 2026 17:51:40 +0000"
+  },
+  {
+   "tickers": [
     "DHI"
    ],
    "title": "D.R. Horton Raised Its Dividend 11% Despite Falling Orders and These 3 Homebuilder Stocks Deserve a Look",
@@ -1931,6 +1923,14 @@
    "title": "Nvidia board says it had to bring Jensen Huang back, NYT reports",
    "link": "https://finance.yahoo.com/markets/stocks/articles/nvidia-board-says-had-bring-173143682.html?.tsrc=rss",
    "date": "Fri, 18 Dec 2026 17:31:43 +0000"
+  },
+  {
+   "tickers": [
+    "OXY"
+   ],
+   "title": "OPEC Sees “Absolutely Not” Any Sign of a 2027 Oil Glut. Exxon Holders Should Hope It’s Right",
+   "link": "https://www.tikr.com/blog/opec-2027-oil-glut-exxon-mobil-stock?ref=yahoofinance&tlnk=yf-261218-xh48fvhc&.tsrc=rss",
+   "date": "Fri, 18 Dec 2026 14:06:25 +0000"
   },
   {
    "tickers": [
