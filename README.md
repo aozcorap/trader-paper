@@ -1,80 +1,210 @@
 # Paper-Depot
 
-Ein Spielgeld-Depot (Paper Trading) mit 10.000 $ Start, das sich an den Positionen von Berkshire Hathaway orientiert. Ein Bot setzt die Regelvorschläge automatisch um, aber nur mit Spielgeld und nur während der Börsenzeiten. Es gibt keine Verbindung zu einem Broker. Dies ist keine Anlageempfehlung.
+Ein Spielgeld-Depot (Paper Trading) mit 10.000 $ Startkapital. Die Zielgewichte kommen aus dem 13F-Filing von Berkshire Hathaway. Ein Bot setzt die daraus berechneten Regelvorschläge automatisch um, aber nur mit Spielgeld und nur während der Börsenzeiten. Es gibt keine Verbindung zu einem Broker und keine echten Orders.
 
-## Herkunft
+Dies ist keine Anlageempfehlung und kein Ersatz für einen zugelassenen Berater.
 
-Die Idee kommt aus dem Projekt **[trader-skill](https://github.com/Jakeschincariol/trader-skill)** von Jake Schincariol (MIT-Lizenz). Dieses Projekt enthält elf Claude-Skills, die börsenrelevante Daten aus öffentlichen Quellen auswerten, unter anderem:
+## Inhalt
 
-- **trader-copycat**: liest das 13F-HR-Filing eines Investors bei der SEC (EDGAR) und rechnet dessen Portfolio in Gewichte um. Dies ist die Quelle der Zielgewichte hier.
-- **trader-news**: beobachtet Schlagzeilen und 8-K-Meldungen zu gehaltenen Aktien.
-- **trader-budget**: teilt ein Budget auf Positionen auf, hält einen Cash-Puffer und begrenzt jede Einzelaktie.
-- **trader-risk**: prüft Orders gegen Limits.
-- **trader-broker**: erzeugt ein Order-Ticket und verlangt eine ausdrückliche Bestätigung. Dieser Skill wird hier **nicht** verwendet, weil es keine echten Orders gibt.
+1. [Idee](#1-idee)
+2. [Herkunft: trader-skill](#2-herkunft-trader-skill)
+3. [Aufbau](#3-aufbau)
+4. [Wo was läuft](#4-wo-was-läuft)
+5. [Regeln und Ablauf](#5-regeln-und-ablauf)
+6. [Installation](#6-installation)
+7. [Benutzung](#7-benutzung)
+8. [Dateien](#8-dateien)
+9. [Einschränkungen](#9-einschränkungen)
 
-Von den übrigen Skills (Pelosi-Tracker, Analyst, Screener, Steuern, Preisalarme, Rebalancer) wird hier nur die Rechenregel des Rebalancers übernommen.
+## 1. Idee
 
-## Was das Projekt tut
+Ausgangspunkt war die Frage, ob sich die Skills aus trader-skill sinnvoll einsetzen lassen. Dabei ging es nicht um echtes Geld, sondern um eine Testumgebung.
 
-1. **Zielgewichte:** Die Positionen aus Berkshire Hathaways 13F-HR zum 30.09.2026 (eingereicht am 16.11.2026, Accession 0001193125-26-463399), auf 100 % normiert. Insgesamt 30 Titel. Die Datei ist `targets.csv`. LEN.B wird als LEN-B geführt, weil Yahoo diese Schreibweise verwendet.
-2. **Regelvorschläge:** Für jede Aktie wird die Zielanzahl berechnet: `floor(Gesamtwert × (Gewicht / Summe der Gewichte) / Kurs)`. Die Differenz zur gehaltenen Stückzahl ergibt Kauf oder Verkauf.
-3. **Ausführung:** erst alle Verkäufe, dann alle Käufe, begrenzt durch das Bargeld. Dieselbe Regel gilt im Dashboard (Button „Alle Vorschläge übernehmen“, mit Rückfrage) und im Bot.
-4. **Kurse und Nachrichten:** Yahoo Finance, öffentliche Endpunkte ohne Schlüssel. Die Kurse sind verzögert (bis etwa 15 Minuten, je nach Titel) und außerhalb der Börsenzeit die letzten Schlusskurse.
-5. **Bot:** läuft in GitHub Actions alle 15 Minuten, aber nur von Montag bis Freitag und nur im Handelsfenster (siehe unten). Er handelt nur, wenn `bot.json` auf `{"enabled": true}` steht.
+Die Umsetzung folgt einer einfachen, überprüfbaren Regel: Das Depot soll dieselben Gewichte haben wie Berkshires letztes 13F-Filing. Die Regel rechnet aus, wie viele Stück jeder Titel bei aktuellem Kurs haben müsste. Daraus entstehen Kauf- und Verkaufsvorschläge. Der Bot setzt diese Vorschläge um, sobald er aktiv ist. So lässt sich beobachten, wie sich eine mechanische Nachbildung entwickelt, ohne dass jemand persönlich entscheidet.
 
-## Dateien
+Bewusst nicht Teil des Projekts:
+- echte Orders oder ein Brokerkonto
+- persönliche Kauf- oder Verkaufsempfehlungen
+- Stop-Loss, Haltedauer oder Gewichtung nach Risiko
 
-| Datei | Zweck |
+## 2. Herkunft: trader-skill
+
+Die Idee und der Ursprung der Zielgewichte stammen aus dem Projekt **[trader-skill](https://github.com/Jakeschincariol/trader-skill)** von Jake Schincariol (MIT-Lizenz). Es ist eine Sammlung von Claude-Skills, die börsenrelevante Daten aus öffentlichen Quellen auswerten. Die wichtigsten für dieses Projekt:
+
+| Skill | Rolle hier |
 | --- | --- |
-| `paper.py` | Kern: Preise (Yahoo), Portfolio, Trades, Einstand, Rebalance-Regel, CLI (`init`, `rebalance`, `status`) |
-| `dashboard.py` | Zustand des Depots, einzelne Orders, „Alle übernehmen“ |
-| `server.py` | Lokaler Webserver (127.0.0.1:8765): API, Nachrichten, Verlauf, Synchronisation mit Git |
-| `ui.html` | Oberfläche (eine Datei, ohne Build-Schritt) |
-| `market.py` | Börsenzeiten: NYSE 9:30 bis 16:00 New York, Feiertage, frühe Schlüsse, Handelsfenster |
-| `bot_run.py` | Einmaliger Bot-Lauf: prüft `bot.json` und das Fenster, setzt Regeln um, schreibt `bot_status.json` und `equity.csv` |
-| `.github/workflows/bot.yml` | Zeitplan in GitHub: `*/15 13-21 * * 1-5` (UTC), committet den Stand nach jedem Lauf |
-| `targets.csv` | Zielgewichte (Berkshire 13F, Q3 2026) |
-| `portfolio.csv` | Aktueller Bestand (`CASH` ist das Bargeld) |
-| `trades.csv` | Protokoll aller Orders |
-| `equity.csv` | Verlauf des Gesamtwerts (nur wenn der Bot läuft) |
-| `bot.json` | An/aus |
-| `bot_status.json` | Letzter Lauf und Anzahl Orders |
+| `trader-copycat` | liest das 13F-HR eines Investors bei der SEC (EDGAR) und rechnet dessen Positionen in Gewichte um. Quelle der Zielgewichte. |
+| `trader-rebalance` | Rechenregel für Zielgewichte und Stückzahlen. Diese Regel ist hier übernommen. |
+| `trader-budget` | Budget-Logik mit Cash-Puffer und Obergrenze pro Titel. Hier nicht umgesetzt. |
+| `trader-news` | Schlagzeilen und 8-K-Meldungen zu gehaltenen Aktien. Hier nicht umgesetzt. |
+| `trader-risk` | Prüfung von Orders gegen Limits. Hier nicht umgesetzt. |
+| `trader-broker` | erzeugt ein Order-Ticket und verlangt eine Bestätigung. **Bewusst nicht verwendet**, weil es hier keine echten Orders gibt. |
 
-## Handelsfenster
+Die übrigen Skills des Projekts (Pelosi-Tracker, Earnings-Analyst, Screener, Steuern, Preisalarme) sind für dieses Projekt nicht genutzt.
 
-Der Bot handelt nur von **30 Minuten vor Börsenöffnung bis 30 Minuten nach Börsenschluss**, an Handelstagen. Außerhalb dieses Fensters startet der Bot, beendet sich aber sofort, ohne etwas zu tun. Feiertage und frühe Schlüsse sind in `market.py` für 2026 und 2027 eingetragen. Die Liste muss jedes Jahr ergänzt werden.
+Der Zielgewicht-Stand ist ein Schnappschuss aus dem Berkshire-Filing zum 30.09.2026 (eingereicht am 16.11.2026, Accession 0001193125-26-463399, CIK 1067983). Er wurde einmal mit dem copycat-Ansatz gelesen und in `targets.csv` übernommen. Es gibt keinen automatischen Abgleich mit neuen Filings.
 
-## Benutzung
+## 3. Aufbau
 
-Dashboard starten (lokal, der Server muss dafür laufen):
+Das System besteht aus drei Teilen, die über ein Git-Repository zusammenarbeiten:
+
+```
+ ┌──────────────────────────┐      git (push/pull)       ┌──────────────────────────┐
+ │  Mac (lokal)             │ ◄────────────────────────► │  GitHub (privates Repo)  │
+ │  server.py  + ui.html    │                            │  GitHub Actions          │
+ │  Dock-App startet beides │                            │  bot.yml  alle 15 Min.   │
+ │  Dashboard im Fenster    │                            │  führt bot_run.py aus    │
+ └────────────┬─────────────┘                            └────────────┬─────────────┘
+              │ HTTP                                                  │ HTTP
+              ▼                                                       ▼
+        Yahoo Finance (Kurse, Nachrichten)                  Yahoo Finance (Kurse)
+```
+
+- **Dashboard (lokal):** ein kleiner Python-Webserver (`server.py`, nur Standardbibliothek) auf `127.0.0.1:8765`. Er liefert die Oberfläche `ui.html` aus und stellt eine API bereit. Er liest Kurse, Nachrichten und den Verlauf, führt manuelle Orders aus und committet sie ins Repo.
+- **Bot (GitHub):** `bot_run.py`, einmal pro Lauf. Er prüft `bot.json` und das Handelsfenster, setzt bei Bedarf die Regeln um, schreibt den Stand und committet ihn.
+- **Repo:** speichert den gesamten Zustand (Bestand, Protokoll, Verlauf, Schalter). Es gibt keine Datenbank. Lokal und in GitHub arbeiten dieselben Dateien.
+- **Dock-App (lokal):** `~/Applications/Paper-Depot.app`. Sie startet den lokalen Server, falls er nicht läuft, und öffnet das Dashboard in einem eigenen Fenster ohne Tabs.
+
+Die Oberfläche (`ui.html`) ist eine einzige Datei ohne Build-Schritt. Diagramme sind selbst gezeichnete SVGs. Die Kurse und Nachrichten holt der Server, nicht der Browser, damit keine CORS-Probleme auftreten.
+
+## 4. Wo was läuft
+
+| Komponente | Läuft wo | Wann | Wie gestartet |
+| --- | --- | --- | --- |
+| Dashboard-Server (`server.py`) | Mac | solange die Dock-App genutzt wird, danach bis zum Neustart im Hintergrund | Dock-App oder `python3 server.py` |
+| Dashboard-Fenster | Mac, Chrome im App-Modus | bei Bedarf | Dock-App |
+| Bot (`bot_run.py`) | GitHub Actions | Mo–Fr, alle 15 Min., nur im Handelsfenster | automatisch über den Zeitplan |
+| Speicher des Stands | GitHub, privates Repo `aozcorap/trader-paper` | immer | automatisch über Commits |
+| Kurse und Nachrichten | Yahoo Finance (extern) | bei jeder Anfrage | - |
+
+Der lokale Server holt sich alle 60 Sekunden den Stand aus dem Repo (`git pull --rebase`). So sieht das Dashboard Änderungen des Bots, ohne dass du etwas tust.
+
+## 5. Regeln und Ablauf
+
+**Zielgewichte.** Die 30 Titel aus Berkshires 13F stehen mit ihrem Anteil am Portfolio in `targets.csv`. Die Gewichte werden auf 100 % normiert.
+
+**Regelvorschlag je Titel:**
+
+```
+Ziel-Stück = floor( Gesamtwert × (Gewicht / Summe der Gewichte) / Kurs )
+Differenz  = Ziel-Stück − gehaltene Stück
+Differenz < 0  →  Verkauf
+Differenz > 0  →  Kauf
+```
+
+**Ausführung.** Erst alle Verkäufe, dann alle Käufe. Käufe sind durch das verfügbare Bargeld begrenzt, die Stückzahl wird abgerundet.
+
+**Bot.** Er handelt nur, wenn alle drei Bedingungen erfüllt sind:
+1. `bot.json` steht auf `{"enabled": true}`.
+2. Es ist ein Handelstag an der NYSE.
+3. Die Uhrzeit liegt im Fenster von 30 Minuten vor Öffnung bis 30 Minuten nach Schluss (9:30 bis 16:00 New York, plus Rand).
+
+Feiertage und frühe Schlüsse (13:00) sind in `market.py` für 2026 und 2027 eingetragen. Sie müssen jedes Jahr ergänzt werden.
+
+**Schalter.** Bot ein- und ausschalten über den Knopf im Dashboard. Das Dashboard ändert `bot.json` und committet die Änderung. Der Bot liest den Schalter bei seinem nächsten Lauf.
+
+**Manuelle Orders.** Kauf und Verkauf im Dashboard werden sofort ausgeführt und committet. Die Preise sind die letzten verfügbaren Kurse. Außerhalb der Börsenzeit sind das die Schlusskurse.
+
+**Protokoll und Verlauf.** Jeder Trade landet in `trades.csv` mit Zeit, Kurs und Bargeld danach. Der Gesamtwert wird vom Bot in `equity.csv` festgehalten. Ohne laufenden Bot entsteht kein neuer Verlaufspunkt.
+
+**Einstand und Gewinn/Verlust.** Der Einstand ist der gleitende Durchschnitt aller Käufe je Titel. Verkäufe realisieren den Gewinn oder Verlust gegenüber diesem Einstand.
+
+## 6. Installation
+
+Voraussetzungen:
+
+- macOS
+- Python 3 (ohne zusätzliche Pakete). Auf dem Mac ist das über die Xcode-Kommandozeilentools vorhanden.
+- Git
+- Google Chrome (optional, für das eigene Fenster; ohne Chrome öffnet sich der Standardbrowser)
+- Schreibzugriff auf das GitHub-Repo, wenn der Bot und das Speichern von Änderungen funktionieren sollen
+
+**Schritt 1: Repo holen.**
 
 ```bash
-cd paper-repo
+git clone https://github.com/aozcorap/trader-paper.git
+cd trader-paper
+```
+
+Der Ordner darf danach nicht mehr verschoben werden. Wird er verschoben, muss die App neu installiert werden (Schritt 3).
+
+**Schritt 2: Git-Identität setzen**, damit manuelle Orders committet werden können.
+
+```bash
+git config user.name "Dein Name"
+git config user.email "deine@adresse.de"
+```
+
+**Schritt 3: Dock-App bauen.**
+
+```bash
+./app/install_app.sh
+```
+
+Das erstellt `~/Applications/Paper-Depot.app`. Das Skript baut das Icon aus `app/icon.png`, schreibt die Startdatei mit dem Pfad dieses Ordners und den gefundenen Python-Pfad hinein, und kompiliert einen winzigen Wrapper (`app/launcher.c`), damit macOS die App startet.
+
+**Schritt 4: In die Dock legen.** Im Finder `~/Applications` öffnen und **Paper-Depot** in die Dock ziehen.
+
+**Schritt 5: GitHub-Bot prüfen.** Im Repo unter **Actions** muss der Workflow „paper-bot“ aktiv sein. Die Schreibrechte für den Bot setzt die Datei `bot.yml` selbst (`permissions: contents: write`). Ein Testlauf über **Run workflow** zeigt, ob alles läuft.
+
+## 7. Benutzung
+
+**Dashboard öffnen:** Klick auf das Dock-Symbol. Der Server startet bei Bedarf, das Fenster öffnet sich.
+
+**Ohne Dock-App:**
+
+```bash
 python3 server.py
 ```
 
-Dann http://127.0.0.1:8765 im Browser öffnen. Auf dem Mac gibt es zusätzlich eine App „Paper-Depot“, die den Server startet und die Seite öffnet.
+Dann http://127.0.0.1:8765 im Browser öffnen. Das Terminalfenster muss offen bleiben.
 
-Bot ein- oder ausschalten: über den Knopf im Dashboard. Das Dashboard ändert `bot.json` und committet die Änderung. Manuelle Orders werden ebenfalls automatisch committet und gepusht. Dafür muss Git auf dem Rechner `user.name` und `user.email` kennen.
+**Bot ein- oder ausschalten:** Knopf „Bot einschalten“ bzw. „Bot ausschalten“ im Dashboard (grün bzw. rot).
 
-Der Dashboard-Server holt sich alle 60 Sekunden den Stand aus dem Repo (`git pull --rebase`), damit er die Änderungen des Bots sieht.
+**Alle Vorschläge übernehmen:** Knopf unten in der Karte „Regelvorschläge“. Vor der Ausführung erscheint eine Rückfrage mit der Zahl der Verkäufe und Käufe.
 
-Tests ohne Börse oder ohne Bot:
+**Stand ohne Oberfläche prüfen:**
 
 ```bash
-python3 bot_run.py       # prüft Bot-Schalter und Handelsfenster
-python3 paper.py status  # Stand im Terminal
+python3 paper.py status
+python3 bot_run.py     # zeigt, ob der Bot an ist und ob das Fenster offen ist
 ```
 
-## Einschränkungen
+## 8. Dateien
 
-- Die Zielgewichte stammen aus einem Quartalsbericht. Sie sind nicht aktuell, sobald Berkshire neu meldet.
-- Die Regel hat keine Haltedauer, keine Gebühren, keinen Spread und keinen Slippage. Ein Kauf und Verkauf wird zum Kurs ausgeführt, der beim Lauf gilt.
-- Die Kurse sind verzögert und nicht als Echtzeit zu verstehen.
-- Yahoo-Endpunkte sind inoffiziell und können sich ändern.
-- GitHub Actions kann Läufe verzögern.
-- Der Verlauf des Depotwerts (`equity.csv`) wird nur gefüllt, wenn der Bot läuft.
-- Die Regel ist mechanisch. Sie trifft keine Anlageentscheidung und gibt keine persönliche Empfehlung.
+| Datei | Zweck |
+| --- | --- |
+| `paper.py` | Kern: Kurse (Yahoo), Bestand, Trades, Einstand, Rebalance-Regel, CLI (`init`, `rebalance`, `status`) |
+| `dashboard.py` | Zustand des Depots, Einzelorders, „Alle übernehmen“ |
+| `server.py` | lokaler Webserver (127.0.0.1:8765): API, Nachrichten, Verlauf, Git-Synchronisation |
+| `ui.html` | Oberfläche (eine Datei) |
+| `market.py` | NYSE-Zeiten, Feiertage, frühe Schlüsse, Handelsfenster |
+| `bot_run.py` | ein Bot-Lauf: prüft Schalter und Fenster, setzt Regeln um, schreibt Status und Verlauf |
+| `.github/workflows/bot.yml` | Zeitplan `*/15 13-21 * * 1-5` (UTC), committet den Stand nach jedem Lauf |
+| `app/install_app.sh` | baut die Dock-App |
+| `app/launch.sh` | Startlogik: Server starten, falls nötig, Fenster öffnen |
+| `app/launcher.c` | winziger Wrapper, damit macOS die App startet |
+| `app/icon.png` | Icon der App |
+| `targets.csv` | Zielgewichte (Berkshire 13F, Q3 2026) |
+| `portfolio.csv` | aktueller Bestand; `CASH` ist das Bargeld |
+| `trades.csv` | Protokoll aller Orders |
+| `equity.csv` | Verlauf des Gesamtwerts (nur mit laufendem Bot) |
+| `bot.json` | Bot an/aus |
+| `bot_status.json` | letzter Bot-Lauf und Anzahl Orders |
+| `server.log`, `*.log` | Logs (nicht im Repo) |
+
+## 9. Einschränkungen
+
+- **Zielgewichte veralten.** Sie kommen aus einem Quartalsbericht. Neue Berkshire-Filings werden nicht automatisch eingelesen.
+- **Keine Kosten.** Gebühren, Spreads und Slippage fehlen. Jede Order wird zum angezeigten Kurs ausgeführt.
+- **Keine Haltedauer, keine Risikoregeln.** Die Regel rebalanciert nur auf die Zielgewichte.
+- **Verzögerte Kurse.** Yahoo liefert verzögerte und inoffizielle Daten. Die Endpunkte können sich ohne Ankündigung ändern.
+- **Zeitplan ist ein Richtwert.** GitHub Actions kann Läufe um einige Minuten verschieben.
+- **Feiertage müssen gepflegt werden.** `market.py` kennt nur 2026 und 2027.
+- **Verlauf nur mit Bot.** Der Gesamtwert wird nur festgehalten, wenn der Bot läuft.
+- **Der Mac muss für das Dashboard eingeschaltet sein.** Der Bot läuft auch dann weiter, aber du siehst den Stand nur lokal.
+- **Repo-Pfad fest verdrahtet.** Die Dock-App zeigt auf den Ordner, aus dem sie gebaut wurde.
+- **Alte Artefakte.** Das claude.ai-Artefakt „Paper-Depot (Spielgeld)“ ist ein statischer Schnappschuss vom 26.12.2026 ohne Verbindung zu diesem Repo.
 
 ## Haftungshinweis
 
