@@ -25,7 +25,14 @@ def main():
     state = S.state_with_equity()
     tickers = sorted({r["ticker"] for r in state["rows"]})
     try:
+        # Diagnose empty news: try one feed directly and print any error.
+        import urllib.parse, urllib.request
+        q = urllib.parse.urlencode({"s": tickers[0], "region": "US", "lang": "en-US"})
+        req = urllib.request.Request(f"https://feeds.finance.yahoo.com/rss/2.0/headline?{q}", headers=S.UA)
+        with urllib.request.urlopen(req, timeout=20) as r:
+            print("news feed status", r.status, len(r.read()), "bytes")
         news = S.news(tickers)
+        print("news items", len(news))
     except Exception as e:  # news must not break the snapshot
         print(f"news failed: {e}")
         news = []
