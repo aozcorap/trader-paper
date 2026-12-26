@@ -11,10 +11,11 @@ Dies ist keine Anlageempfehlung und kein Ersatz für einen zugelassenen Berater.
 3. [Aufbau](#3-aufbau)
 4. [Wo was läuft](#4-wo-was-läuft)
 5. [Regeln und Ablauf](#5-regeln-und-ablauf)
-6. [Installation](#6-installation)
-7. [Benutzung](#7-benutzung)
-8. [Dateien](#8-dateien)
-9. [Einschränkungen](#9-einschränkungen)
+6. [Benachrichtigungen aufs Handy](#6-benachrichtigungen-aufs-handy)
+7. [Installation](#7-installation)
+8. [Benutzung](#8-benutzung)
+9. [Dateien](#9-dateien)
+10. [Einschränkungen](#10-einschränkungen)
 
 ## 1. Idee
 
@@ -74,6 +75,7 @@ Die Oberfläche (`ui.html`) ist eine einzige Datei ohne Build-Schritt. Diagramme
 | Dashboard-Server (`server.py`) | Mac | solange die Dock-App genutzt wird, danach bis zum Neustart im Hintergrund | Dock-App oder `python3 server.py` |
 | Dashboard-Fenster | Mac, Chrome im App-Modus | bei Bedarf | Dock-App |
 | Bot (`bot_run.py`) | GitHub Actions | Mo–Fr, alle 15 Min., nur im Handelsfenster | automatisch über den Zeitplan |
+| Handy-Benachrichtigung | ntfy.sh (extern), App ntfy auf dem iPhone | bei jeder Bot-Order | automatisch aus `bot_run.py` |
 | Speicher des Stands | GitHub, privates Repo `aozcorap/trader-paper` | immer | automatisch über Commits |
 | Kurse und Nachrichten | Yahoo Finance (extern) | bei jeder Anfrage | - |
 
@@ -109,7 +111,18 @@ Feiertage und frühe Schlüsse (13:00) sind in `market.py` für 2026 und 2027 ei
 
 **Einstand und Gewinn/Verlust.** Der Einstand ist der gleitende Durchschnitt aller Käufe je Titel. Verkäufe realisieren den Gewinn oder Verlust gegenüber diesem Einstand.
 
-## 6. Installation
+## 6. Benachrichtigungen aufs Handy
+
+Jede Order des Bots schickt eine Push-Nachricht an das iPhone, z. B. „3x AAPL zu 345.67 $ (Spielgeld)“. Dafür:
+
+- **Dienst:** [ntfy.sh](https://ntfy.sh), kostenlos, ohne Konto. Auf dem iPhone die App **ntfy** installieren.
+- **Kanal:** ein zufälliger Name, der als GitHub-Secret `NTFY_TOPIC` im Repo steht. Er ist praktisch ein Passwort. Den Namen nicht ins Repo schreiben und nicht weitergeben. In der ntfy-App muss derselbe Kanal abonniert sein.
+- **Ablauf:** `bot_run.py` ruft nach jeder ausgeführten Order `notify()` auf. Fehlt das Secret, wird nichts gesendet. Schlägt der Versand fehl, läuft der Bot trotzdem weiter.
+- **Nur Bot-Orders:** Manuelle Orders im Dashboard lösen keine Nachricht aus.
+- **iPhone-Einstellungen:** Unter Einstellungen → Mitteilungen → ntfy müssen Mitteilungen, Sperrbildschirm und Banner erlaubt sein. Fokus-Modus und Energiesparmodus können Pushes blockieren.
+- **Kanal wechseln:** Neuen Namen als Secret setzen, z. B. mit `gh secret set NTFY_TOPIC -R aozcorap/trader-paper`, dann in der App den neuen Kanal abonnieren.
+
+## 7. Installation
 
 Voraussetzungen:
 
@@ -147,7 +160,7 @@ Das erstellt `~/Applications/Paper-Depot.app`. Das Skript baut das Icon aus `app
 
 **Schritt 5: GitHub-Bot prüfen.** Im Repo unter **Actions** muss der Workflow „paper-bot“ aktiv sein. Die Schreibrechte für den Bot setzt die Datei `bot.yml` selbst (`permissions: contents: write`). Ein Testlauf über **Run workflow** zeigt, ob alles läuft.
 
-## 7. Benutzung
+## 8. Benutzung
 
 **Dashboard öffnen:** Klick auf das Dock-Symbol. Der Server startet bei Bedarf, das Fenster öffnet sich.
 
@@ -170,7 +183,7 @@ python3 paper.py status
 python3 bot_run.py     # zeigt, ob der Bot an ist und ob das Fenster offen ist
 ```
 
-## 8. Dateien
+## 9. Dateien
 
 | Datei | Zweck |
 | --- | --- |
@@ -179,7 +192,7 @@ python3 bot_run.py     # zeigt, ob der Bot an ist und ob das Fenster offen ist
 | `server.py` | lokaler Webserver (127.0.0.1:8765): API, Nachrichten, Verlauf, Git-Synchronisation |
 | `ui.html` | Oberfläche (eine Datei) |
 | `market.py` | NYSE-Zeiten, Feiertage, frühe Schlüsse, Handelsfenster |
-| `bot_run.py` | ein Bot-Lauf: prüft Schalter und Fenster, setzt Regeln um, schreibt Status und Verlauf |
+| `bot_run.py` | ein Bot-Lauf: prüft Schalter und Fenster, setzt Regeln um, schreibt Status und Verlauf, schickt Benachrichtigungen |
 | `.github/workflows/bot.yml` | Zeitplan `*/15 13-21 * * 1-5` (UTC), committet den Stand nach jedem Lauf |
 | `app/install_app.sh` | baut die Dock-App |
 | `app/launch.sh` | Startlogik: Server starten, falls nötig, Fenster öffnen |
@@ -193,7 +206,7 @@ python3 bot_run.py     # zeigt, ob der Bot an ist und ob das Fenster offen ist
 | `bot_status.json` | letzter Bot-Lauf und Anzahl Orders |
 | `server.log`, `*.log` | Logs (nicht im Repo) |
 
-## 9. Einschränkungen
+## 10. Einschränkungen
 
 - **Zielgewichte veralten.** Sie kommen aus einem Quartalsbericht. Neue Berkshire-Filings werden nicht automatisch eingelesen.
 - **Keine Kosten.** Gebühren, Spreads und Slippage fehlen. Jede Order wird zum angezeigten Kurs ausgeführt.
@@ -204,6 +217,7 @@ python3 bot_run.py     # zeigt, ob der Bot an ist und ob das Fenster offen ist
 - **Verlauf nur mit Bot.** Der Gesamtwert wird nur festgehalten, wenn der Bot läuft.
 - **Der Mac muss für das Dashboard eingeschaltet sein.** Der Bot läuft auch dann weiter, aber du siehst den Stand nur lokal.
 - **Repo-Pfad fest verdrahtet.** Die Dock-App zeigt auf den Ordner, aus dem sie gebaut wurde.
+- **Benachrichtigungen über Dritte.** Die Nachrichten laufen über ntfy.sh. Der Inhalt sind nur Order-Daten aus dem Spielgeld-Depot.
 - **Alte Artefakte.** Das claude.ai-Artefakt „Paper-Depot (Spielgeld)“ ist ein statischer Schnappschuss vom 26.12.2026 ohne Verbindung zu diesem Repo.
 
 ## Haftungshinweis
