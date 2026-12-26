@@ -358,7 +358,7 @@ async function submitOrder(){
 function askApply(){
   const list = S ? S.rows.filter(r => r.suggest_action) : [];
   if (!list.length) return setMsg('Keine offenen Vorschläge.');
-  const sells = list.filter(r => r.suggest_action === 'sell').length;
+  const sells = list.filter(r => r.suggest_action === 'SELL').length;
   const buys = list.length - sells;
   $('applyText').innerHTML = `<b>Bist du sicher?</b><br><span class="muted">${sells} Verkäufe, ${buys} Käufe. Erst alle Verkäufe, dann alle Käufe, begrenzt durch das Bargeld (Spielgeld).</span>`;
   $('applyConfirm').style.display = 'block';
