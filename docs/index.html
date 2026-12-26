@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Paper-Depot">
+<meta name="theme-color" content="#0b0f17">
+<title>Paper-Depot</title>
+<style>
+  :root{--bg:#0b0f17;--panel:#121826;--line:#1f2a3d;--ink:#e7ecf5;--muted:#7d8aa0;--up:#22c55e;--down:#f43f5e;--warn:#f59e0b}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:14px}
+  body{padding:env(safe-area-inset-top) 12px 24px}
+  header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 4px;flex-wrap:wrap}
+  .brand{font-weight:600;font-size:16px}
+  .badge{font-size:11px;padding:2px 7px;border-radius:5px;background:#1e293b;color:var(--warn);margin-left:6px}
+  .muted{color:var(--muted);font-size:12px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px;overflow-x:auto}
+  .card h3{margin:0 0 10px;font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .total{font-size:30px;font-weight:600;font-variant-numeric:tabular-nums}
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .kpi .l{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+  .kpi .v{font-size:18px;font-weight:600;margin-top:3px;font-variant-numeric:tabular-nums}
+  .up{color:var(--up)} .down{color:var(--down)}
+  table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  th,td{padding:7px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+  th{font-size:10px;text-transform:uppercase;color:var(--muted);font-weight:500}
+  th:first-child,td:first-child{text-align:left}
+  td.tk{font-weight:600}
+  .pill{font-size:11px;padding:2px 6px;border-radius:5px;font-weight:600}
+  .buy{background:rgba(34,197,94,.14);color:var(--up)} .sell{background:rgba(244,63,94,.14);color:var(--down)}
+  .bot-on{color:var(--up)} .bot-off{color:var(--down)}
+  svg{width:100%;height:120px;display:block}
+  #err{color:var(--down);margin-top:12px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Paper-Depot <span class="badge">SPIELGELD</span></div>
+  <div class="muted" id="stamp">lädt …</div>
+</header>
+
+<div class="card">
+  <div class="total" id="total">–</div>
+  <div class="muted" id="ret"></div>
+  <div class="kpis">
+    <div class="kpi"><div class="l">Bargeld</div><div class="v" id="cash">–</div></div>
+    <div class="kpi"><div class="l">Bot</div><div class="v" id="bot">–</div></div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Verlauf</h3>
+  <svg id="chart" viewBox="0 0 300 120" preserveAspectRatio="none"></svg>
+</div>
+
+<div class="card">
+  <h3>Bestand</h3>
+  <table>
+    <thead><tr><th>Titel</th><th>Stück</th><th>Kurs</th><th>Wert</th><th>Ist</th><th>Ziel</th></tr></thead>
+    <tbody id="holdings"></tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h3>Letzte Trades</h3>
+  <table>
+    <thead><tr><th>Zeit</th><th>Titel</th><th></th><th>Stück</th><th>Kurs</th></tr></thead>
+    <tbody id="trades"></tbody>
+  </table>
+</div>
+
+<div id="err"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const eur = n => Number(n).toLocaleString('de-DE', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' $';
+const pct = n => (n >= 0 ? '+' : '') + Number(n).toFixed(2).replace('.', ',') + ' %';
+const cell = (tag, text, cls) => { const td = document.createElement(tag); td.textContent = text; if (cls) td.className = cls; return td; };
+
+function drawChart(points) {
+  const svg = $('chart');
+  svg.innerHTML = '';
+  if (points.length < 2) return;
+  const vals = points.map(p => p.total);
+  const min = Math.min(...vals), max = Math.max(...vals), span = (max - min) || 1;
+  const d = vals.map((v, i) => {
+    const x = (i / (vals.length - 1)) * 300;
+    const y = 110 - ((v - min) / span) * 100;
+    return (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+  }).join(' ');
+  const up = vals[vals.length - 1] >= vals[0];
+  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  path.setAttribute('d', d);
+  path.setAttribute('fill', 'none');
+  path.setAttribute('stroke', up ? '#22c55e' : '#f43f5e');
+  path.setAttribute('stroke-width', '2');
+  path.setAttribute('vector-effect', 'non-scaling-stroke');
+  svg.appendChild(path);
+}
+
+async function load() {
+  try {
+    const r = await fetch('data.json?t=' + Date.now(), {cache: 'no-store'});
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const d = await r.json();
+
+    $('stamp').textContent = 'Stand ' + d.fetched;
+    $('total').textContent = eur(d.total);
+    const ret = $('ret');
+    ret.textContent = pct(d.return_pct) + ' seit Start (' + eur(d.start) + ')';
+    ret.className = 'muted ' + (d.return_pct >= 0 ? 'up' : 'down');
+    $('cash').textContent = eur(d.cash);
+    const on = d.bot && d.bot.enabled;
+    $('bot').textContent = on ? 'an' : 'aus';
+    $('bot').className = 'v ' + (on ? 'bot-on' : 'bot-off');
+
+    const h = $('holdings'); h.innerHTML = '';
+    d.rows.filter(r => r.shares > 0 || r.target_pct > 0).forEach(r => {
+      const tr = document.createElement('tr');
+      tr.append(cell('td', r.ticker, 'tk'), cell('td', String(r.shares)), cell('td', eur(r.price)),
+        cell('td', eur(r.value)), cell('td', r.actual_pct.toFixed(1) + ' %'), cell('td', r.target_pct.toFixed(1) + ' %'));
+      h.appendChild(tr);
+    });
+
+    const t = $('trades'); t.innerHTML = '';
+    d.trades.slice().reverse().forEach(x => {
+      const tr = document.createElement('tr');
+      const buy = x.action === 'BUY';
+      const pill = cell('td', buy ? 'Kauf' : 'Verkauf');
+      pill.innerHTML = '<span class="pill ' + (buy ? 'buy' : 'sell') + '">' + (buy ? 'Kauf' : 'Verkauf') + '</span>';
+      tr.append(cell('td', x.time.slice(5, 16)), cell('td', x.ticker, 'tk'), pill,
+        cell('td', String(x.shares)), cell('td', eur(x.price)));
+      t.appendChild(tr);
+    });
+
+    drawChart(d.equity.map(e => ({total: Number(e.total)})));
+    $('err').textContent = '';
+  } catch (e) {
+    $('err').textContent = 'Konnte Stand nicht laden: ' + e.message;
+  }
+}
+load();
+setInterval(load, 5 * 60 * 1000);
+</script>
+</body>
+</html>

@@ -29,11 +29,14 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python bot_run.py
 
+      - name: Write dashboard snapshot (docs/data.json)
+        run: python snapshot.py
+
       - name: Commit state
         run: |
           git config user.name "paper-bot"
           git config user.email "paper-bot@users.noreply.github.com"
-          for f in portfolio.csv trades.csv equity.csv bot_status.json; do
+          for f in portfolio.csv trades.csv equity.csv bot_status.json docs/data.json; do
             [ -f "$f" ] && git add "$f"
           done
           if git diff --cached --quiet; then
