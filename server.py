@@ -272,6 +272,12 @@ class Handler(BaseHTTPRequestHandler):
             self._json(500, {"error": str(e)})
 
     def do_POST(self):
+        if self.path == "/api/bye":
+            # Sent when the dashboard window closes. The Dock app's server stops at once.
+            self._json(200, {"ok": True})
+            if os.environ.get("PD_WATCHDOG"):
+                threading.Timer(0.5, lambda: os._exit(0)).start()
+            return
         try:
             if self.path == "/api/trade":
                 body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
@@ -305,7 +311,7 @@ if __name__ == "__main__":
     threading.Thread(target=pull_loop, daemon=True).start()
     if os.environ.get("PD_WATCHDOG"):
         # Started by the Dock app: stop when no dashboard window has sent a heartbeat for a while.
-        idle_limit = int(os.environ.get("PD_IDLE_SECONDS", "120"))
+        idle_limit = int(os.environ.get("PD_IDLE_SECONDS", "60"))
         def watchdog():
             while True:
                 time.sleep(10)

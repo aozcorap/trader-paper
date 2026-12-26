@@ -517,4 +517,5 @@ setInterval(refresh, 60000);
 // Heartbeat: the local server stops itself when no dashboard window is open (Dock app only).
 fetch('/api/ping').catch(()=>{});
 setInterval(()=>fetch('/api/ping').catch(()=>{}), 20000);
+window.addEventListener('pagehide', () => navigator.sendBeacon('/api/bye', '{}'));
 </script></body></html>
