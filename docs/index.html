@@ -235,7 +235,11 @@
     if (u.startsWith('/api/state')) return reply(d.state);
     if (u.startsWith('/api/bot')) return reply(d.bot);
     if (u.startsWith('/api/history')) return reply({points: []});
-    if (u.startsWith('/api/news')) return reply({items: []});
+    if (u.startsWith('/api/news')) {
+      const want = new URL(u, location.href).searchParams.get('tickers');
+      const set = new Set((want || '').split(',').filter(Boolean));
+      return reply({items: (d.news || []).filter(i => set.has(i.ticker))});
+    }
     if (u.startsWith('/api/watch')) return reply({quotes: []});
     return reply({error: 'nicht verfügbar'}, 404);
   };
