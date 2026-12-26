@@ -23,6 +23,8 @@ import market  # noqa: E402
 import paper as P  # noqa: E402
 
 PORT = 8765
+STARTED = time.time()
+LAST_PING = [0.0]  # last heartbeat from an open dashboard window
 EQUITY = os.path.join(HERE, "equity.csv")
 UA = {"User-Agent": "Mozilla/5.0"}
 _cache = {}
@@ -258,6 +260,9 @@ class Handler(BaseHTTPRequestHandler):
             if url.path == "/api/news":
                 tickers = [t for t in qs.get("tickers", [""])[0].split(",") if t]
                 return self._json(200, {"items": news(tickers) if tickers else []})
+            if url.path == "/api/ping":
+                LAST_PING[0] = time.time()
+                return self._json(200, {"ok": True})
             if url.path == "/api/bot":
                 return self._json(200, bot_info())
             if url.path == "/api/watch":
@@ -298,4 +303,14 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     print(f"Dashboard: http://127.0.0.1:{PORT}  (Strg+C beendet)")
     threading.Thread(target=pull_loop, daemon=True).start()
+    if os.environ.get("PD_WATCHDOG"):
+        # Started by the Dock app: stop when no dashboard window has sent a heartbeat for a while.
+        idle_limit = int(os.environ.get("PD_IDLE_SECONDS", "120"))
+        def watchdog():
+            while True:
+                time.sleep(10)
+                if time.time() - max(LAST_PING[0], STARTED) > idle_limit:
+                    print("no dashboard window open, stopping")
+                    os._exit(0)
+        threading.Thread(target=watchdog, daemon=True).start()
     ThreadingHTTPServer(("127.0.0.1", PORT), Handler).serve_forever()
