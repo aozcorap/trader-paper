@@ -1,311 +1,636 @@
 {
- "fetched": "2026-12-26 15:59:43",
- "cash": 1441.18,
- "total": 10000.0,
- "start": 10000.0,
- "return_pct": -0.0,
- "rows": [
-  {
-   "ticker": "AAPL",
-   "shares": 7.0,
-   "price": 345.67,
-   "value": 2419.69,
-   "actual_pct": 24.2,
-   "target_pct": 24.95,
-   "suggest_action": "",
-   "suggest_shares": 0
+ "state": {
+  "cash": 1441.18,
+  "total": 9999.999999999998,
+  "start": 10000.0,
+  "return_pct": -2.220446049250313e-14,
+  "rows": [
+   {
+    "ticker": "AAPL",
+    "shares": 7.0,
+    "price": 345.67,
+    "value": 2419.69,
+    "actual_pct": 24.196900000000003,
+    "target_pct": 24.951350097299805,
+    "suggest_action": "",
+    "suggest_shares": 0,
+    "avg_cost": 345.67,
+    "pnl": 0.0,
+    "pnl_pct": 0.0
+   },
+   {
+    "ticker": "ALLY",
+    "shares": 0.0,
+    "price": 38.25,
+    "value": 0.0,
+    "actual_pct": 0.0,
+    "target_pct": 0.33389933220133555,
+    "suggest_action": "",
+    "suggest_shares": 0,
+    "avg_cost": 0.0,
+    "pnl": 0.0,
+    "pnl_pct": 0.0
+   },
+   {
+    "ticker": "AXP",
+    "shares": 4.0,
+    "price": 306.66,
+    "value": 1226.64,
+    "actual_pct": 12.266400000000004,
+    "target_pct": 15.156269687460625,
+    "suggest_action": "",
+    "suggest_shares": 0,
+    "avg_cost": 306.66,
+    "pnl": 0.0,
+    "pnl_pct": 0.0
+   },
+   {
+    "ticker": "BAC",
+    "shares": 17.0,
+    "price": 47.45,
+    "value": 806.6500000000001,
+    "actual_pct": 8.066500000000003,
+    "target_pct": 8.156683686632626,
+    "suggest_action": "",
+    "suggest_shares": 0,
+    "avg_cost": 47.45,
+    "pnl": 0.0,
+    "pnl_pct": 0.0
+   },
+   {
+    "ticker": "BSP",
+    "shares": 0.0,
+    "price": 41.3,
+    "value": 0.0,
+    "actual_pct": 0.0,
+    "target_pct": 0.22659954680090635,
+    "suggest_action": "",
+    "suggest_shares": 0,
+    "avg_cost": 0.0,
+    "pnl": 0.0,
+    "pnl_pct": 0.0
+   },
+   {
+    "ticker": "CB",
+    "shares": 1.0,
+    "price": 362.98,
+    "value": 362.98,
+    "actual_pct": 3.6298000000000012,
+    "target_pct": 3.661992676014648,
+    "suggest_action": "",
+    "suggest_shares": 0,
+    "avg_cost": 362.98,
+    "pnl": 0.0,
+    "pnl_pct": 0.0
+   },
+   {
+    "ticker": "COF",
+    "shares": 0.0,
+    "price": 171.88,
+    "value": 0.0,
+    "actual_pct": 0.0,
+    "target_pct": 0.07299985400029199,
+    "suggest_action": "",
+    "suggest_shares": 0,
+    "avg_cost": 0.0,
+    "pnl": 0.0,
+    "pnl_pct": 0.0
+   },
+   {
+    "ticker": "CVX",
+    "shares": 2.0,
+    "price": 209.73,
+    "value": 419.46,
+    "actual_pct": 4.1946,
+    "target_pct": 5.664188671622656,
+    "suggest_action": "",
+    "suggest_shares": 0,
+    "avg_cost": 209.73,
+    "pnl": 0.0,
+    "pnl_pct": 0.0
+   },
+   {
+    "ticker": "DAL",
+    "shares": 2.0,
+    "price": 84.25,
+    "value": 168.5,
+    "actual_pct": 1.6850000000000005,
+    "target_pct": 1.7682964634070728,
+    "suggest_action": "",
+    "suggest_shares": 0,
+    "avg_cost": 84.25,
+    "pnl": 0.0,
+    "pnl_pct": 0.0
+   },
+   {
+    "ticker": "DHI",
+    "shares": 0.0,
+    "price": 131.49,
+    "value": 0.0,
+    "actual_pct": 0.0,
+    "target_pct": 0.00019999960000080001,
+    "suggest_action": "",
+    "suggest_shares": 0,
+    "avg_cost": 0.0,
+    "pnl": 0.0,
+    "pnl_pct": 0.0
+   },
+   {
+    "ticker": "DVA",
+    "shares": 0.0,
+    "price": 165.17,
+    "value": 0.0,
+    "actual_pct": 0.0,
+    "target_pct": 1.6501966996066006,
+    "suggest_action": "",
+    "suggest_shares": 0,
+    "avg_cost": 0.0,
+    "pnl": 0.0,
+    "pnl_pct": 0.0
+   },
+   {
+    "ticker": "GOOG",
+    "shares": 1.0,
+    "price": 289.2,
+    "value": 289.2,
+    "actual_pct": 2.8920000000000003,
+    "target_pct": 3.045493909012182,
+    "suggest_action": "",
+    "suggest_shares": 0,
+    "avg_cost": 289.2,
+    "pnl": 0.0,
+    "pnl_pct": 0.0
+   },
+   {
+    "ticker": "GOOGL",
+    "shares": 3.0,
+    "price": 292.91,
+    "value": 878.73,
+    "actual_pct": 8.787300000000002,
+    "target_pct": 8.912182175635648,
+    "suggest_action": "",
+    "suggest_shares": 0,
+    "avg_cost": 292.91,
+    "pnl": 0.0,
+    "pnl_pct": 0.0
+   },
+   {
+    "ticker": "JEF",
+    "shares": 0.0,
+    "price": 41.13,
+    "value": 0.0,
+    "actual_pct": 0.0,
+    "target_pct": 0.006499987000025999,
+    "suggest_action": "",
+    "suggest_shares": 0,
+    "avg_cost": 0.0,
+    "pnl": 0.0,
+    "pnl_pct": 0.0
+   },
+   {
+    "ticker": "KHC",
+    "shares": 9.0,
+    "price": 24.57,
+    "value": 221.13,
+    "actual_pct": 2.2113000000000005,
+    "target_pct": 2.4320951358097287,
+    "suggest_action": "",
+    "suggest_shares": 0,
+    "avg_cost": 24.57,
+    "pnl": 0.0,
+    "pnl_pct": 0.0
+   },
+   {
+    "ticker": "KO",
+    "shares": 12.0,
+    "price": 94.07,
+    "value": 1128.84,
+    "actual_pct": 11.288400000000001,
+    "target_pct": 11.318977362045276,
+    "suggest_action": "",
+    "suggest_shares": 0,
+    "avg_cost": 94.07,
+    "pnl": 0.0,
+    "pnl_pct": 0.0
+   },
+   {
+    "ticker": "KR",
+    "shares": 0.0,
+    "price": 69.17,
+    "value": 0.0,
+    "actual_pct": 0.0,
+    "target_pct": 0.6744986510026979,
+    "suggest_action": "",
+    "suggest_shares": 0,
+    "avg_cost": 0.0,
+    "pnl": 0.0,
+    "pnl_pct": 0.0
+   },
+   {
+    "ticker": "LEN",
+    "shares": 1.0,
+    "price": 63.16,
+    "value": 63.16,
+    "actual_pct": 0.6316,
+    "target_pct": 0.6982986034027931,
+    "suggest_action": "",
+    "suggest_shares": 0,
+    "avg_cost": 63.16,
+    "pnl": 0.0,
+    "pnl_pct": 0.0
+   },
+   {
+    "ticker": "LEN-B",
+    "shares": 0.0,
+    "price": 60.68,
+    "value": 0.0,
+    "actual_pct": 0.0,
+    "target_pct": 0.014499971000057999,
+    "suggest_action": "",
+    "suggest_shares": 0,
+    "avg_cost": 0.0,
+    "pnl": 0.0,
+    "pnl_pct": 0.0
+   },
+   {
+    "ticker": "LLYVA",
+    "shares": 0.0,
+    "price": 114.25,
+    "value": 0.0,
+    "actual_pct": 0.0,
+    "target_pct": 0.15509968980062036,
+    "suggest_action": "",
+    "suggest_shares": 0,
+    "avg_cost": 0.0,
+    "pnl": 0.0,
+    "pnl_pct": 0.0
+   },
+   {
+    "ticker": "LLYVK",
+    "shares": 0.0,
+    "price": 116.64,
+    "value": 0.0,
+    "actual_pct": 0.0,
+    "target_pct": 0.338499323001354,
+    "suggest_action": "",
+    "suggest_shares": 0,
+    "avg_cost": 0.0,
+    "pnl": 0.0,
+    "pnl_pct": 0.0
+   },
+   {
+    "ticker": "LPX",
+    "shares": 0.0,
+    "price": 69.0,
+    "value": 0.0,
+    "actual_pct": 0.0,
+    "target_pct": 0.12019975960048081,
+    "suggest_action": "",
+    "suggest_shares": 0,
+    "avg_cost": 0.0,
+    "pnl": 0.0,
+    "pnl_pct": 0.0
+   },
+   {
+    "ticker": "M",
+    "shares": 0.0,
+    "price": 18.01,
+    "value": 0.0,
+    "actual_pct": 0.0,
+    "target_pct": 0.05639988720022559,
+    "suggest_action": "",
+    "suggest_shares": 0,
+    "avg_cost": 0.0,
+    "pnl": 0.0,
+    "pnl_pct": 0.0
+   },
+   {
+    "ticker": "MCO",
+    "shares": 0.0,
+    "price": 485.5,
+    "value": 0.0,
+    "actual_pct": 0.0,
+    "target_pct": 3.6828926342147317,
+    "suggest_action": "",
+    "suggest_shares": 0,
+    "avg_cost": 0.0,
+    "pnl": 0.0,
+    "pnl_pct": 0.0
+   },
+   {
+    "ticker": "NUE",
+    "shares": 0.0,
+    "price": 275.76,
+    "value": 0.0,
+    "actual_pct": 0.0,
+    "target_pct": 0.12149975700048599,
+    "suggest_action": "",
+    "suggest_shares": 0,
+    "avg_cost": 0.0,
+    "pnl": 0.0,
+    "pnl_pct": 0.0
+   },
+   {
+    "ticker": "NVR",
+    "shares": 0.0,
+    "price": 4857.21,
+    "value": 0.0,
+    "actual_pct": 0.0,
+    "target_pct": 0.022499955000089996,
+    "suggest_action": "",
+    "suggest_shares": 0,
+    "avg_cost": 0.0,
+    "pnl": 0.0,
+    "pnl_pct": 0.0
+   },
+   {
+    "ticker": "NYT",
+    "shares": 0.0,
+    "price": 79.12,
+    "value": 0.0,
+    "actual_pct": 0.0,
+    "target_pct": 0.3287993424013152,
+    "suggest_action": "",
+    "suggest_shares": 0,
+    "avg_cost": 0.0,
+    "pnl": 0.0,
+    "pnl_pct": 0.0
+   },
+   {
+    "ticker": "OXY",
+    "shares": 9.0,
+    "price": 52.54,
+    "value": 472.86,
+    "actual_pct": 4.728600000000001,
+    "target_pct": 4.818090363819272,
+    "suggest_action": "",
+    "suggest_shares": 0,
+    "avg_cost": 52.54,
+    "pnl": 0.0,
+    "pnl_pct": 0.0
+   },
+   {
+    "ticker": "SIRI",
+    "shares": 3.0,
+    "price": 33.66,
+    "value": 100.97999999999999,
+    "actual_pct": 1.0098,
+    "target_pct": 1.0617978764042473,
+    "suggest_action": "",
+    "suggest_shares": 0,
+    "avg_cost": 33.66,
+    "pnl": 0.0,
+    "pnl_pct": 0.0
+   },
+   {
+    "ticker": "VRSN",
+    "shares": 0.0,
+    "price": 342.37,
+    "value": 0.0,
+    "actual_pct": 0.0,
+    "target_pct": 0.548998902002196,
+    "suggest_action": "",
+    "suggest_shares": 0,
+    "avg_cost": 0.0,
+    "pnl": 0.0,
+    "pnl_pct": 0.0
+   }
+  ],
+  "fetched": "2026-12-26 16:03:04",
+  "market": {
+   "open": false,
+   "next": "open",
+   "at": "2026-12-28T09:30:00-05:00"
   },
-  {
-   "ticker": "ALLY",
-   "shares": 0.0,
-   "price": 38.25,
-   "value": 0.0,
-   "actual_pct": 0.0,
-   "target_pct": 0.33,
-   "suggest_action": "",
-   "suggest_shares": 0
+  "equity": [
+   {
+    "t": "2026-12-26 09:50",
+    "v": 10000.0
+   }
+  ],
+  "quotes": {
+   "AAPL": {
+    "ticker": "AAPL",
+    "price": 345.67,
+    "prev": 328.73,
+    "change": 16.939999999999998,
+    "change_pct": 5.1531652115718085
+   },
+   "ALLY": {
+    "ticker": "ALLY",
+    "price": 38.25,
+    "prev": 35.94,
+    "change": 2.3100000000000023,
+    "change_pct": 6.427378964941566
+   },
+   "AXP": {
+    "ticker": "AXP",
+    "price": 306.66,
+    "prev": 298.12,
+    "change": 8.54000000000002,
+    "change_pct": 2.8646182745203363
+   },
+   "BAC": {
+    "ticker": "BAC",
+    "price": 47.45,
+    "prev": 46.11,
+    "change": 1.3400000000000034,
+    "change_pct": 2.906094122749958
+   },
+   "BSP": {
+    "ticker": "BSP",
+    "price": 41.3,
+    "prev": 40.4,
+    "change": 0.8999999999999986,
+    "change_pct": 2.2277227722772297
+   },
+   "CB": {
+    "ticker": "CB",
+    "price": 362.98,
+    "prev": 352.82,
+    "change": 10.160000000000025,
+    "change_pct": 2.879655348336274
+   },
+   "COF": {
+    "ticker": "COF",
+    "price": 171.88,
+    "prev": 169.27,
+    "change": 2.609999999999985,
+    "change_pct": 1.5419152832752303
+   },
+   "CVX": {
+    "ticker": "CVX",
+    "price": 209.73,
+    "prev": 196.74,
+    "change": 12.98999999999998,
+    "change_pct": 6.602622750838649
+   },
+   "DAL": {
+    "ticker": "DAL",
+    "price": 84.25,
+    "prev": 80.11,
+    "change": 4.140000000000001,
+    "change_pct": 5.167894145549878
+   },
+   "DHI": {
+    "ticker": "DHI",
+    "price": 131.49,
+    "prev": 132.35,
+    "change": -0.8599999999999852,
+    "change_pct": -0.6497922176048276
+   },
+   "DVA": {
+    "ticker": "DVA",
+    "price": 165.17,
+    "prev": 162.87,
+    "change": 2.299999999999983,
+    "change_pct": 1.412169214711101
+   },
+   "GOOG": {
+    "ticker": "GOOG",
+    "price": 289.2,
+    "prev": 275.29,
+    "change": 13.909999999999968,
+    "change_pct": 5.052853354644182
+   },
+   "GOOGL": {
+    "ticker": "GOOGL",
+    "price": 292.91,
+    "prev": 279.92,
+    "change": 12.990000000000009,
+    "change_pct": 4.640611603315237
+   },
+   "JEF": {
+    "ticker": "JEF",
+    "price": 41.13,
+    "prev": 40.03,
+    "change": 1.1000000000000014,
+    "change_pct": 2.7479390457157082
+   },
+   "KHC": {
+    "ticker": "KHC",
+    "price": 24.57,
+    "prev": 23.5,
+    "change": 1.0700000000000003,
+    "change_pct": 4.553191489361708
+   },
+   "KO": {
+    "ticker": "KO",
+    "price": 94.07,
+    "prev": 92.79,
+    "change": 1.279999999999987,
+    "change_pct": 1.379458993425997
+   },
+   "KR": {
+    "ticker": "KR",
+    "price": 69.17,
+    "prev": 67.38,
+    "change": 1.7900000000000063,
+    "change_pct": 2.6565746512318356
+   },
+   "LEN": {
+    "ticker": "LEN",
+    "price": 63.16,
+    "prev": 66.09,
+    "change": -2.930000000000007,
+    "change_pct": -4.43334846421547
+   },
+   "LEN-B": {
+    "ticker": "LEN-B",
+    "price": 60.68,
+    "prev": 64.79,
+    "change": -4.1100000000000065,
+    "change_pct": -6.343571538817727
+   },
+   "LLYVA": {
+    "ticker": "LLYVA",
+    "price": 114.25,
+    "prev": 109.16,
+    "change": 5.090000000000003,
+    "change_pct": 4.662880175888606
+   },
+   "LLYVK": {
+    "ticker": "LLYVK",
+    "price": 116.64,
+    "prev": 110.98,
+    "change": 5.659999999999997,
+    "change_pct": 5.100018021265096
+   },
+   "LPX": {
+    "ticker": "LPX",
+    "price": 69.0,
+    "prev": 69.11,
+    "change": -0.10999999999999943,
+    "change_pct": -0.1591665460859537
+   },
+   "M": {
+    "ticker": "M",
+    "price": 18.01,
+    "prev": 18.33,
+    "change": -0.31999999999999673,
+    "change_pct": -1.7457719585379006
+   },
+   "MCO": {
+    "ticker": "MCO",
+    "price": 485.5,
+    "prev": 465.82,
+    "change": 19.680000000000007,
+    "change_pct": 4.224807865699209
+   },
+   "NUE": {
+    "ticker": "NUE",
+    "price": 275.76,
+    "prev": 253.73,
+    "change": 22.03,
+    "change_pct": 8.682457730658566
+   },
+   "NVR": {
+    "ticker": "NVR",
+    "price": 4857.21,
+    "prev": 5015.57,
+    "change": -158.35999999999967,
+    "change_pct": -3.1573679561844314
+   },
+   "NYT": {
+    "ticker": "NYT",
+    "price": 79.12,
+    "prev": 74.38,
+    "change": 4.740000000000009,
+    "change_pct": 6.372680828179633
+   },
+   "OXY": {
+    "ticker": "OXY",
+    "price": 52.54,
+    "prev": 49.24,
+    "change": 3.299999999999997,
+    "change_pct": 6.701868399675059
+   },
+   "SIRI": {
+    "ticker": "SIRI",
+    "price": 33.66,
+    "prev": 31.25,
+    "change": 2.4099999999999966,
+    "change_pct": 7.7119999999999855
+   },
+   "VRSN": {
+    "ticker": "VRSN",
+    "price": 342.37,
+    "prev": 323.93,
+    "change": 18.439999999999998,
+    "change_pct": 5.692587904794255
+   }
   },
-  {
-   "ticker": "AXP",
-   "shares": 4.0,
-   "price": 306.66,
-   "value": 1226.64,
-   "actual_pct": 12.27,
-   "target_pct": 15.16,
-   "suggest_action": "",
-   "suggest_shares": 0
-  },
-  {
-   "ticker": "BAC",
-   "shares": 17.0,
-   "price": 47.45,
-   "value": 806.65,
-   "actual_pct": 8.07,
-   "target_pct": 8.16,
-   "suggest_action": "",
-   "suggest_shares": 0
-  },
-  {
-   "ticker": "BSP",
-   "shares": 0.0,
-   "price": 41.3,
-   "value": 0.0,
-   "actual_pct": 0.0,
-   "target_pct": 0.23,
-   "suggest_action": "",
-   "suggest_shares": 0
-  },
-  {
-   "ticker": "CB",
-   "shares": 1.0,
-   "price": 362.98,
-   "value": 362.98,
-   "actual_pct": 3.63,
-   "target_pct": 3.66,
-   "suggest_action": "",
-   "suggest_shares": 0
-  },
-  {
-   "ticker": "COF",
-   "shares": 0.0,
-   "price": 171.88,
-   "value": 0.0,
-   "actual_pct": 0.0,
-   "target_pct": 0.07,
-   "suggest_action": "",
-   "suggest_shares": 0
-  },
-  {
-   "ticker": "CVX",
-   "shares": 2.0,
-   "price": 209.73,
-   "value": 419.46,
-   "actual_pct": 4.19,
-   "target_pct": 5.66,
-   "suggest_action": "",
-   "suggest_shares": 0
-  },
-  {
-   "ticker": "DAL",
-   "shares": 2.0,
-   "price": 84.25,
-   "value": 168.5,
-   "actual_pct": 1.69,
-   "target_pct": 1.77,
-   "suggest_action": "",
-   "suggest_shares": 0
-  },
-  {
-   "ticker": "DHI",
-   "shares": 0.0,
-   "price": 131.49,
-   "value": 0.0,
-   "actual_pct": 0.0,
-   "target_pct": 0.0,
-   "suggest_action": "",
-   "suggest_shares": 0
-  },
-  {
-   "ticker": "DVA",
-   "shares": 0.0,
-   "price": 165.17,
-   "value": 0.0,
-   "actual_pct": 0.0,
-   "target_pct": 1.65,
-   "suggest_action": "",
-   "suggest_shares": 0
-  },
-  {
-   "ticker": "GOOG",
-   "shares": 1.0,
-   "price": 289.2,
-   "value": 289.2,
-   "actual_pct": 2.89,
-   "target_pct": 3.05,
-   "suggest_action": "",
-   "suggest_shares": 0
-  },
-  {
-   "ticker": "GOOGL",
-   "shares": 3.0,
-   "price": 292.91,
-   "value": 878.73,
-   "actual_pct": 8.79,
-   "target_pct": 8.91,
-   "suggest_action": "",
-   "suggest_shares": 0
-  },
-  {
-   "ticker": "JEF",
-   "shares": 0.0,
-   "price": 41.13,
-   "value": 0.0,
-   "actual_pct": 0.0,
-   "target_pct": 0.01,
-   "suggest_action": "",
-   "suggest_shares": 0
-  },
-  {
-   "ticker": "KHC",
-   "shares": 9.0,
-   "price": 24.57,
-   "value": 221.13,
-   "actual_pct": 2.21,
-   "target_pct": 2.43,
-   "suggest_action": "",
-   "suggest_shares": 0
-  },
-  {
-   "ticker": "KO",
-   "shares": 12.0,
-   "price": 94.07,
-   "value": 1128.84,
-   "actual_pct": 11.29,
-   "target_pct": 11.32,
-   "suggest_action": "",
-   "suggest_shares": 0
-  },
-  {
-   "ticker": "KR",
-   "shares": 0.0,
-   "price": 69.17,
-   "value": 0.0,
-   "actual_pct": 0.0,
-   "target_pct": 0.67,
-   "suggest_action": "",
-   "suggest_shares": 0
-  },
-  {
-   "ticker": "LEN",
-   "shares": 1.0,
-   "price": 63.16,
-   "value": 63.16,
-   "actual_pct": 0.63,
-   "target_pct": 0.7,
-   "suggest_action": "",
-   "suggest_shares": 0
-  },
-  {
-   "ticker": "LEN-B",
-   "shares": 0.0,
-   "price": 60.68,
-   "value": 0.0,
-   "actual_pct": 0.0,
-   "target_pct": 0.01,
-   "suggest_action": "",
-   "suggest_shares": 0
-  },
-  {
-   "ticker": "LLYVA",
-   "shares": 0.0,
-   "price": 114.25,
-   "value": 0.0,
-   "actual_pct": 0.0,
-   "target_pct": 0.16,
-   "suggest_action": "",
-   "suggest_shares": 0
-  },
-  {
-   "ticker": "LLYVK",
-   "shares": 0.0,
-   "price": 116.64,
-   "value": 0.0,
-   "actual_pct": 0.0,
-   "target_pct": 0.34,
-   "suggest_action": "",
-   "suggest_shares": 0
-  },
-  {
-   "ticker": "LPX",
-   "shares": 0.0,
-   "price": 69.0,
-   "value": 0.0,
-   "actual_pct": 0.0,
-   "target_pct": 0.12,
-   "suggest_action": "",
-   "suggest_shares": 0
-  },
-  {
-   "ticker": "M",
-   "shares": 0.0,
-   "price": 18.01,
-   "value": 0.0,
-   "actual_pct": 0.0,
-   "target_pct": 0.06,
-   "suggest_action": "",
-   "suggest_shares": 0
-  },
-  {
-   "ticker": "MCO",
-   "shares": 0.0,
-   "price": 485.5,
-   "value": 0.0,
-   "actual_pct": 0.0,
-   "target_pct": 3.68,
-   "suggest_action": "",
-   "suggest_shares": 0
-  },
-  {
-   "ticker": "NUE",
-   "shares": 0.0,
-   "price": 275.76,
-   "value": 0.0,
-   "actual_pct": 0.0,
-   "target_pct": 0.12,
-   "suggest_action": "",
-   "suggest_shares": 0
-  },
-  {
-   "ticker": "NVR",
-   "shares": 0.0,
-   "price": 4857.21,
-   "value": 0.0,
-   "actual_pct": 0.0,
-   "target_pct": 0.02,
-   "suggest_action": "",
-   "suggest_shares": 0
-  },
-  {
-   "ticker": "NYT",
-   "shares": 0.0,
-   "price": 79.12,
-   "value": 0.0,
-   "actual_pct": 0.0,
-   "target_pct": 0.33,
-   "suggest_action": "",
-   "suggest_shares": 0
-  },
-  {
-   "ticker": "OXY",
-   "shares": 9.0,
-   "price": 52.54,
-   "value": 472.86,
-   "actual_pct": 4.73,
-   "target_pct": 4.82,
-   "suggest_action": "",
-   "suggest_shares": 0
-  },
-  {
-   "ticker": "SIRI",
-   "shares": 3.0,
-   "price": 33.66,
-   "value": 100.98,
-   "actual_pct": 1.01,
-   "target_pct": 1.06,
-   "suggest_action": "",
-   "suggest_shares": 0
-  },
-  {
-   "ticker": "VRSN",
-   "shares": 0.0,
-   "price": 342.37,
-   "value": 0.0,
-   "actual_pct": 0.0,
-   "target_pct": 0.55,
-   "suggest_action": "",
-   "suggest_shares": 0
-  }
- ],
+  "pnl_unrealized": 0.0,
+  "pnl_realized": 0.0,
+  "invested_cost": 8558.819999999998
+ },
+ "bot": {
+  "enabled": true,
+  "last_run": "2026-12-26 09:50 UTC",
+  "orders": 13,
+  "note": "ok",
+  "window": false
+ },
  "trades": [
   {
    "time": "2026-12-26 09:50",
@@ -424,17 +749,5 @@
    "value": "100.98",
    "cash_after": "1441.18"
   }
- ],
- "equity": [
-  {
-   "time": "2026-12-26 09:50",
-   "total": "10000.00"
-  }
- ],
- "bot": {
-  "enabled": true,
-  "last_run": "2026-12-26 09:50 UTC",
-  "orders": 13,
-  "note": "ok"
- }
+ ]
 }
