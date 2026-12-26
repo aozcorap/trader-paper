@@ -10,6 +10,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import dashboard as D  # noqa: E402
+import market  # noqa: E402
 import server as S  # noqa: E402
 
 
@@ -25,6 +26,9 @@ def main():
     stamp = time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())
     if not enabled:
         print("bot is off, nothing to do")
+        return
+    if not market.in_bot_window():
+        print("outside the trading window (30 min before open to 30 min after close), nothing to do")
         return
     result = D.apply_all()
     orders = len(result["trades"])

@@ -19,6 +19,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import dashboard as D  # noqa: E402
+import market  # noqa: E402
 import paper as P  # noqa: E402
 
 PORT = 8765
@@ -160,6 +161,7 @@ def cost_basis():
 
 def state_with_equity():
     s = D.state()
+    s["market"] = market.status()
     s["equity"] = equity_points()
     s["quotes"] = {q["ticker"]: q for q in quotes_for(sorted({r["ticker"] for r in s["rows"]}))}
     book = cost_basis()
@@ -198,7 +200,7 @@ def bot_info():
     cfg = read_json(BOT_FILE, {})
     st = read_json(STATUS_FILE, {})
     return {"enabled": bool(cfg.get("enabled")), "last_run": st.get("last_run"),
-            "orders": st.get("orders"), "note": st.get("note")}
+            "orders": st.get("orders"), "note": st.get("note"), "window": market.in_bot_window()}
 
 
 def git(*args):
