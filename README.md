@@ -72,8 +72,8 @@ Die Oberfläche (`ui.html`) ist eine einzige Datei ohne Build-Schritt. Diagramme
 
 | Komponente | Läuft wo | Wann | Wie gestartet |
 | --- | --- | --- | --- |
-| Dashboard-Server (`server.py`) | Mac | solange die Dock-App genutzt wird, danach bis zum Neustart im Hintergrund | Dock-App oder `python3 server.py` |
-| Dashboard-Fenster | Mac, Chrome im App-Modus | bei Bedarf | Dock-App |
+| Dashboard-Server (`server.py`) | Mac | nur solange das Dashboard-Fenster offen ist; beim Schließen endet er sofort | Dock-App oder `python3 server.py` |
+| Dashboard-Fenster | Mac, Chrome im App-Modus, eigenes Profil `Paper-Depot-Chrome` | bei Bedarf | Dock-App |
 | Bot (`bot_run.py`) | GitHub Actions | Mo–Fr, alle 15 Min., nur im Handelsfenster | automatisch über den Zeitplan |
 | Handy-Benachrichtigung | ntfy.sh (extern), App ntfy auf dem iPhone | bei jeder Bot-Order | automatisch aus `bot_run.py` |
 | Speicher des Stands | GitHub, privates Repo `aozcorap/trader-paper` | immer | automatisch über Commits |
@@ -164,7 +164,11 @@ Das erstellt `Paper-Depot-Dashboard.app` im Ordner über dem Repo, also `~/Claud
 
 ## 8. Benutzung
 
-**Dashboard öffnen:** Klick auf das Dock-Symbol. Der Server startet bei Bedarf, das Fenster öffnet sich.
+**Dashboard öffnen:** Klick auf das Dock-Symbol. Der Server startet, das Fenster öffnet sich. Jeder Start ersetzt einen eventuell noch laufenden alten Server.
+
+**Dashboard beenden:** Fenster schließen. Server und Chrome-Fenster der App werden dann sofort beendet. Ohne offenes Fenster läuft nichts mehr. Ob etwas läuft, siehst du mit `lsof -nP -iTCP:8765 -sTCP:LISTEN` und `pgrep -fl "server.py|Paper-Depot-Chrome"`; beide Ausgaben sollen leer sein.
+
+**Nach Änderungen am Startskript** (`app/launch.sh`) einmal neu bauen: `bash app/install_app.sh` im Repo-Ordner. Die App hat eine eigene Kopie des Skripts.
 
 **Ohne Dock-App:**
 
@@ -217,7 +221,7 @@ python3 bot_run.py     # zeigt, ob der Bot an ist und ob das Fenster offen ist
 - **Zeitplan ist ein Richtwert.** GitHub Actions kann Läufe um einige Minuten verschieben.
 - **Feiertage müssen gepflegt werden.** `market.py` kennt nur 2026 und 2027.
 - **Verlauf nur mit Bot.** Der Gesamtwert wird nur festgehalten, wenn der Bot läuft.
-- **Der Mac muss für das Dashboard eingeschaltet sein.** Der Bot läuft auch dann weiter, aber du siehst den Stand nur lokal.
+- **Der Mac muss für das Dashboard eingeschaltet sein.** Der Bot läuft auch dann weiter. Das Dashboard gibt es nur lokal auf dem Mac, es gibt keine GitHub-Seite und keine Bestellung über GitHub.
 - **Repo-Pfad fest verdrahtet.** Die Dock-App zeigt auf den Ordner, aus dem sie gebaut wurde (`~/Claude/Paper Trading/paper-repo`).
 - **Benachrichtigungen über Dritte.** Die Nachrichten laufen über ntfy.sh. Der Inhalt sind nur Order-Daten aus dem Spielgeld-Depot.
 - **Alte Artefakte.** Das claude.ai-Artefakt „Paper-Depot (Spielgeld)“ ist ein statischer Schnappschuss vom 26.12.2026 ohne Verbindung zu diesem Repo.
