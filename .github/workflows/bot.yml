@@ -1,0 +1,40 @@
+name: paper-bot
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper-bot
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run paper bot (only if bot.json says enabled)
+        run: python bot_run.py
+
+      - name: Commit state
+        run: |
+          git config user.name "paper-bot"
+          git config user.email "paper-bot@users.noreply.github.com"
+          for f in portfolio.csv trades.csv equity.csv bot_status.json; do
+            [ -f "$f" ] && git add "$f"
+          done
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "paper-bot: state $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi
