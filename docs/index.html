@@ -248,7 +248,7 @@
       headers: {'Authorization': 'Bearer ' + t, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json'},
       body: JSON.stringify({ref: 'main', inputs})
     });
-    if (r.status === 401 || r.status === 403 || r.status === 404) { localStorage.removeItem('pd_token'); return reply({error: 'GitHub hat den Token abgelehnt (HTTP ' + r.status + ').'}, 403); }
+    if (r.status === 401 || r.status === 403 || r.status === 404) return reply({error: 'GitHub lehnt den Token ab (HTTP ' + r.status + '). Prüfe: Repo trader-paper, Actions: Read and write.'}, 403);
     if (r.status !== 204) return reply({error: 'GitHub HTTP ' + r.status}, 500);
     return reply(result);
   }
