@@ -16,7 +16,7 @@
   .badge{font-size:11px;padding:2px 7px;border-radius:5px;background:#1e293b;color:var(--warn);font-weight:500}
   .status{color:var(--muted);font-size:12px}
   .mkt{font-size:12px;font-weight:500;padding:3px 9px;border-radius:999px;margin-left:8px;white-space:nowrap}
-  .mkt.open{background:rgba(34,197,94,.14);color:var(--up)} .mkt.closed{background:rgba(125,138,160,.16);color:var(--muted)}
+  .mkt.open{background:rgba(34,197,94,.14);color:var(--up)} .mkt.closed{background:rgba(244,63,94,.14);color:var(--down)}
   /* ticker tape */
   .tape{display:flex;gap:0;overflow-x:auto;border-bottom:1px solid var(--line);background:#0e1420;scrollbar-width:thin}
   .tick{flex:0 0 auto;padding:8px 14px;border-right:1px solid var(--line);cursor:pointer;min-width:118px}
@@ -270,14 +270,27 @@ function render(){
 }
 
 let BOT = {enabled:false, last_run:null, orders:null, note:''};
+// Market badge: green while open (countdown to close), red while closed (countdown to open).
 function renderMarket(){
   const m = S.market;
-  const el = $('mkt');
-  if (!m || !m.at) { el.textContent = ''; return; }
-  const when = new Date(m.at).toLocaleString('de-DE', {weekday:'short', hour:'2-digit', minute:'2-digit'});
-  el.className = 'mkt ' + (m.open ? 'open' : 'closed');
-  el.textContent = m.open ? `Börse offen · schließt ${when}` : `Börse geschlossen · öffnet ${when}`;
+  if (!m || !m.at) { $('mkt').textContent = ''; return; }
+  $('mkt').className = 'mkt ' + (m.open ? 'open' : 'closed');
+  tickMarket();
 }
+function tickMarket(){
+  const m = S.market, el = $('mkt');
+  if (!m || !m.at) return;
+  const ms = new Date(m.at) - new Date();
+  const total = Math.max(0, Math.floor(ms / 1000));
+  const d = Math.floor(total / 86400), h = Math.floor(total % 86400 / 3600),
+        mi = Math.floor(total % 3600 / 60), s = total % 60;
+  const parts = d ? `${d} T ${h} Std.` : h ? `${h} Std. ${String(mi).padStart(2,'0')} Min.` : `${mi} Min. ${String(s).padStart(2,'0')} Sek.`;
+  const when = new Date(m.at).toLocaleString('de-DE', {weekday:'short', hour:'2-digit', minute:'2-digit'});
+  el.textContent = m.open
+    ? `Börse offen · schließt in ${parts} (${when})`
+    : `Börse geschlossen · öffnet in ${parts} (${when})`;
+}
+setInterval(tickMarket, 1000);
 function renderBot(){
   $('botState').textContent = BOT.enabled ? 'läuft' : 'aus';
   $('botState').className = 'num ' + (BOT.enabled ? 'up' : 'muted');
