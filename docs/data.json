@@ -1,0 +1,440 @@
+{
+ "fetched": "2026-12-26 15:59:43",
+ "cash": 1441.18,
+ "total": 10000.0,
+ "start": 10000.0,
+ "return_pct": -0.0,
+ "rows": [
+  {
+   "ticker": "AAPL",
+   "shares": 7.0,
+   "price": 345.67,
+   "value": 2419.69,
+   "actual_pct": 24.2,
+   "target_pct": 24.95,
+   "suggest_action": "",
+   "suggest_shares": 0
+  },
+  {
+   "ticker": "ALLY",
+   "shares": 0.0,
+   "price": 38.25,
+   "value": 0.0,
+   "actual_pct": 0.0,
+   "target_pct": 0.33,
+   "suggest_action": "",
+   "suggest_shares": 0
+  },
+  {
+   "ticker": "AXP",
+   "shares": 4.0,
+   "price": 306.66,
+   "value": 1226.64,
+   "actual_pct": 12.27,
+   "target_pct": 15.16,
+   "suggest_action": "",
+   "suggest_shares": 0
+  },
+  {
+   "ticker": "BAC",
+   "shares": 17.0,
+   "price": 47.45,
+   "value": 806.65,
+   "actual_pct": 8.07,
+   "target_pct": 8.16,
+   "suggest_action": "",
+   "suggest_shares": 0
+  },
+  {
+   "ticker": "BSP",
+   "shares": 0.0,
+   "price": 41.3,
+   "value": 0.0,
+   "actual_pct": 0.0,
+   "target_pct": 0.23,
+   "suggest_action": "",
+   "suggest_shares": 0
+  },
+  {
+   "ticker": "CB",
+   "shares": 1.0,
+   "price": 362.98,
+   "value": 362.98,
+   "actual_pct": 3.63,
+   "target_pct": 3.66,
+   "suggest_action": "",
+   "suggest_shares": 0
+  },
+  {
+   "ticker": "COF",
+   "shares": 0.0,
+   "price": 171.88,
+   "value": 0.0,
+   "actual_pct": 0.0,
+   "target_pct": 0.07,
+   "suggest_action": "",
+   "suggest_shares": 0
+  },
+  {
+   "ticker": "CVX",
+   "shares": 2.0,
+   "price": 209.73,
+   "value": 419.46,
+   "actual_pct": 4.19,
+   "target_pct": 5.66,
+   "suggest_action": "",
+   "suggest_shares": 0
+  },
+  {
+   "ticker": "DAL",
+   "shares": 2.0,
+   "price": 84.25,
+   "value": 168.5,
+   "actual_pct": 1.69,
+   "target_pct": 1.77,
+   "suggest_action": "",
+   "suggest_shares": 0
+  },
+  {
+   "ticker": "DHI",
+   "shares": 0.0,
+   "price": 131.49,
+   "value": 0.0,
+   "actual_pct": 0.0,
+   "target_pct": 0.0,
+   "suggest_action": "",
+   "suggest_shares": 0
+  },
+  {
+   "ticker": "DVA",
+   "shares": 0.0,
+   "price": 165.17,
+   "value": 0.0,
+   "actual_pct": 0.0,
+   "target_pct": 1.65,
+   "suggest_action": "",
+   "suggest_shares": 0
+  },
+  {
+   "ticker": "GOOG",
+   "shares": 1.0,
+   "price": 289.2,
+   "value": 289.2,
+   "actual_pct": 2.89,
+   "target_pct": 3.05,
+   "suggest_action": "",
+   "suggest_shares": 0
+  },
+  {
+   "ticker": "GOOGL",
+   "shares": 3.0,
+   "price": 292.91,
+   "value": 878.73,
+   "actual_pct": 8.79,
+   "target_pct": 8.91,
+   "suggest_action": "",
+   "suggest_shares": 0
+  },
+  {
+   "ticker": "JEF",
+   "shares": 0.0,
+   "price": 41.13,
+   "value": 0.0,
+   "actual_pct": 0.0,
+   "target_pct": 0.01,
+   "suggest_action": "",
+   "suggest_shares": 0
+  },
+  {
+   "ticker": "KHC",
+   "shares": 9.0,
+   "price": 24.57,
+   "value": 221.13,
+   "actual_pct": 2.21,
+   "target_pct": 2.43,
+   "suggest_action": "",
+   "suggest_shares": 0
+  },
+  {
+   "ticker": "KO",
+   "shares": 12.0,
+   "price": 94.07,
+   "value": 1128.84,
+   "actual_pct": 11.29,
+   "target_pct": 11.32,
+   "suggest_action": "",
+   "suggest_shares": 0
+  },
+  {
+   "ticker": "KR",
+   "shares": 0.0,
+   "price": 69.17,
+   "value": 0.0,
+   "actual_pct": 0.0,
+   "target_pct": 0.67,
+   "suggest_action": "",
+   "suggest_shares": 0
+  },
+  {
+   "ticker": "LEN",
+   "shares": 1.0,
+   "price": 63.16,
+   "value": 63.16,
+   "actual_pct": 0.63,
+   "target_pct": 0.7,
+   "suggest_action": "",
+   "suggest_shares": 0
+  },
+  {
+   "ticker": "LEN-B",
+   "shares": 0.0,
+   "price": 60.68,
+   "value": 0.0,
+   "actual_pct": 0.0,
+   "target_pct": 0.01,
+   "suggest_action": "",
+   "suggest_shares": 0
+  },
+  {
+   "ticker": "LLYVA",
+   "shares": 0.0,
+   "price": 114.25,
+   "value": 0.0,
+   "actual_pct": 0.0,
+   "target_pct": 0.16,
+   "suggest_action": "",
+   "suggest_shares": 0
+  },
+  {
+   "ticker": "LLYVK",
+   "shares": 0.0,
+   "price": 116.64,
+   "value": 0.0,
+   "actual_pct": 0.0,
+   "target_pct": 0.34,
+   "suggest_action": "",
+   "suggest_shares": 0
+  },
+  {
+   "ticker": "LPX",
+   "shares": 0.0,
+   "price": 69.0,
+   "value": 0.0,
+   "actual_pct": 0.0,
+   "target_pct": 0.12,
+   "suggest_action": "",
+   "suggest_shares": 0
+  },
+  {
+   "ticker": "M",
+   "shares": 0.0,
+   "price": 18.01,
+   "value": 0.0,
+   "actual_pct": 0.0,
+   "target_pct": 0.06,
+   "suggest_action": "",
+   "suggest_shares": 0
+  },
+  {
+   "ticker": "MCO",
+   "shares": 0.0,
+   "price": 485.5,
+   "value": 0.0,
+   "actual_pct": 0.0,
+   "target_pct": 3.68,
+   "suggest_action": "",
+   "suggest_shares": 0
+  },
+  {
+   "ticker": "NUE",
+   "shares": 0.0,
+   "price": 275.76,
+   "value": 0.0,
+   "actual_pct": 0.0,
+   "target_pct": 0.12,
+   "suggest_action": "",
+   "suggest_shares": 0
+  },
+  {
+   "ticker": "NVR",
+   "shares": 0.0,
+   "price": 4857.21,
+   "value": 0.0,
+   "actual_pct": 0.0,
+   "target_pct": 0.02,
+   "suggest_action": "",
+   "suggest_shares": 0
+  },
+  {
+   "ticker": "NYT",
+   "shares": 0.0,
+   "price": 79.12,
+   "value": 0.0,
+   "actual_pct": 0.0,
+   "target_pct": 0.33,
+   "suggest_action": "",
+   "suggest_shares": 0
+  },
+  {
+   "ticker": "OXY",
+   "shares": 9.0,
+   "price": 52.54,
+   "value": 472.86,
+   "actual_pct": 4.73,
+   "target_pct": 4.82,
+   "suggest_action": "",
+   "suggest_shares": 0
+  },
+  {
+   "ticker": "SIRI",
+   "shares": 3.0,
+   "price": 33.66,
+   "value": 100.98,
+   "actual_pct": 1.01,
+   "target_pct": 1.06,
+   "suggest_action": "",
+   "suggest_shares": 0
+  },
+  {
+   "ticker": "VRSN",
+   "shares": 0.0,
+   "price": 342.37,
+   "value": 0.0,
+   "actual_pct": 0.0,
+   "target_pct": 0.55,
+   "suggest_action": "",
+   "suggest_shares": 0
+  }
+ ],
+ "trades": [
+  {
+   "time": "2026-12-26 09:50",
+   "ticker": "AAPL",
+   "action": "BUY",
+   "shares": "7",
+   "price": "345.67",
+   "value": "2419.69",
+   "cash_after": "7580.31"
+  },
+  {
+   "time": "2026-12-26 09:50",
+   "ticker": "AXP",
+   "action": "BUY",
+   "shares": "4",
+   "price": "306.66",
+   "value": "1226.64",
+   "cash_after": "6353.67"
+  },
+  {
+   "time": "2026-12-26 09:50",
+   "ticker": "BAC",
+   "action": "BUY",
+   "shares": "17",
+   "price": "47.45",
+   "value": "806.65",
+   "cash_after": "5547.02"
+  },
+  {
+   "time": "2026-12-26 09:50",
+   "ticker": "CB",
+   "action": "BUY",
+   "shares": "1",
+   "price": "362.98",
+   "value": "362.98",
+   "cash_after": "5184.04"
+  },
+  {
+   "time": "2026-12-26 09:50",
+   "ticker": "CVX",
+   "action": "BUY",
+   "shares": "2",
+   "price": "209.73",
+   "value": "419.46",
+   "cash_after": "4764.58"
+  },
+  {
+   "time": "2026-12-26 09:50",
+   "ticker": "DAL",
+   "action": "BUY",
+   "shares": "2",
+   "price": "84.25",
+   "value": "168.50",
+   "cash_after": "4596.08"
+  },
+  {
+   "time": "2026-12-26 09:50",
+   "ticker": "GOOG",
+   "action": "BUY",
+   "shares": "1",
+   "price": "289.20",
+   "value": "289.20",
+   "cash_after": "4306.88"
+  },
+  {
+   "time": "2026-12-26 09:50",
+   "ticker": "GOOGL",
+   "action": "BUY",
+   "shares": "3",
+   "price": "292.91",
+   "value": "878.73",
+   "cash_after": "3428.15"
+  },
+  {
+   "time": "2026-12-26 09:50",
+   "ticker": "KHC",
+   "action": "BUY",
+   "shares": "9",
+   "price": "24.57",
+   "value": "221.13",
+   "cash_after": "3207.02"
+  },
+  {
+   "time": "2026-12-26 09:50",
+   "ticker": "KO",
+   "action": "BUY",
+   "shares": "12",
+   "price": "94.07",
+   "value": "1128.84",
+   "cash_after": "2078.18"
+  },
+  {
+   "time": "2026-12-26 09:50",
+   "ticker": "LEN",
+   "action": "BUY",
+   "shares": "1",
+   "price": "63.16",
+   "value": "63.16",
+   "cash_after": "2015.02"
+  },
+  {
+   "time": "2026-12-26 09:50",
+   "ticker": "OXY",
+   "action": "BUY",
+   "shares": "9",
+   "price": "52.54",
+   "value": "472.86",
+   "cash_after": "1542.16"
+  },
+  {
+   "time": "2026-12-26 09:50",
+   "ticker": "SIRI",
+   "action": "BUY",
+   "shares": "3",
+   "price": "33.66",
+   "value": "100.98",
+   "cash_after": "1441.18"
+  }
+ ],
+ "equity": [
+  {
+   "time": "2026-12-26 09:50",
+   "total": "10000.00"
+  }
+ ],
+ "bot": {
+  "enabled": true,
+  "last_run": "2026-12-26 09:50 UTC",
+  "orders": 13,
+  "note": "ok"
+ }
+}
