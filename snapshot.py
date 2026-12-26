@@ -23,10 +23,17 @@ def read_csv(name):
 
 def main():
     state = S.state_with_equity()
+    tickers = sorted({r["ticker"] for r in state["rows"]})
+    try:
+        news = S.news(tickers)
+    except Exception as e:  # news must not break the snapshot
+        print(f"news failed: {e}")
+        news = []
     out = {
         "state": state,
         "bot": S.bot_info(),
         "trades": read_csv("trades.csv")[-200:],
+        "news": news,
     }
     os.makedirs(os.path.join(HERE, "docs"), exist_ok=True)
     with open(os.path.join(HERE, "docs", "data.json"), "w") as f:
