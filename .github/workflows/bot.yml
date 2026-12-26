@@ -25,6 +25,8 @@ jobs:
           python-version: "3.11"
 
       - name: Run paper bot (only if bot.json says enabled)
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python bot_run.py
 
       - name: Commit state

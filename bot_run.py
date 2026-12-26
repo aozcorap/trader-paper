@@ -6,6 +6,7 @@ import json
 import os
 import sys
 import time
+import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -20,6 +21,21 @@ def write_status(data):
         f.write("\n")
 
 
+def notify(trade):
+    """Push one order to the ntfy topic (phone app). Skipped if NTFY_TOPIC is not set."""
+    topic = os.environ.get("NTFY_TOPIC", "").strip()
+    if not topic:
+        return
+    verb = "Kauf" if trade["action"] == "BUY" else "Verkauf"
+    body = f"{trade['shares']:g}x {trade['ticker']} zu {trade['price']:.2f} $ (Spielgeld)"
+    req = urllib.request.Request(f"https://ntfy.sh/{topic}", data=body.encode("utf-8"),
+                                 headers={"Title": f"Paper-Depot: {verb}", "Tags": "chart_with_upwards_trend"})
+    try:
+        urllib.request.urlopen(req, timeout=10).read()
+    except Exception as e:  # a failed push must not stop the bot
+        print(f"notification failed: {e}")
+
+
 def main():
     with open(os.path.join(HERE, "bot.json")) as f:
         enabled = bool(json.load(f).get("enabled"))
@@ -32,6 +48,8 @@ def main():
         return
     result = D.apply_all()
     orders = len(result["trades"])
+    for t in result["trades"]:
+        notify(t)
     S.record_equity(D.state()["total"])
     write_status({"last_run": stamp, "orders": orders, "note": "ok"})
     print(f"{stamp}: {orders} orders")
