@@ -1,0 +1,19 @@
+name: ntfy-test
+
+# Nur manuell: schickt eine Testnachricht an den ntfy-Kanal (Secret NTFY_TOPIC).
+on:
+  workflow_dispatch:
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Send test message
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          curl -fsS -H "Title: Paper-Depot: Test" -H "Tags: white_check_mark" \
+            -d "Testnachricht: Start- und Stopp-Meldungen des Bots funktionieren." \
+            "https://ntfy.sh/${NTFY_TOPIC}"
+          echo "sent"
