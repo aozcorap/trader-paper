@@ -13,7 +13,7 @@ jobs:
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: |
-          curl -fsS -H "Title: Paper-Depot: Test" -H "Tags: white_check_mark" \
+          curl -fsS --retry 6 --retry-delay 60 --retry-all-errors -H "Title: Paper-Depot: Test" -H "Tags: white_check_mark" \
             -d "Testnachricht: Start- und Stopp-Meldungen des Bots funktionieren." \
             "https://ntfy.sh/${NTFY_TOPIC}"
           echo "sent"
