@@ -57,3 +57,20 @@ def in_bot_window(now=None):
         return False
     opens, closes = s
     return opens - MARGIN <= now <= closes + MARGIN
+
+
+def seconds_until_next_window(now=None, max_seconds=18000):
+    """How long a sleeping chain link should wait: 9 min inside the window,
+    otherwise the time until the next window opens (capped at 5 h per link)."""
+    now = now or dt.datetime.now(NY)
+    if in_bot_window(now):
+        return 540
+    for k in range(0, 10):
+        d = now.date() + dt.timedelta(days=k)
+        s = session(d)
+        if not s:
+            continue
+        start = s[0] - MARGIN
+        if start > now:
+            return min(int((start - now).total_seconds()), max_seconds)
+    return max_seconds

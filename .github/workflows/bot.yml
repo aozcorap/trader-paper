@@ -56,12 +56,16 @@ jobs:
             git push
           fi
 
-      - name: Keep the chain going (next run in about 10 minutes)
+      - name: Keep the chain going (sleep, then start the next run)
+        # Im Handelsfenster: 9 Minuten warten. Außerhalb: bis zum nächsten Fensterbeginn schlafen
+        # (höchstens 5 Stunden am Stück, danach startet der nächste Lauf und schläft weiter).
         if: always() && github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          sleep 540
+          secs=$(python3 -c "import market; print(market.seconds_until_next_window())")
+          echo "sleeping ${secs} seconds"
+          sleep "$secs"
           gh workflow run bot.yml --ref main
 
       - name: Watchdog (start a chain only if none is running)
