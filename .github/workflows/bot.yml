@@ -38,7 +38,12 @@ jobs:
         continue-on-error: true
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-        run: python bot_run.py
+        run: |
+          if python3 -c "import market, sys; sys.exit(0 if market.in_bot_window() else 1)"; then
+            python bot_run.py
+          else
+            echo "outside the trading window, nothing to run"
+          fi
 
       - name: Commit state
         if: always()
