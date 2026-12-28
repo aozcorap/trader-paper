@@ -130,17 +130,21 @@ def equity_points():
         return [{"t": r["time"], "v": float(r["total"])} for r in csv.DictReader(f)]
 
 
+MAX_EQUITY_POINTS = 500
+
+
 def record_equity(total):
     pts = equity_points()
     now = time.strftime("%Y-%m-%d %H:%M")
     if pts and pts[-1]["t"][:15] == now[:15]:
         return
-    new = not os.path.exists(EQUITY)
-    with open(EQUITY, "a", newline="") as f:
+    # Keep only the newest MAX_EQUITY_POINTS rows.
+    rows = [(p["t"], f"{p['v']:.2f}") for p in pts[-(MAX_EQUITY_POINTS - 1):]]
+    rows.append((now, f"{total:.2f}"))
+    with open(EQUITY, "w", newline="") as f:
         w = csv.writer(f)
-        if new:
-            w.writerow(["time", "total"])
-        w.writerow([now, f"{total:.2f}"])
+        w.writerow(["time", "total"])
+        w.writerows(rows)
 
 
 def cost_basis():
