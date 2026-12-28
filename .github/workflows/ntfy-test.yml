@@ -1,6 +1,6 @@
 name: ntfy-test
 
-# Nur manuell: schickt eine Testnachricht an den ntfy-Kanal (Secret NTFY_TOPIC).
+# Nur manuell: schickt Beispielnachrichten für Start und Stopp an den ntfy-Kanal (Secret NTFY_TOPIC).
 on:
   workflow_dispatch:
 
@@ -9,11 +9,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Send test message
+      - name: Send example start and stop messages
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: |
-          curl -fsS --retry 6 --retry-delay 60 --retry-all-errors -H "Title: Paper-Depot: Test" -H "Tags: white_check_mark" \
-            -d "Testnachricht: Start- und Stopp-Meldungen des Bots funktionieren." \
+          curl -fsS --retry 6 --retry-delay 60 --retry-all-errors -H "Title: Paper-Depot: Bot gestartet" -H "Tags: arrow_forward" \
+            -d "Beispiel: Handelsfenster offen bis 17:29 New York (23:29 Uhr deutsch). Der Bot prüft die Regeln alle 10 Minuten." \
             "https://ntfy.sh/${NTFY_TOPIC}"
-          echo "sent"
+          sleep 20
+          curl -fsS --retry 6 --retry-delay 60 --retry-all-errors -H "Title: Paper-Depot: Bot gestoppt" -H "Tags: stop_sign" \
+            -d "Beispiel: Handelsfenster geschlossen. Nächster Start Montag 15:00 Uhr deutsch (9:00 New York)." \
+            "https://ntfy.sh/${NTFY_TOPIC}"
+          echo "sent both"
