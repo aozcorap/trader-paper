@@ -8,7 +8,7 @@ from zoneinfo import ZoneInfo
 
 NY = ZoneInfo("America/New_York")
 OPEN = dt.time(9, 30)
-CLOSE = dt.time(16, 0)
+CLOSE = dt.time(16, 59)  # Vorgabe des Nutzers; reguläres NYSE-Ende wäre 16:00
 MARGIN = dt.timedelta(minutes=30)
 
 # NYSE full-day closures (observed dates).
