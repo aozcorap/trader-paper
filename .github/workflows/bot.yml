@@ -1,16 +1,24 @@
 name: paper-bot
 
-# Der Bot läuft nur in GitHub. Jeder Lauf prüft selbst, ob das Handelsfenster offen ist
-# (30 Min. vor Börsenöffnung bis 30 Min. nach Schluss) und handelt dann einmal.
-# Ein Lauf dauert nur etwa eine halbe Minute, damit das Gratis-Kontingent reicht.
+# Der Bot läuft nur in GitHub, nicht auf einem lokalen Rechner.
+#
+# Kette: Jeder Lauf führt bot_run.py aus (der Bot prüft das Handelsfenster selbst), speichert den
+# Stand und startet nach 9 Minuten den nächsten Lauf. So entsteht etwa alle 10 Minuten ein Lauf,
+# auch nachts und am Wochenende. Das Repo ist öffentlich, dadurch sind die Standard-Runner
+# kostenlos.
+#
+# Wächter: Der Zeitplan (alle 30 Minuten) startet einen neuen Lauf nur dann, wenn gerade keine
+# Kette läuft. Er startet also keine zweite Kette parallel.
 on:
   schedule:
-    - cron: "*/10 12-21 * * 1-5"
+    - cron: "*/30 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+  actions: write
 
+# Nur ein Lauf gleichzeitig.
 concurrency:
   group: paper-bot
   cancel-in-progress: false
@@ -18,6 +26,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
@@ -26,11 +35,13 @@ jobs:
           python-version: "3.11"
 
       - name: Run paper bot (only if bot.json says enabled and the window is open)
+        continue-on-error: true
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python bot_run.py
 
       - name: Commit state
+        if: always()
         run: |
           git config user.name "paper-bot"
           git config user.email "paper-bot@users.noreply.github.com"
@@ -43,4 +54,26 @@ jobs:
             git commit -m "paper-bot: state $(date -u +%Y-%m-%dT%H:%MZ)"
             git pull --rebase --autostash
             git push
+          fi
+
+      - name: Keep the chain going (next run in about 10 minutes)
+        if: always() && github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sleep 540
+          gh workflow run bot.yml --ref main
+
+      - name: Watchdog (start a chain only if none is running)
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          n=$(gh run list --workflow bot.yml --json databaseId,status \
+            -q "[.[] | select(.status==\"in_progress\" or .status==\"queued\") | select(.databaseId != ${{ github.run_id }})] | length")
+          if [ "$n" = "0" ]; then
+            echo "no chain running, starting one"
+            gh workflow run bot.yml --ref main
+          else
+            echo "chain alive ($n other runs)"
           fi
