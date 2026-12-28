@@ -4,6 +4,7 @@ on:
   schedule:
     # Mon-Fri, every 15 min, 13:00-21:59 UTC (covers the window in both DST seasons).
     # bot_run.py checks the exact 30-minute window itself.
+    # Zeitplan am 28.12.2026 neu eingetragen, weil GitHub bisher keinen geplanten Lauf gestartet hatte.
     - cron: "*/15 13-21 * * 1-5"
   workflow_dispatch:
 
