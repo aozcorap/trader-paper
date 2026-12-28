@@ -1,16 +1,20 @@
 name: paper-bot
 
+# Der Bot läuft nur in GitHub, nicht auf einem lokalen Rechner.
+# Cron startet alle 10 Minuten einen Lauf (Mo–Fr, 12:00–21:59 UTC). bot_loop.sh prüft das
+# Handelsfenster (30 Min. vor Börsenöffnung bis 30 Min. nach Schluss) selbst und läuft darin
+# alle 10 Minuten. Vor dem Job-Limit startet ein Lauf den nächsten (GITHUB_TOKEN), damit
+# das Fenster durchgehend abgedeckt ist.
 on:
   schedule:
-    # Mon-Fri, every 15 min, 13:00-21:59 UTC (covers the window in both DST seasons).
-    # bot_run.py checks the exact 30-minute window itself.
-    # Zeitplan am 28.12.2026 neu eingetragen, weil GitHub bisher keinen geplanten Lauf gestartet hatte.
-    - cron: "*/15 13-21 * * 1-5"
+    - cron: "*/10 12-21 * * 1-5"
   workflow_dispatch:
 
 permissions:
   contents: write
+  actions: write
 
+# Nur ein Lauf gleichzeitig. Wartende Läufe warten, statt sich zu überschneiden.
 concurrency:
   group: paper-bot
   cancel-in-progress: false
@@ -18,6 +22,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
 
@@ -25,21 +30,8 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Run paper bot (only if bot.json says enabled)
+      - name: Run paper bot during the trading window
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-        run: python bot_run.py
-
-      - name: Commit state
-        run: |
-          git config user.name "paper-bot"
-          git config user.email "paper-bot@users.noreply.github.com"
-          for f in portfolio.csv trades.csv equity.csv bot_status.json; do
-            [ -f "$f" ] && git add "$f"
-          done
-          if git diff --cached --quiet; then
-            echo "no changes"
-          else
-            git commit -m "paper-bot: state $(date -u +%Y-%m-%dT%H:%MZ)"
-            git push
-          fi
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash bot_loop.sh
