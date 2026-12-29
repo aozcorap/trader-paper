@@ -82,7 +82,13 @@
   .cal-grid button:hover{background:var(--panel)}
   .cal-grid button.on{background:var(--accent);color:#06101f;border-color:var(--accent)}
   .dow{color:var(--muted);font-size:11px;padding:4px 0}
-  .cal-foot{margin-top:8px}
+  .cal-foot{margin-top:8px;gap:8px}
+  .cal-foot .btn{width:auto;padding:6px 14px;font-size:12px}
+  .cal-grid button.today{box-shadow:inset 0 0 0 1px var(--warn);color:var(--warn);font-weight:700}
+  .cal-grid button.today.on{color:#06101f}
+  .cal-head button{padding:2px 10px;font-size:15px;line-height:1}
+  .sumline{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:12px;color:var(--muted);background:var(--panel2);border-radius:8px;padding:8px 10px;margin-bottom:10px}
+  .sumline b{color:var(--ink);font-weight:600}
   .pager{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}
   th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
   th{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:500}
@@ -186,12 +192,18 @@
       <div class="filters">
         <details class="ms" id="fAssetBox"><summary id="fAssetSum">Alle Assets</summary><div class="ms-list" id="fAssetList"></div></details>
         <select id="fAct" onchange="setTF('act',this.value)"><option value="ALL">Alle Aktionen</option><option value="BUY">Kauf</option><option value="SELL">Verkauf</option></select>
-        <select id="fRes" onchange="setTF('res',this.value)"><option value="ALL">Alle Ergebnisse</option><option value="GAIN">Gewinn</option><option value="LOSS">Verlust</option></select>
+        <details class="ms" id="fResBox"><summary id="fResSum">Alle Ergebnisse</summary>
+          <div class="ms-list">
+            <label><input type="checkbox" id="rGain" onchange="toggleRes('GAIN', this.checked)"> Gewinn (realisiert)</label>
+            <label><input type="checkbox" id="rLoss" onchange="toggleRes('LOSS', this.checked)"> Verlust (realisiert)</label>
+            <label><input type="checkbox" id="rOpen" onchange="toggleRes('OPEN', this.checked)"> Nicht realisiert (Käufe)</label>
+          </div></details>
         <button class="btn ghost dpbtn" id="dFromBtn" onclick="toggleCal('from')">Von: –</button>
         <button class="btn ghost dpbtn" id="dToBtn" onclick="toggleCal('to')">Bis: –</button>
         <button class="btn ghost" onclick="resetTF()">Zurücksetzen</button>
         <div class="cal" id="cal" style="display:none"></div>
       </div>
+      <div class="sumline num" id="sumLine"></div>
       <table>
         <thead><tr>
           <th class="sort" onclick="sortBy('time')">Zeit (UTC)<i id="sa-time"></i></th>
@@ -576,7 +588,7 @@ function renderNews(){
 // Order history: filters + 10 orders per page. Filter state survives the 60 s refresh.
 const PAGE = 10;
 const MONTHS = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
-let tf = {assets:[], act:'ALL', res:'ALL', from:'', to:'', page:0}, sortK = 'time', sortDir = 'desc';
+let tf = {assets:[], act:'ALL', res:[], from:'', to:'', page:0}, sortK = 'time', sortDir = 'desc';
 let cal = {which:null, y:0, m:0};
 const pad = n => String(n).padStart(2, '0');
 const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; };
@@ -586,6 +598,11 @@ const SORT_VAL = {time:t=>t.time, ticker:t=>t.ticker, action:t=>t.action, shares
 
 function pageTo(d){ tf.page += d; renderTrades(); }
 function setTF(k, v){ tf[k] = v; tf.page = 0; renderTrades(); }
+// Result filter: any combination of GAIN, LOSS, OPEN (empty = all).
+function toggleRes(k, on){
+  tf.res = on ? [...tf.res, k] : tf.res.filter(x => x !== k);
+  tf.page = 0; renderTrades();
+}
 function toggleAsset(ticker, on){
   tf.assets = on ? [...tf.assets, ticker] : tf.assets.filter(x => x !== ticker);
   tf.page = 0; renderTrades();
@@ -623,12 +640,13 @@ function renderCal(){
   for (let i = 0; i < startDow; i++) cells += '<span></span>';
   for (let d = 1; d <= days; d++) {
     const ds = `${cal.y}-${pad(cal.m+1)}-${pad(d)}`;
-    cells += `<button class="${ds === sel ? 'on' : ''}" onclick="calPick('${ds}')">${d}</button>`;
+    const cls = [ds === sel ? 'on' : '', ds === todayISO() ? 'today' : ''].join(' ');
+    cells += `<button class="${cls}" onclick="calPick('${ds}')">${d}</button>`;
   }
   box.style.display = 'block';
   box.innerHTML = `<div class="cal-head"><button onclick="calNav(-1)">‹</button><b>${MONTHS[cal.m]} ${cal.y}</b><button onclick="calNav(1)">›</button></div>
     <div class="cal-grid">${['Mo','Di','Mi','Do','Fr','Sa','So'].map(x => `<span class="dow">${x}</span>`).join('')}${cells}</div>
-    <div class="cal-foot"><button onclick="calClear()">Löschen</button><button onclick="toggleCal(cal.which)">Schließen</button></div>`;
+    <div class="cal-foot"><button class="btn ghost" onclick="calClear()">Löschen</button><button class="btn" onclick="toggleCal(cal.which)">Schließen</button></div>`;
 }
 function updateDateBtns(){
   $('dFromBtn').textContent = 'Von: ' + fmtDate(tf.from);
@@ -637,8 +655,8 @@ function updateDateBtns(){
   $('dToBtn').style.borderColor = cal.which === 'to' ? 'var(--accent)' : '';
 }
 function resetTF(){
-  tf = {assets:[], act:'ALL', res:'ALL', from:'', to:'', page:0};
-  $('fAct').value = 'ALL'; $('fRes').value = 'ALL';
+  tf = {assets:[], act:'ALL', res:[], from:'', to:'', page:0};
+  $('fAct').value = 'ALL';
   cal.which = null; renderCal();
   renderTrades();
 }
@@ -655,19 +673,23 @@ function renderTrades(){
     `<label><input type="checkbox" ${tf.assets.includes(t) ? 'checked' : ''} onchange="toggleAsset('${t}', this.checked)"> ${t}</label>`).join('');
   $('fAssetSum').textContent = tf.assets.length === 0 ? 'Alle Assets' : tf.assets.length <= 3 ? tf.assets.join(', ') : `${tf.assets.length} Assets`;
 
-  const list = all.filter(t => {
+  // base = asset, action and date filters; the result checkboxes are applied on top of it.
+  const base = all.filter(t => {
     const d = t.time.slice(0, 10);
     if (tf.assets.length && !tf.assets.includes(t.ticker)) return false;
     if (tf.act !== 'ALL' && t.action !== tf.act) return false;
     if (tf.from && d < tf.from) return false;
     if (tf.to && d > tf.to) return false;
-    if (tf.res !== 'ALL') {  // result filters only apply to sales
-      if (t.action !== 'SELL') return false;
-      if (tf.res === 'GAIN' && !(t.realized > 0)) return false;
-      if (tf.res === 'LOSS' && !(t.realized < 0)) return false;
-    }
     return true;
   });
+  const hit = (t, k) => k === 'OPEN' ? t.action === 'BUY'
+                      : t.action === 'SELL' && (k === 'GAIN' ? t.realized > 0 : t.realized < 0);
+  const list = base.filter(t => !tf.res.length || tf.res.some(k => hit(t, k)));
+  $('rGain').checked = tf.res.includes('GAIN');
+  $('rLoss').checked = tf.res.includes('LOSS');
+  $('rOpen').checked = tf.res.includes('OPEN');
+  $('fResSum').textContent = tf.res.length === 0 ? 'Alle Ergebnisse'
+    : tf.res.map(k => ({GAIN:'Gewinn', LOSS:'Verlust', OPEN:'Nicht real.'})[k]).join(', ');
   // Sort: missing values (no realized G/V on buys) always go last.
   const get = SORT_VAL[sortK];
   list.sort((a, b) => {
@@ -684,8 +706,18 @@ function renderTrades(){
   const pages = Math.max(1, Math.ceil(list.length / PAGE));
   tf.page = Math.min(Math.max(0, tf.page), pages - 1);
   const rows = list.slice(tf.page * PAGE, tf.page * PAGE + PAGE);
-  const sumReal = list.reduce((a, t) => a + (t.realized || 0), 0);
-  $('tradeNote').textContent = `${list.length} ${list.length === 1 ? 'Order' : 'Orders'} · G/V realisiert ${sumReal >= 0 ? '+' : ''}${fmt(sumReal)} $`;
+  $('tradeNote').textContent = `${list.length} ${list.length === 1 ? 'Order' : 'Orders'}`;
+  // Summary of the asset/action/date selection, independent of the result checkboxes,
+  // so gains, losses and the net stay visible together. Unrealized = open positions now.
+  const gain = base.reduce((a, t) => a + (hit(t, 'GAIN') ? t.realized : 0), 0);
+  const loss = base.reduce((a, t) => a + (hit(t, 'LOSS') ? t.realized : 0), 0);
+  const openPnl = S.rows.filter(r => r.shares > 0 && (!tf.assets.length || tf.assets.includes(r.ticker)))
+                        .reduce((a, r) => a + r.pnl, 0);
+  const sg = n => `<b class="${cls(n)}">${n >= 0 ? '+' : ''}${fmt(n)} $</b>`;
+  $('sumLine').innerHTML = `<span>Realisiert Gewinn ${sg(gain)}</span>
+    <span>Realisiert Verlust ${sg(loss)}</span>
+    <span>Netto realisiert ${sg(gain + loss)}</span>
+    <span>Nicht realisiert (offene Positionen) ${sg(openPnl)}</span>`;
   $('trades').innerHTML = rows.map(t => {
     const sell = t.action === 'SELL';
     return `<tr>
