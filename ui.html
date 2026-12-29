@@ -63,9 +63,26 @@
   .tbl-scroll{max-height:374px;overflow:auto}
   .tbl-scroll th{position:sticky;top:0;background:var(--panel);z-index:1;height:34px}
   .tbl-scroll td{height:34px;padding-top:0;padding-bottom:0}
-  .filters{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
-  .filters select,.filters input{padding:5px 7px;font-size:12px}
+  .filters{position:relative;display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+  .filters select{padding:5px 7px;font-size:12px}
   .filters .btn,.pager .btn{width:auto;padding:5px 10px;font-size:12px}
+  .dpbtn{min-width:110px}
+  .sort{cursor:pointer;user-select:none} .sort:hover{color:var(--ink)} .sort i{font-style:normal;color:var(--accent);margin-left:3px}
+  details.ms{position:relative}
+  details.ms summary{list-style:none;cursor:pointer;padding:5px 9px;border:1px solid var(--line);border-radius:7px;background:var(--panel2);font-size:12px;white-space:nowrap}
+  details.ms summary::-webkit-details-marker{display:none}
+  .ms-list{position:absolute;top:100%;left:0;margin-top:4px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px;z-index:6;min-width:170px;max-height:260px;overflow:auto;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+  .ms-list label{display:flex;gap:7px;align-items:center;padding:4px 6px;cursor:pointer;white-space:nowrap}
+  .cal{position:absolute;top:100%;left:0;margin-top:6px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;z-index:7;width:260px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+  .cal-head,.cal-foot{display:flex;justify-content:space-between;align-items:center}
+  .cal-head{margin-bottom:8px;font-size:13px}
+  .cal button{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:3px 9px;font:inherit;cursor:pointer}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+  .cal-grid button{border:0;padding:6px 0}
+  .cal-grid button:hover{background:var(--panel)}
+  .cal-grid button.on{background:var(--accent);color:#06101f;border-color:var(--accent)}
+  .dow{color:var(--muted);font-size:11px;padding:4px 0}
+  .cal-foot{margin-top:8px}
   .pager{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}
   th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
   th{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:500}
@@ -167,15 +184,25 @@
     <div class="card">
       <h3>Order-Historie <span id="tradeNote" class="muted" style="text-transform:none;letter-spacing:0"></span></h3>
       <div class="filters">
-        <select id="fAsset" onchange="setTF('asset',this.value)"><option value="ALL">Alle Assets</option></select>
+        <details class="ms" id="fAssetBox"><summary id="fAssetSum">Alle Assets</summary><div class="ms-list" id="fAssetList"></div></details>
         <select id="fAct" onchange="setTF('act',this.value)"><option value="ALL">Alle Aktionen</option><option value="BUY">Kauf</option><option value="SELL">Verkauf</option></select>
         <select id="fRes" onchange="setTF('res',this.value)"><option value="ALL">Alle Ergebnisse</option><option value="GAIN">Gewinn</option><option value="LOSS">Verlust</option></select>
-        <span class="muted">von</span><input type="date" id="fFrom" onchange="setTF('from',this.value)">
-        <span class="muted">bis</span><input type="date" id="fTo" onchange="setTF('to',this.value)">
+        <button class="btn ghost dpbtn" id="dFromBtn" onclick="toggleCal('from')">Von: –</button>
+        <button class="btn ghost dpbtn" id="dToBtn" onclick="toggleCal('to')">Bis: –</button>
         <button class="btn ghost" onclick="resetTF()">Zurücksetzen</button>
+        <div class="cal" id="cal" style="display:none"></div>
       </div>
       <table>
-        <thead><tr><th>Zeit (UTC)</th><th>Asset</th><th>Aktion</th><th>Stück</th><th>Kurs</th><th>Betrag</th><th>Einstand</th><th>G/V realisiert</th></tr></thead>
+        <thead><tr>
+          <th class="sort" onclick="sortBy('time')">Zeit (UTC)<i id="sa-time"></i></th>
+          <th class="sort" onclick="sortBy('ticker')">Asset<i id="sa-ticker"></i></th>
+          <th class="sort" onclick="sortBy('action')">Aktion<i id="sa-action"></i></th>
+          <th class="sort" onclick="sortBy('shares')">Stück<i id="sa-shares"></i></th>
+          <th class="sort" onclick="sortBy('price')">Kurs<i id="sa-price"></i></th>
+          <th class="sort" onclick="sortBy('value')">Betrag<i id="sa-value"></i></th>
+          <th class="sort" onclick="sortBy('cost')">Einstand<i id="sa-cost"></i></th>
+          <th class="sort" onclick="sortBy('realized')">G/V realisiert<i id="sa-realized"></i></th>
+        </tr></thead>
         <tbody id="trades"></tbody>
       </table>
       <div class="empty" id="tradesEmpty" style="display:none">Keine Orders für diesen Filter.</div>
@@ -548,26 +575,89 @@ function renderNews(){
 
 // Order history: filters + 10 orders per page. Filter state survives the 60 s refresh.
 const PAGE = 10;
-let tf = {asset:'ALL', act:'ALL', res:'ALL', from:'', to:'', page:0}, assetKey = '';
-function setTF(k, v){ tf[k] = v; tf.page = 0; renderTrades(); }
+const MONTHS = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+let tf = {assets:[], act:'ALL', res:'ALL', from:'', to:'', page:0}, sortK = 'time', sortDir = 'desc';
+let cal = {which:null, y:0, m:0};
+const pad = n => String(n).padStart(2, '0');
+const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; };
+const fmtDate = ds => ds ? ds.split('-').reverse().join('.') : '–';
+const SORT_VAL = {time:t=>t.time, ticker:t=>t.ticker, action:t=>t.action, shares:t=>t.shares, price:t=>t.price,
+                  value:t=>t.value, cost:t=>t.cost, realized:t=>t.realized};
+
 function pageTo(d){ tf.page += d; renderTrades(); }
+function setTF(k, v){ tf[k] = v; tf.page = 0; renderTrades(); }
+function toggleAsset(ticker, on){
+  tf.assets = on ? [...tf.assets, ticker] : tf.assets.filter(x => x !== ticker);
+  tf.page = 0; renderTrades();
+}
+function sortBy(k){
+  if (sortK === k) sortDir = sortDir === 'asc' ? 'desc' : 'asc';
+  else { sortK = k; sortDir = k === 'time' ? 'desc' : 'asc'; }
+  tf.page = 0; renderTrades();
+}
+function toggleCal(w){
+  if (cal.which === w) cal.which = null;
+  else {
+    cal.which = w;
+    const base = tf[w] || todayISO();
+    cal.y = +base.slice(0, 4); cal.m = +base.slice(5, 7) - 1;
+  }
+  renderCal();
+}
+function calNav(d){
+  cal.m += d;
+  if (cal.m < 0) { cal.m = 11; cal.y--; }
+  if (cal.m > 11) { cal.m = 0; cal.y++; }
+  renderCal();
+}
+function calPick(ds){ tf[cal.which] = ds; cal.which = null; tf.page = 0; renderCal(); renderTrades(); }
+function calClear(){ tf[cal.which] = ''; cal.which = null; tf.page = 0; renderCal(); renderTrades(); }
+function renderCal(){
+  const box = $('cal');
+  updateDateBtns();
+  if (!cal.which) { box.style.display = 'none'; box.innerHTML = ''; return; }
+  const startDow = (new Date(cal.y, cal.m, 1).getDay() + 6) % 7;  // Monday = 0
+  const days = new Date(cal.y, cal.m + 1, 0).getDate();
+  const sel = tf[cal.which];
+  let cells = '';
+  for (let i = 0; i < startDow; i++) cells += '<span></span>';
+  for (let d = 1; d <= days; d++) {
+    const ds = `${cal.y}-${pad(cal.m+1)}-${pad(d)}`;
+    cells += `<button class="${ds === sel ? 'on' : ''}" onclick="calPick('${ds}')">${d}</button>`;
+  }
+  box.style.display = 'block';
+  box.innerHTML = `<div class="cal-head"><button onclick="calNav(-1)">‹</button><b>${MONTHS[cal.m]} ${cal.y}</b><button onclick="calNav(1)">›</button></div>
+    <div class="cal-grid">${['Mo','Di','Mi','Do','Fr','Sa','So'].map(x => `<span class="dow">${x}</span>`).join('')}${cells}</div>
+    <div class="cal-foot"><button onclick="calClear()">Löschen</button><button onclick="toggleCal(cal.which)">Schließen</button></div>`;
+}
+function updateDateBtns(){
+  $('dFromBtn').textContent = 'Von: ' + fmtDate(tf.from);
+  $('dToBtn').textContent = 'Bis: ' + fmtDate(tf.to);
+  $('dFromBtn').style.borderColor = cal.which === 'from' ? 'var(--accent)' : '';
+  $('dToBtn').style.borderColor = cal.which === 'to' ? 'var(--accent)' : '';
+}
 function resetTF(){
-  tf = {asset:'ALL', act:'ALL', res:'ALL', from:'', to:'', page:0};
-  $('fAsset').value = 'ALL'; $('fAct').value = 'ALL'; $('fRes').value = 'ALL';
-  $('fFrom').value = ''; $('fTo').value = '';
+  tf = {assets:[], act:'ALL', res:'ALL', from:'', to:'', page:0};
+  $('fAct').value = 'ALL'; $('fRes').value = 'ALL';
+  cal.which = null; renderCal();
   renderTrades();
 }
+// Close the calendar when clicking anywhere else.
+document.addEventListener('click', e => {
+  if (cal.which && !e.target.closest('#cal, .dpbtn')) { cal.which = null; renderCal(); }
+});
+
 function renderTrades(){
   const all = S.trades || [];
+  // Asset checkboxes: one per ticker, checked state kept in tf.assets.
   const tickers = [...new Set(all.map(t => t.ticker))].sort();
-  if (tickers.join(',') !== assetKey) {
-    assetKey = tickers.join(',');
-    $('fAsset').innerHTML = '<option value="ALL">Alle Assets</option>' + tickers.map(t => `<option value="${t}">${t}</option>`).join('');
-    $('fAsset').value = tf.asset;
-  }
+  $('fAssetList').innerHTML = tickers.map(t =>
+    `<label><input type="checkbox" ${tf.assets.includes(t) ? 'checked' : ''} onchange="toggleAsset('${t}', this.checked)"> ${t}</label>`).join('');
+  $('fAssetSum').textContent = tf.assets.length === 0 ? 'Alle Assets' : tf.assets.length <= 3 ? tf.assets.join(', ') : `${tf.assets.length} Assets`;
+
   const list = all.filter(t => {
     const d = t.time.slice(0, 10);
-    if (tf.asset !== 'ALL' && t.ticker !== tf.asset) return false;
+    if (tf.assets.length && !tf.assets.includes(t.ticker)) return false;
     if (tf.act !== 'ALL' && t.action !== tf.act) return false;
     if (tf.from && d < tf.from) return false;
     if (tf.to && d > tf.to) return false;
@@ -578,10 +668,24 @@ function renderTrades(){
     }
     return true;
   });
+  // Sort: missing values (no realized G/V on buys) always go last.
+  const get = SORT_VAL[sortK];
+  list.sort((a, b) => {
+    const x = get(a), y = get(b);
+    if (x == null && y == null) return 0;
+    if (x == null) return 1;
+    if (y == null) return -1;
+    const c = typeof x === 'string' ? x.localeCompare(y) : x - y;
+    return sortDir === 'asc' ? c : -c;
+  });
+  ['time','ticker','action','shares','price','value','cost','realized'].forEach(k =>
+    $('sa-' + k).textContent = k === sortK ? (sortDir === 'asc' ? ' ▲' : ' ▼') : '');
+
   const pages = Math.max(1, Math.ceil(list.length / PAGE));
   tf.page = Math.min(Math.max(0, tf.page), pages - 1);
   const rows = list.slice(tf.page * PAGE, tf.page * PAGE + PAGE);
-  $('tradeNote').textContent = list.length + (list.length === 1 ? ' Order' : ' Orders');
+  const sumReal = list.reduce((a, t) => a + (t.realized || 0), 0);
+  $('tradeNote').textContent = `${list.length} ${list.length === 1 ? 'Order' : 'Orders'} · G/V realisiert ${sumReal >= 0 ? '+' : ''}${fmt(sumReal)} $`;
   $('trades').innerHTML = rows.map(t => {
     const sell = t.action === 'SELL';
     return `<tr>
