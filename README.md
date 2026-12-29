@@ -185,6 +185,14 @@ Dann http://127.0.0.1:8765 im Browser öffnen. Das Terminalfenster muss offen bl
 
 **Alle Vorschläge übernehmen:** Knopf unten in der Karte „Regelvorschläge“. Vor der Ausführung erscheint eine Rückfrage mit der Zahl der Verkäufe und Käufe.
 
+**Positionen:** Die Tabelle zeigt 10 Zeilen und scrollt darüber hinaus. Oben steht die Anzahl der Positionen.
+
+**Order-Historie:** Zeigt alle Orders aus `trades.csv`, neueste zuerst, 10 pro Seite (Zurück/Vor). Zeiten sind UTC.
+- **Filter:** Assets (Checkboxen, mehrere möglich), Aktion (Kauf/Verkauf), Ergebnis (Gewinn, Verlust, nicht realisiert; beliebig kombinierbar) und Datum von/bis über einen Kalender. Heute ist im Kalender markiert. „Zurücksetzen“ löscht alle Filter.
+- **Sortierung:** Klick auf eine Spaltenüberschrift sortiert auf- oder absteigend. Standard ist die neueste Order oben.
+- **Zusammenfassung:** Über der Tabelle stehen realisierter Gewinn, realisierter Verlust, Netto und der aktuelle G/V offener Positionen. Sie folgen Asset-, Aktions- und Datumsfilter, nicht den Ergebnis-Checkboxen.
+- **Verkäufe** zeigen Einstand und realisierten G/V. **Käufe** haben keinen eigenen realisierten G/V, „nicht realisiert“ zeigt deshalb die Käufe.
+
 **Stand ohne Oberfläche prüfen:**
 
 ```bash
