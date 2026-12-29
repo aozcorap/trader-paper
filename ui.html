@@ -59,6 +59,14 @@
   .msg{margin-top:10px;font-size:12px;min-height:16px;color:var(--muted)}
   /* tables */
   table{width:100%;border-collapse:collapse}
+  /* scroll window: header + 10 rows of 34 px, the rest scrolls inside the card */
+  .tbl-scroll{max-height:374px;overflow:auto}
+  .tbl-scroll th{position:sticky;top:0;background:var(--panel);z-index:1;height:34px}
+  .tbl-scroll td{height:34px;padding-top:0;padding-bottom:0}
+  .filters{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+  .filters select,.filters input{padding:5px 7px;font-size:12px}
+  .filters .btn,.pager .btn{width:auto;padding:5px 10px;font-size:12px}
+  .pager{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}
   th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
   th{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:500}
   th:first-child,td:first-child{text-align:left}
@@ -146,23 +154,36 @@
     </div>
 
     <div class="card">
-      <h3>Positionen</h3>
-      <table>
+      <h3>Positionen <span id="posCount" class="muted" style="text-transform:none;letter-spacing:0"></span></h3>
+      <div class="tbl-scroll"><table>
         <thead><tr><th>Ticker</th><th>Stück</th><th>Einstand</th><th>Kurs</th><th>Tag</th><th>Wert</th><th>G/V</th><th>G/V %</th><th>Anteil</th><th>Ziel</th><th style="width:90px"></th></tr></thead>
         <tbody id="pos"></tbody>
         <tfoot><tr><td>Summe</td><td></td><td class="num" id="fCost"></td><td></td><td></td><td class="num" id="fVal"></td>
           <td class="num" id="fPnl"></td><td class="num" id="fPnlPct"></td><td colspan="3"></td></tr></tfoot>
-      </table>
+      </table></div>
       <div class="empty" id="posEmpty" style="display:none">Noch keine Positionen. Alles liegt als Bargeld.</div>
     </div>
 
     <div class="card">
       <h3>Order-Historie <span id="tradeNote" class="muted" style="text-transform:none;letter-spacing:0"></span></h3>
+      <div class="filters">
+        <select id="fAsset" onchange="setTF('asset',this.value)"><option value="ALL">Alle Assets</option></select>
+        <select id="fAct" onchange="setTF('act',this.value)"><option value="ALL">Alle Aktionen</option><option value="BUY">Kauf</option><option value="SELL">Verkauf</option></select>
+        <select id="fRes" onchange="setTF('res',this.value)"><option value="ALL">Alle Ergebnisse</option><option value="GAIN">Gewinn</option><option value="LOSS">Verlust</option></select>
+        <span class="muted">von</span><input type="date" id="fFrom" onchange="setTF('from',this.value)">
+        <span class="muted">bis</span><input type="date" id="fTo" onchange="setTF('to',this.value)">
+        <button class="btn ghost" onclick="resetTF()">Zurücksetzen</button>
+      </div>
       <table>
-        <thead><tr><th>Zeit</th><th>Ticker</th><th>Aktion</th><th>Stück</th><th>Kurs</th><th>Betrag</th><th>Einstand</th><th>G/V realisiert</th></tr></thead>
+        <thead><tr><th>Zeit (UTC)</th><th>Asset</th><th>Aktion</th><th>Stück</th><th>Kurs</th><th>Betrag</th><th>Einstand</th><th>G/V realisiert</th></tr></thead>
         <tbody id="trades"></tbody>
       </table>
-      <div class="empty" id="tradesEmpty" style="display:none">Noch keine Orders.</div>
+      <div class="empty" id="tradesEmpty" style="display:none">Keine Orders für diesen Filter.</div>
+      <div class="pager">
+        <button class="btn ghost" id="tPrev" onclick="pageTo(-1)">‹ Zurück</button>
+        <span id="tPage" class="num muted"></span>
+        <button class="btn ghost" id="tNext" onclick="pageTo(1)">Vor ›</button>
+      </div>
     </div>
   </div>
 
@@ -292,19 +313,9 @@ function render(){
   }).join('');
   $('posEmpty').style.display = holdings.length ? 'none' : 'block';
 
-  // order history (newest first)
-  const trades = S.trades || [];
-  $('tradeNote').textContent = trades.length ? trades.length + (trades.length === 1 ? ' Order' : ' Orders') : '';
-  $('trades').innerHTML = trades.map(t => {
-    const sell = t.action === 'SELL';
-    return `<tr>
-      <td class="num muted">${t.time}</td><td class="tk">${t.ticker}</td>
-      <td><span class="pill ${sell?'sell':'buy'} num">${sell?'Verkauf':'Kauf'}</span></td>
-      <td class="num">${fmt(t.shares,0)}</td><td class="num">${fmt(t.price)}</td><td class="num">${fmt(t.value)}</td>
-      <td class="num">${sell ? fmt(t.cost) : '–'}</td>
-      <td class="num ${sell ? cls(t.realized) : ''}">${sell ? (t.realized>=0?'+':'') + fmt(t.realized) : '–'}</td></tr>`;
-  }).join('');
-  $('tradesEmpty').style.display = trades.length ? 'none' : 'block';
+  $('posCount').textContent = holdings.length + (holdings.length === 1 ? ' Position' : ' Positionen');
+
+  renderTrades();
   const sumVal = holdings.reduce((a,r) => a + r.value, 0);
   $('fCost').textContent = invested ? fmt(invested) : '–';
   $('fVal').textContent = fmt(sumVal);
@@ -533,6 +544,57 @@ function renderNews(){
   $('news').innerHTML = items.length ? items.map(n => `<a href="${n.link}" target="_blank" rel="noopener">
       ${n.tickers.map(t => `<b class="${held.has(t)?'up':'muted'}" style="font-size:11px;margin-right:6px">${t}</b>`).join('')}${n.title}<small>${n.date}</small></a>`).join('')
     : '<div class="empty">Keine Meldungen für diese Auswahl</div>';
+}
+
+// Order history: filters + 10 orders per page. Filter state survives the 60 s refresh.
+const PAGE = 10;
+let tf = {asset:'ALL', act:'ALL', res:'ALL', from:'', to:'', page:0}, assetKey = '';
+function setTF(k, v){ tf[k] = v; tf.page = 0; renderTrades(); }
+function pageTo(d){ tf.page += d; renderTrades(); }
+function resetTF(){
+  tf = {asset:'ALL', act:'ALL', res:'ALL', from:'', to:'', page:0};
+  $('fAsset').value = 'ALL'; $('fAct').value = 'ALL'; $('fRes').value = 'ALL';
+  $('fFrom').value = ''; $('fTo').value = '';
+  renderTrades();
+}
+function renderTrades(){
+  const all = S.trades || [];
+  const tickers = [...new Set(all.map(t => t.ticker))].sort();
+  if (tickers.join(',') !== assetKey) {
+    assetKey = tickers.join(',');
+    $('fAsset').innerHTML = '<option value="ALL">Alle Assets</option>' + tickers.map(t => `<option value="${t}">${t}</option>`).join('');
+    $('fAsset').value = tf.asset;
+  }
+  const list = all.filter(t => {
+    const d = t.time.slice(0, 10);
+    if (tf.asset !== 'ALL' && t.ticker !== tf.asset) return false;
+    if (tf.act !== 'ALL' && t.action !== tf.act) return false;
+    if (tf.from && d < tf.from) return false;
+    if (tf.to && d > tf.to) return false;
+    if (tf.res !== 'ALL') {  // result filters only apply to sales
+      if (t.action !== 'SELL') return false;
+      if (tf.res === 'GAIN' && !(t.realized > 0)) return false;
+      if (tf.res === 'LOSS' && !(t.realized < 0)) return false;
+    }
+    return true;
+  });
+  const pages = Math.max(1, Math.ceil(list.length / PAGE));
+  tf.page = Math.min(Math.max(0, tf.page), pages - 1);
+  const rows = list.slice(tf.page * PAGE, tf.page * PAGE + PAGE);
+  $('tradeNote').textContent = list.length + (list.length === 1 ? ' Order' : ' Orders');
+  $('trades').innerHTML = rows.map(t => {
+    const sell = t.action === 'SELL';
+    return `<tr>
+      <td class="num muted">${t.time}</td><td class="tk">${t.ticker}</td>
+      <td><span class="pill ${sell?'sell':'buy'} num">${sell?'Verkauf':'Kauf'}</span></td>
+      <td class="num">${fmt(t.shares,0)}</td><td class="num">${fmt(t.price)}</td><td class="num">${fmt(t.value)}</td>
+      <td class="num">${sell ? fmt(t.cost) : '–'}</td>
+      <td class="num ${sell ? cls(t.realized) : ''}">${sell ? (t.realized>=0?'+':'') + fmt(t.realized) : '–'}</td></tr>`;
+  }).join('');
+  $('tradesEmpty').style.display = list.length ? 'none' : 'block';
+  $('tPage').textContent = `Seite ${tf.page + 1} / ${pages}`;
+  $('tPrev').disabled = tf.page === 0;
+  $('tNext').disabled = tf.page >= pages - 1;
 }
 
 refresh();
