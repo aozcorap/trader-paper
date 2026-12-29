@@ -155,6 +155,15 @@
       </table>
       <div class="empty" id="posEmpty" style="display:none">Noch keine Positionen. Alles liegt als Bargeld.</div>
     </div>
+
+    <div class="card">
+      <h3>Order-Historie <span id="tradeNote" class="muted" style="text-transform:none;letter-spacing:0"></span></h3>
+      <table>
+        <thead><tr><th>Zeit</th><th>Ticker</th><th>Aktion</th><th>Stück</th><th>Kurs</th><th>Betrag</th><th>Einstand</th><th>G/V realisiert</th></tr></thead>
+        <tbody id="trades"></tbody>
+      </table>
+      <div class="empty" id="tradesEmpty" style="display:none">Noch keine Orders.</div>
+    </div>
   </div>
 
   <div class="col">
@@ -282,6 +291,20 @@ function render(){
       <td><div class="bar"><i style="width:${Math.min(100, r.actual_pct/Math.max(r.target_pct,0.01)*100)}%"></i></div></td></tr>`;
   }).join('');
   $('posEmpty').style.display = holdings.length ? 'none' : 'block';
+
+  // order history (newest first)
+  const trades = S.trades || [];
+  $('tradeNote').textContent = trades.length ? trades.length + (trades.length === 1 ? ' Order' : ' Orders') : '';
+  $('trades').innerHTML = trades.map(t => {
+    const sell = t.action === 'SELL';
+    return `<tr>
+      <td class="num muted">${t.time}</td><td class="tk">${t.ticker}</td>
+      <td><span class="pill ${sell?'sell':'buy'} num">${sell?'Verkauf':'Kauf'}</span></td>
+      <td class="num">${fmt(t.shares,0)}</td><td class="num">${fmt(t.price)}</td><td class="num">${fmt(t.value)}</td>
+      <td class="num">${sell ? fmt(t.cost) : '–'}</td>
+      <td class="num ${sell ? cls(t.realized) : ''}">${sell ? (t.realized>=0?'+':'') + fmt(t.realized) : '–'}</td></tr>`;
+  }).join('');
+  $('tradesEmpty').style.display = trades.length ? 'none' : 'block';
   const sumVal = holdings.reduce((a,r) => a + r.value, 0);
   $('fCost').textContent = invested ? fmt(invested) : '–';
   $('fVal').textContent = fmt(sumVal);

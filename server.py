@@ -165,8 +165,31 @@ def cost_basis():
     return book
 
 
+def trade_history():
+    """Every order from trades.csv, newest first. SELL rows carry the realized P&L of that sale (average cost)."""
+    out, avg, shares = [], {}, {}
+    if not os.path.exists(P.TRADES):
+        return out
+    with open(P.TRADES, newline="") as f:
+        for r in csv.DictReader(f):
+            t, n, px = r["ticker"], float(r["shares"]), float(r["price"])
+            row = {"time": r["time"], "ticker": t, "action": r["action"], "shares": n,
+                   "price": px, "value": float(r["value"]), "cost": None, "realized": None}
+            if r["action"] == "BUY":
+                held = shares.get(t, 0.0)
+                avg[t] = (held * avg.get(t, 0.0) + n * px) / (held + n)
+                shares[t] = held + n
+            else:
+                row["cost"] = avg.get(t, 0.0)
+                row["realized"] = n * (px - row["cost"])
+                shares[t] = shares.get(t, 0.0) - n
+            out.append(row)
+    return out[::-1]
+
+
 def state_with_equity():
     s = D.state()
+    s["trades"] = trade_history()
     s["market"] = market.status()
     s["equity"] = equity_points()
     s["quotes"] = {q["ticker"]: q for q in quotes_for(sorted({r["ticker"] for r in s["rows"]}))}
