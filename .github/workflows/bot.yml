@@ -34,6 +34,12 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Window start/stop message (ntfy, only when the window changes)
+        continue-on-error: true
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python3 window_notify.py
+
       - name: Run paper bot (only if bot.json says enabled and the window is open)
         continue-on-error: true
         env:
@@ -50,7 +56,7 @@ jobs:
         run: |
           git config user.name "paper-bot"
           git config user.email "paper-bot@users.noreply.github.com"
-          for f in portfolio.csv trades.csv equity.csv bot_status.json; do
+          for f in portfolio.csv trades.csv equity.csv bot_status.json window_state.txt; do
             [ -f "$f" ] && git add "$f"
           done
           if git diff --cached --quiet; then
