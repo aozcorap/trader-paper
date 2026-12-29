@@ -53,7 +53,7 @@ Das System besteht aus drei Teilen, die über ein Git-Repository zusammenarbeite
  ┌──────────────────────────┐      git (push/pull)       ┌──────────────────────────┐
  │  Mac (lokal)             │ ◄────────────────────────► │  GitHub (privates Repo)  │
  │  server.py  + ui.html    │                            │  GitHub Actions          │
- │  Dock-App startet beides │                            │  bot.yml  alle 15 Min.   │
+ │  Dock-App startet beides │                            │  bot.yml  ca. 10 Min.    │
  │  Dashboard im Fenster    │                            │  führt bot_run.py aus    │
  └────────────┬─────────────┘                            └────────────┬─────────────┘
               │ HTTP                                                  │ HTTP
@@ -74,8 +74,8 @@ Die Oberfläche (`ui.html`) ist eine einzige Datei ohne Build-Schritt. Diagramme
 | --- | --- | --- | --- |
 | Dashboard-Server (`server.py`) | Mac | nur solange das Dashboard-Fenster offen ist; beim Schließen endet er sofort | Dock-App oder `python3 server.py` |
 | Dashboard-Fenster | Mac, Chrome im App-Modus, eigenes Profil `Paper-Depot-Chrome` | bei Bedarf | Dock-App |
-| Bot (`bot_run.py`) | GitHub Actions | Mo–Fr, alle 15 Min., nur im Handelsfenster | automatisch über den Zeitplan |
-| Handy-Benachrichtigung | ntfy.sh (extern), App ntfy auf dem iPhone | bei jeder Bot-Order | automatisch aus `bot_run.py` |
+| Bot (`bot_run.py`) | GitHub Actions | Kette aus Läufen, etwa alle 10 Min.; im Handelsfenster handelt der Bot, außerhalb schläft die Kette bis zum nächsten Start (max. 5 Std. am Stück) | automatisch: jeder Lauf startet den nächsten, ein Wächter (alle 30 Min.) startet die Kette neu, falls sie abreißt |
+| Handy-Benachrichtigung | ntfy.sh (extern), App ntfy auf dem iPhone | bei jeder Bot-Order sowie beim Öffnen und Schließen des Handelsfensters | automatisch aus `bot_run.py` und `window_notify.py` |
 | Speicher des Stands | GitHub, privates Repo `aozcorap/trader-paper` | immer | automatisch über Commits |
 | Kurse und Nachrichten | Yahoo Finance (extern) | bei jeder Anfrage | - |
 
@@ -99,7 +99,9 @@ Differenz > 0  →  Kauf
 **Bot.** Er handelt nur, wenn alle drei Bedingungen erfüllt sind:
 1. `bot.json` steht auf `{"enabled": true}`.
 2. Es ist ein Handelstag an der NYSE.
-3. Die Uhrzeit liegt im Fenster von 30 Minuten vor Öffnung bis 30 Minuten nach Schluss (9:30 bis 16:00 New York, plus Rand).
+3. Die Uhrzeit liegt im Fenster von 30 Minuten vor Öffnung bis 30 Minuten nach Schluss. Der Schluss ist eine Vorgabe von 16:59 New York (regulär 16:00). Das Fenster ist also 9:00 bis 17:29 New York, das sind 15:00 bis 23:29 Uhr deutsch. Die deutschen Zeiten verschieben sich in den Wochen zwischen den Zeitumstellungen in den USA und in Europa um eine Stunde, das Fenster selbst bleibt in New Yorker Zeit.
+
+Außerhalb des Fensters läuft die Kette weiter, der Bot handelt aber nicht. Jeder Lauf schläft bis zum nächsten Fensterbeginn, höchstens 5 Stunden am Stück. Danach startet ein neuer Lauf und schläft wieder.
 
 Feiertage und frühe Schlüsse (13:00) sind in `market.py` für 2026 und 2027 eingetragen. Sie müssen jedes Jahr ergänzt werden.
 
@@ -119,6 +121,7 @@ Jede Order des Bots schickt eine Push-Nachricht an das iPhone, z. B. „3x AAPL 
 - **Kanal:** ein zufälliger Name, der als GitHub-Secret `NTFY_TOPIC` im Repo steht. Er ist praktisch ein Passwort. Den Namen nicht ins Repo schreiben und nicht weitergeben. In der ntfy-App muss derselbe Kanal abonniert sein.
 - **Ablauf:** `bot_run.py` ruft nach jeder ausgeführten Order `notify()` auf. Fehlt das Secret, wird nichts gesendet. Schlägt der Versand fehl, läuft der Bot trotzdem weiter.
 - **Nur Bot-Orders:** Manuelle Orders im Dashboard lösen keine Nachricht aus.
+- **Start und Stopp des Handelsfensters:** Beim Öffnen kommt „Paper-Depot: Bot gestartet“, beim Schließen „Paper-Depot: Bot gestoppt“ mit dem nächsten Start in deutscher und New Yorker Zeit. `window_notify.py` merkt sich den Zustand in `window_state.txt` und schickt nur beim Wechsel. Der Stopp kommt beim ersten Lauf nach Fensterende, also etwa 10 Minuten später. Konnte eine Meldung nicht zugestellt werden, versucht der nächste Lauf es erneut.
 - **iPhone-Einstellungen:** Unter Einstellungen → Mitteilungen → ntfy müssen Mitteilungen, Sperrbildschirm und Banner erlaubt sein. Fokus-Modus und Energiesparmodus können Pushes blockieren.
 - **Kanal wechseln:** Neuen Namen als Secret setzen, z. B. mit `gh secret set NTFY_TOPIC -R aozcorap/trader-paper`, dann in der App den neuen Kanal abonnieren.
 
@@ -199,7 +202,9 @@ python3 bot_run.py     # zeigt, ob der Bot an ist und ob das Fenster offen ist
 | `ui.html` | Oberfläche (eine Datei) |
 | `market.py` | NYSE-Zeiten, Feiertage, frühe Schlüsse, Handelsfenster |
 | `bot_run.py` | ein Bot-Lauf: prüft Schalter und Fenster, setzt Regeln um, schreibt Status und Verlauf, schickt Benachrichtigungen |
-| `.github/workflows/bot.yml` | Zeitplan `*/15 13-21 * * 1-5` (UTC), committet den Stand nach jedem Lauf |
+| `.github/workflows/bot.yml` | Kette aus Läufen (jeder Lauf startet den nächsten nach ca. 9 Min. bzw. schläft bis zum Fensterbeginn), Wächter `*/30 * * * *`, committet den Stand nach jedem Lauf |
+| `window_notify.py` | Start- und Stopp-Meldung per ntfy, nur beim Wechsel des Handelsfensters |
+| `window_state.txt` | letzter bekannter Fensterzustand („open“ oder „closed“) |
 | `app/install_app.sh` | baut die Dock-App |
 | `app/launch.sh` | Startlogik: Server starten, falls nötig, Fenster öffnen |
 | `app/launcher.c` | winziger Wrapper, damit macOS die App startet |
@@ -218,7 +223,8 @@ python3 bot_run.py     # zeigt, ob der Bot an ist und ob das Fenster offen ist
 - **Keine Kosten.** Gebühren, Spreads und Slippage fehlen. Jede Order wird zum angezeigten Kurs ausgeführt.
 - **Keine Haltedauer, keine Risikoregeln.** Die Regel rebalanciert nur auf die Zielgewichte.
 - **Verzögerte Kurse.** Yahoo liefert verzögerte und inoffizielle Daten. Die Endpunkte können sich ohne Ankündigung ändern.
-- **Zeitplan ist ein Richtwert.** GitHub Actions kann Läufe um einige Minuten verschieben.
+- **Kette kann abreißen.** GitHub Actions kann Läufe verzögern oder verwerfen. Der Wächter startet die Kette spätestens nach 30 Minuten neu. Bricht die Kette ab, fehlen bis dahin Start- und Stopp-Meldungen, und der Bot meldet den Abriss selbst nicht.
+- **Benachrichtigungen mit Grenzen.** ntfy.sh kann bei gemeinsamen GitHub-IP-Adressen mit HTTP 429 antworten. Der Versand wird wiederholt, zugestellt ist eine Meldung aber nicht garantiert.
 - **Feiertage müssen gepflegt werden.** `market.py` kennt nur 2026 und 2027.
 - **Verlauf nur mit Bot.** Der Gesamtwert wird nur festgehalten, wenn der Bot läuft.
 - **Der Mac muss für das Dashboard eingeschaltet sein.** Der Bot läuft auch dann weiter. Das Dashboard gibt es nur lokal auf dem Mac, es gibt keine GitHub-Seite und keine Bestellung über GitHub.
