@@ -1,6 +1,6 @@
 """US stock market hours (NYSE regular session) and the bot's trading window.
 
-The bot trades only from 30 minutes before the open to 30 minutes after the close,
+The bot trades only from 15 minutes before the open to 15 minutes after the close,
 on trading days. Holidays and early closes are listed below; extend the lists each year.
 """
 import datetime as dt
@@ -9,7 +9,7 @@ from zoneinfo import ZoneInfo
 NY = ZoneInfo("America/New_York")
 OPEN = dt.time(9, 30)
 CLOSE = dt.time(16, 59)  # Vorgabe des Nutzers; reguläres NYSE-Ende wäre 16:00
-MARGIN = dt.timedelta(minutes=30)
+MARGIN = dt.timedelta(minutes=15)
 
 # NYSE full-day closures (observed dates).
 HOLIDAYS = {
@@ -50,7 +50,7 @@ def status(now=None):
 
 
 def in_bot_window(now=None):
-    """True from 30 minutes before the open until 30 minutes after the close."""
+    """True from 15 minutes before the open until 15 minutes after the close."""
     now = now or dt.datetime.now(NY)
     s = session(now.date())
     if not s:

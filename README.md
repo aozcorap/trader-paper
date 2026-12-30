@@ -99,7 +99,7 @@ Differenz > 0  →  Kauf
 **Bot.** Er handelt nur, wenn alle drei Bedingungen erfüllt sind:
 1. `bot.json` steht auf `{"enabled": true}`.
 2. Es ist ein Handelstag an der NYSE.
-3. Die Uhrzeit liegt im Fenster von 30 Minuten vor Öffnung bis 30 Minuten nach Schluss. Der Schluss ist eine Vorgabe von 16:59 New York (regulär 16:00). Das Fenster ist also 9:00 bis 17:29 New York, das sind 15:00 bis 23:29 Uhr deutsch. Die deutschen Zeiten verschieben sich in den Wochen zwischen den Zeitumstellungen in den USA und in Europa um eine Stunde, das Fenster selbst bleibt in New Yorker Zeit.
+3. Die Uhrzeit liegt im Fenster von 15 Minuten vor Öffnung bis 15 Minuten nach Schluss. Der Schluss ist eine Vorgabe von 16:59 New York (regulär 16:00). Das Fenster ist also 9:15 bis 17:14 New York, das sind 15:15 bis 23:14 Uhr deutsch. Die deutschen Zeiten verschieben sich in den Wochen zwischen den Zeitumstellungen in den USA und in Europa um eine Stunde, das Fenster selbst bleibt in New Yorker Zeit.
 
 Außerhalb des Fensters läuft die Kette weiter, der Bot handelt aber nicht. Jeder Lauf schläft bis zum nächsten Fensterbeginn, höchstens 5 Stunden am Stück. Danach startet ein neuer Lauf und schläft wieder.
 

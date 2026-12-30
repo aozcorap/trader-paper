@@ -44,7 +44,7 @@ def main():
         print("bot is off, nothing to do")
         return
     if not market.in_bot_window():
-        print("outside the trading window (30 min before open to 30 min after close), nothing to do")
+        print("outside the trading window (15 min before open to 15 min after close), nothing to do")
         return
     result = D.apply_all()
     orders = len(result["trades"])
