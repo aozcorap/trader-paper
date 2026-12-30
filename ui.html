@@ -206,7 +206,7 @@
       <div class="sumline num" id="sumLine"></div>
       <table>
         <thead><tr>
-          <th class="sort" onclick="sortBy('time')">Zeit (UTC)<i id="sa-time"></i></th>
+          <th class="sort" onclick="sortBy('time')">Zeit (deutsch)<i id="sa-time"></i></th>
           <th class="sort" onclick="sortBy('ticker')">Asset<i id="sa-ticker"></i></th>
           <th class="sort" onclick="sortBy('action')">Aktion<i id="sa-action"></i></th>
           <th class="sort" onclick="sortBy('shares')">Stück<i id="sa-shares"></i></th>
@@ -400,7 +400,7 @@ setInterval(tickMarket, 1000);
 function renderBot(){
   $('botState').textContent = BOT.enabled ? 'läuft' : 'aus';
   $('botState').className = 'num ' + (BOT.enabled ? 'up' : 'muted');
-  $('botLast').textContent = BOT.last_run || (BOT.enabled ? 'wartet auf ersten Lauf' : '–');
+  $('botLast').textContent = BOT.last_run ? fmtBerlin(BOT.last_run) : (BOT.enabled ? 'wartet auf ersten Lauf' : '–');
   $('botRuns').textContent = BOT.orders ?? '–';
   $('botBtn').textContent = BOT.enabled ? 'Bot ausschalten' : 'Bot einschalten';
   $('botBtn').className = 'btn ' + (BOT.enabled ? 'sell' : 'buy');
@@ -585,6 +585,19 @@ function renderNews(){
     : '<div class="empty">Keine Meldungen für diese Auswahl</div>';
 }
 
+// Bot and trade times are stored in UTC (bot_status.json, trades.csv). The dashboard shows
+// them in German time (Europe/Berlin, MEZ/MESZ) so they match the user's clock. Data stays UTC.
+const berlinParts = s => {
+  const m = String(s).match(/(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
+  if (!m) return null;
+  const d = new Date(Date.UTC(+m[1], +m[2]-1, +m[3], +m[4], +m[5]));
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {timeZone:'Europe/Berlin', year:'numeric', month:'2-digit',
+    day:'2-digit', hour:'2-digit', minute:'2-digit', hour12:false}).formatToParts(d).map(x => [x.type, x.value]));
+  return p;
+};
+const fmtBerlin = s => { const p = berlinParts(s); return p ? `${p.day}.${p.month}.${p.year} ${p.hour}:${p.minute}` : s; };
+const berlinDate = s => { const p = berlinParts(s); return p ? `${p.year}-${p.month}-${p.day}` : ''; };
+
 // Order history: filters + 10 orders per page. Filter state survives the 60 s refresh.
 const PAGE = 10;
 const MONTHS = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
@@ -675,7 +688,7 @@ function renderTrades(){
 
   // base = asset, action and date filters; the result checkboxes are applied on top of it.
   const base = all.filter(t => {
-    const d = t.time.slice(0, 10);
+    const d = berlinDate(t.time);
     if (tf.assets.length && !tf.assets.includes(t.ticker)) return false;
     if (tf.act !== 'ALL' && t.action !== tf.act) return false;
     if (tf.from && d < tf.from) return false;
@@ -721,7 +734,7 @@ function renderTrades(){
   $('trades').innerHTML = rows.map(t => {
     const sell = t.action === 'SELL';
     return `<tr>
-      <td class="num muted">${t.time}</td><td class="tk">${t.ticker}</td>
+      <td class="num muted">${fmtBerlin(t.time)}</td><td class="tk">${t.ticker}</td>
       <td><span class="pill ${sell?'sell':'buy'} num">${sell?'Verkauf':'Kauf'}</span></td>
       <td class="num">${fmt(t.shares,0)}</td><td class="num">${fmt(t.price)}</td><td class="num">${fmt(t.value)}</td>
       <td class="num">${sell ? fmt(t.cost) : '–'}</td>

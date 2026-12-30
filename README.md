@@ -187,7 +187,7 @@ Dann http://127.0.0.1:8765 im Browser öffnen. Das Terminalfenster muss offen bl
 
 **Positionen:** Die Tabelle zeigt 10 Zeilen und scrollt darüber hinaus. Oben steht die Anzahl der Positionen.
 
-**Order-Historie:** Zeigt alle Orders aus `trades.csv`, neueste zuerst, 10 pro Seite (Zurück/Vor). Zeiten sind UTC.
+**Order-Historie:** Zeigt alle Orders aus `trades.csv`, neueste zuerst, 10 pro Seite (Zurück/Vor). Zeiten werden deutsch angezeigt (Europe/Berlin, MEZ/MESZ). Die Dateien im Repo bleiben in UTC, ebenso „Letzter Lauf“ in `bot_status.json`.
 - **Filter:** Assets (Checkboxen, mehrere möglich), Aktion (Kauf/Verkauf), Ergebnis (Gewinn, Verlust, nicht realisiert; beliebig kombinierbar) und Datum von/bis über einen Kalender. Heute ist im Kalender markiert. „Zurücksetzen“ löscht alle Filter.
 - **Sortierung:** Klick auf eine Spaltenüberschrift sortiert auf- oder absteigend. Standard ist die neueste Order oben.
 - **Zusammenfassung:** Über der Tabelle stehen realisierter Gewinn, realisierter Verlust, Netto und der aktuelle G/V offener Positionen. Sie folgen Asset-, Aktions- und Datumsfilter, nicht den Ergebnis-Checkboxen.
