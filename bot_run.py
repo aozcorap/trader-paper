@@ -21,13 +21,18 @@ def write_status(data):
         f.write("\n")
 
 
-def notify(trade):
-    """Push one order to the ntfy topic (phone app). Skipped if NTFY_TOPIC is not set."""
+def notify(trade, avg_before):
+    """Push one order to the ntfy topic (phone app). Skipped if NTFY_TOPIC is not set.
+    A sell also gets its realized P&L against the average cost held before this run."""
     topic = os.environ.get("NTFY_TOPIC", "").strip()
     if not topic:
         return
     verb = "Kauf" if trade["action"] == "BUY" else "Verkauf"
     body = f"{trade['shares']:g}x {trade['ticker']} zu {trade['price']:.2f} $ (Spielgeld)"
+    if trade["action"] == "SELL" and avg_before:
+        realized = trade["shares"] * (trade["price"] - avg_before)
+        pct = (trade["price"] / avg_before - 1) * 100
+        body += f"\nRealisiert: {realized:+.2f} $ ({pct:+.1f} %) gegen Einstand {avg_before:.2f} $"
     req = urllib.request.Request(f"https://ntfy.sh/{topic}", data=body.encode("utf-8"),
                                  headers={"Title": f"Paper-Depot: {verb}", "Tags": "chart_with_upwards_trend"})
     try:
@@ -46,10 +51,11 @@ def main():
     if not market.in_bot_window():
         print("outside the trading window (15 min before open to 15 min after close), nothing to do")
         return
+    book = S.cost_basis()  # average cost before this run's orders
     result = D.apply_all()
     orders = len(result["trades"])
     for t in result["trades"]:
-        notify(t)
+        notify(t, book.get(t["ticker"], {}).get("avg", 0.0))
     S.record_equity(D.state()["total"])
     write_status({"last_run": stamp, "orders": orders, "note": "ok"})
     print(f"{stamp}: {orders} orders")
