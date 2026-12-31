@@ -383,10 +383,13 @@ function renderMarket(){
   $('mkt').className = 'mkt ' + (m.open ? 'open' : 'closed');
   tickMarket();
 }
+let lastMarketRefresh = 0;
 function tickMarket(){
   const m = S.market, el = $('mkt');
   if (!m || !m.at) return;
   const ms = new Date(m.at) - new Date();
+  // The countdown reached its target (e.g. after the laptop slept): ask the server for the new state.
+  if (ms <= 0 && Date.now() - lastMarketRefresh > 5000) { lastMarketRefresh = Date.now(); refresh(); }
   const total = Math.max(0, Math.floor(ms / 1000));
   const d = Math.floor(total / 86400), h = Math.floor(total % 86400 / 3600),
         mi = Math.floor(total % 3600 / 60), s = total % 60;
@@ -397,6 +400,8 @@ function tickMarket(){
     : `Börse geschlossen · öffnet in ${parts} (${when})`;
 }
 setInterval(tickMarket, 1000);
+// After the laptop wakes up or the tab comes back, fetch the current state at once.
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
 function renderBot(){
   $('botState').textContent = BOT.enabled ? 'läuft' : 'aus';
   $('botState').className = 'num ' + (BOT.enabled ? 'up' : 'muted');
