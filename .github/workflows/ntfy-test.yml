@@ -14,7 +14,7 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: |
           curl -fsS --retry 6 --retry-delay 60 --retry-all-errors -H "Title: Paper-Depot: Bot gestartet" -H "Tags: arrow_forward" \
-            -d "Beispiel: Handelsfenster offen bis 17:29 New York (23:29 Uhr deutsch). Der Bot prüft die Regeln alle 10 Minuten." \
+            -d "Beispiel: Handelsfenster offen bis 17:14 New York (23:14 Uhr deutsch). Der Bot prüft die Regeln alle 10 Minuten." \
             "https://ntfy.sh/${NTFY_TOPIC}"
           sleep 20
           curl -fsS --retry 6 --retry-delay 60 --retry-all-errors -H "Title: Paper-Depot: Bot gestoppt" -H "Tags: stop_sign" \
