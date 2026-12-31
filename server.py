@@ -340,8 +340,13 @@ if __name__ == "__main__":
         # Started by the Dock app: stop when no dashboard window has sent a heartbeat for a while.
         idle_limit = int(os.environ.get("PD_IDLE_SECONDS", "60"))
         def watchdog():
+            last = time.time()
             while True:
                 time.sleep(10)
+                # A big jump means the Mac was asleep: give the window a fresh grace period.
+                if time.time() - last > 30:
+                    LAST_PING[0] = time.time()
+                last = time.time()
                 if time.time() - max(LAST_PING[0], STARTED) > idle_limit:
                     print("no dashboard window open, stopping")
                     os._exit(0)

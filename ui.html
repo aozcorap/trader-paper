@@ -387,6 +387,14 @@ function tickMarket(){
   const m = S.market, el = $('mkt');
   if (!m || !m.at) return;
   const ms = new Date(m.at) - new Date();
+  // Countdown abgelaufen: der Stand ist alt (z. B. nach dem Ruhezustand), also nichts Falsches anzeigen.
+  if (ms <= 0){
+    el.className = 'mkt';
+    el.textContent = 'Börsenstatus veraltet · wird aktualisiert …';
+    if (Date.now() - staleAt > 5000){ staleAt = Date.now(); refresh(); }
+    return;
+  }
+  el.className = 'mkt ' + (m.open ? 'open' : 'closed');
   const total = Math.max(0, Math.floor(ms / 1000));
   const d = Math.floor(total / 86400), h = Math.floor(total % 86400 / 3600),
         mi = Math.floor(total % 3600 / 60), s = total % 60;
@@ -396,7 +404,15 @@ function tickMarket(){
     ? `Börse offen · schließt in ${parts} (${when})`
     : `Börse geschlossen · öffnet in ${parts} (${when})`;
 }
-setInterval(tickMarket, 1000);
+let staleAt = 0, lastTick = Date.now();
+// Eine Lücke zwischen zwei Takten heißt: der Laptop hat geschlafen. Dann sofort neu laden.
+setInterval(() => {
+  const slept = Date.now() - lastTick > 5000;
+  lastTick = Date.now();
+  if (slept) refresh();
+  if (S) tickMarket();
+}, 1000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
 function renderBot(){
   $('botState').textContent = BOT.enabled ? 'läuft' : 'aus';
   $('botState').className = 'num ' + (BOT.enabled ? 'up' : 'muted');
